@@ -8105,6 +8105,7 @@ public class JDisassemblerFrame extends javax.swing.JFrame implements userAction
     if (project==null) {
       disassembly.source="";
       disassembly.disassembly="";
+      return;
     } else {
         disassembly.dissassembly(project.fileType, project.inB, option, 
                                  project.memory, project.constant, project.mpr, 
@@ -10565,19 +10566,19 @@ public class JDisassemblerFrame extends javax.swing.JFrame implements userAction
           config = AIBackendConfig.lmStudio(option.hostLMStudio, option.portLMStudio);
           break;
         case CLAUDE:
-          config = AIBackendConfig.anthropic(option.apiKeyClaude, option.modelClaude);
+          config = AIBackendConfig.anthropic(option.apiKeyClaude, option.modelClaude, option.urlClaude);
           break;
         case GEMINI:
-          config = AIBackendConfig.gemini(option.apiKeyGemini, option.modelGemini);
+          config = AIBackendConfig.gemini(option.apiKeyGemini, option.modelGemini, option.urlGemini);
           break;
         case OPENAI:
-          config = AIBackendConfig.openAI(option.apiKeyOpenAI, option.modelOpenAI);
+          config = AIBackendConfig.openAI(option.apiKeyOpenAI, option.modelOpenAI, option.urlOpenAI);
           break;
         case OPEN_ROUTE:
-          config = AIBackendConfig.openRouter(option.apiKeyOpenRouter, option.modelOpenRouter);
+          config = AIBackendConfig.openRouter(option.apiKeyOpenRouter, option.modelOpenRouter, option.urlOpenRouter);
           break;
         case OPEN_CODE:
-          config = AIBackendConfig.openRouter(option.apiKeyOpenCode, option.modelOpenCode);
+          config = AIBackendConfig.openRouter(option.apiKeyOpenCode, option.modelOpenCode, option.urlOpenCode);
           break;  
         default:
           config = AIBackendConfig.lmStudio();

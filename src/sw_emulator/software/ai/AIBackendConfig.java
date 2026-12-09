@@ -168,6 +168,21 @@ public final class AIBackendConfig {
   private final int localPort;
 
   // ---------------------------------------------------------------------------
+  // Default Endpoint Constants
+  // ---------------------------------------------------------------------------
+
+  /** Default endpoint for Anthropic Claude via OpenAI-compatible API */
+  public static final String ENDPOINT_ANTHROPIC         = "https://api.anthropic.com/v1/chat/completions";
+  /** Default endpoint for Google Gemini via OpenAI-compatible API */
+  public static final String ENDPOINT_GEMINI            = "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions";
+  /** Default endpoint for OpenAI */
+  public static final String ENDPOINT_OPENAI            = "https://api.openai.com/v1/chat/completions";
+  /** Default endpoint for OpenRouter */
+  public static final String ENDPOINT_OPENROUTER        = "https://openrouter.ai/api/v1/chat/completions";
+  /** Default endpoint for OpenCode.ai */
+  public static final String ENDPOINT_OPENCODE          = "https://api.opencode.ai/v1/chat/completions";
+
+  // ---------------------------------------------------------------------------
   // Private constructor – use Builder or factory methods
   // ---------------------------------------------------------------------------
 
@@ -253,9 +268,9 @@ public final class AIBackendConfig {
    * @param model   e.g. "claude-haiku-4-5-20251001", "claude-sonnet-4-6"
    * @return Claude instance
    */
-  public static AIBackendConfig anthropic(String apiKey, String model) {
+  public static AIBackendConfig anthropic(String apiKey, String model, String url) {
     return new Builder("Anthropic Claude")
-            .endpoint("https://api.anthropic.com/v1/chat/completions")
+            .endpoint(ENDPOINT_ANTHROPIC)
             .model(model)
             .apiKey(apiKey)
             .extraHeader("anthropic-version", "2023-06-01")
@@ -271,9 +286,9 @@ public final class AIBackendConfig {
    * @param model   e.g. "gemini-2.0-flash", "gemini-1.5-pro"
    * @return Gemini instance
    */
-  public static AIBackendConfig gemini(String apiKey, String model) {
+  public static AIBackendConfig gemini(String apiKey, String model, String url) {
     return new Builder("Google Gemini")
-            .endpoint("https://generativelanguage.googleapis.com/v1beta/openai/chat/completions")
+            .endpoint(ENDPOINT_GEMINI)
             .model(model)
             .apiKey(apiKey)
             .authHeader("x-goog-api-key", null)  // raw key, no "Bearer" prefix
@@ -288,9 +303,9 @@ public final class AIBackendConfig {
    * @param model   e.g. "gpt-4o-mini", "gpt-4o"
    * @return OpenAI instance
    */
-  public static AIBackendConfig openAI(String apiKey, String model) {
+  public static AIBackendConfig openAI(String apiKey, String model, String url) {
     return new Builder("OpenAI")
-            .endpoint("https://api.openai.com/v1/chat/completions")
+            .endpoint(ENDPOINT_OPENAI)
             .model(model)
             .apiKey(apiKey)
             .maxOutputTokens(8192)
@@ -304,28 +319,29 @@ public final class AIBackendConfig {
    * @param model   e.g. "mistralai/mistral-7b-instruct", "google/gemma-3-4b"
    * @return Open Router instance
    */
-  public static AIBackendConfig openRouter(String apiKey, String model) {
+  public static AIBackendConfig openRouter(String apiKey, String model, String url) {
     return new Builder("OpenRouter")
-            .endpoint("https://openrouter.ai/api/v1/chat/completions")
+            .endpoint(ENDPOINT_OPENROUTER)
             .model(model)
             .apiKey(apiKey)
             .maxOutputTokens(8192)
             .build();
   }
-  
+
   /**
    * OpenCode.ai – OpenAI‑compatible endpoint.
    *
-   * @param apiKey  OpenCode API key
-   * @param model   e.g. "opencode/llama-3.1-8b", "opencode/qwen-2.5-7b"
+   * @param apiKey OpenCode API key
+   * @param model e.g. "opencode/llama-3.1-8b", "opencode/qwen-2.5-7b"
+   * @param url The endpoint URL (optional, defaults to ENDPOINT_OPENCODE)
    * @return OpenCode instance
    */
-  public static AIBackendConfig openCode(String apiKey, String model) {
-      return new Builder("OpenCode.ai")
-              .endpoint("https://api.opencode.ai/v1/chat/completions")
-              .model(model)
-              .apiKey(apiKey)
-              .maxOutputTokens(8192)
+  public static AIBackendConfig openCode(String apiKey, String model, String url) {
+    return new Builder("OpenCode.ai")
+            .endpoint(ENDPOINT_OPENCODE)
+            .model(model)
+            .apiKey(apiKey)
+            .maxOutputTokens(8192)
               .build();
   }
 

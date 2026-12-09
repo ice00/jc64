@@ -553,30 +553,30 @@
             <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jMenuItemSpriteMultiActionPerformed"/>
           </Events>
         </MenuItem>
-            <MenuItem class="javax.swing.JMenuItem" name="jMenuItemCharMono">
-              <Properties>
-                <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
-                  <Image iconType="3" name="/sw_emulator/swing/icons/mini/G.png"/>
-                </Property>
-                <Property name="text" type="java.lang.String" value="(G) Mark data as Monocromatic Char definitions"/>
-                <Property name="toolTipText" type="java.lang.String" value=""/>
-              </Properties>
-              <Events>
-                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jMenuItemCharMonoActionPerformed"/>
-              </Events>
-            </MenuItem>
-            <MenuItem class="javax.swing.JMenuItem" name="jMenuItemCharMulti">
-              <Properties>
-                <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
-                  <Image iconType="3" name="/sw_emulator/swing/icons/mini/J.png"/>
-                </Property>
-                <Property name="text" type="java.lang.String" value="(J) Mark data as Multicolor Char definitions"/>
-                <Property name="toolTipText" type="java.lang.String" value=""/>
-              </Properties>
-              <Events>
-                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jMenuItemCharMultiActionPerformed"/>
-              </Events>
-            </MenuItem>
+        <MenuItem class="javax.swing.JMenuItem" name="jMenuItemCharMono">
+          <Properties>
+            <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
+              <Image iconType="3" name="/sw_emulator/swing/icons/mini/G.png"/>
+            </Property>
+            <Property name="text" type="java.lang.String" value="(G) Mark data as Monocromatic Char definitions"/>
+            <Property name="toolTipText" type="java.lang.String" value=""/>
+          </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jMenuItemCharMonoActionPerformed"/>
+          </Events>
+        </MenuItem>
+        <MenuItem class="javax.swing.JMenuItem" name="jMenuItemCharMulti">
+          <Properties>
+            <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
+              <Image iconType="3" name="/sw_emulator/swing/icons/mini/J.png"/>
+            </Property>
+            <Property name="text" type="java.lang.String" value="(J) Mark data as Multicolor Char definitions"/>
+            <Property name="toolTipText" type="java.lang.String" value=""/>
+          </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jMenuItemCharMultiActionPerformed"/>
+          </Events>
+        </MenuItem>
         <Component class="javax.swing.JPopupMenu$Separator" name="jSeparatorSprite">
         </Component>
         <MenuItem class="javax.swing.JMenuItem" name="jMenuItemText">

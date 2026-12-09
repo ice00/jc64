@@ -100,6 +100,7 @@ import org.fife.ui.rsyntaxtextarea.RSyntaxTextArea;
 import org.fife.ui.rsyntaxtextarea.Theme;
 import sw_emulator.software.Assembler;
 import sw_emulator.software.Assembler.Name;
+import sw_emulator.software.ai.AIBackendConfig;
 import sw_emulator.software.ai.AIBackendConfig.AI;
 import sw_emulator.swing.Shared;
 import sw_emulator.swing.table.DataTableModelMemory;
@@ -528,35 +529,55 @@ public class Option {
   /** Port for LM Studio */
   public int portLMStudio;
   
+  
   /** Api key for Antropic Claude */
   public String apiKeyClaude="";
   
-  /** Model fot Antropic Clause */
+  /** Model for Antropic Clause */
   public String modelClaude="";
+  
+  /** Url for Antropic Claude*/
+  public String urlClaude=AIBackendConfig.ENDPOINT_ANTHROPIC;
+  
   
   /** Api key for Google Gemini */
   public String apiKeyGemini="";
   
-  /** Model fot Google Gemini */
+  /** Model for Google Gemini */
   public String modelGemini="";
+  
+  /** Url for Google Gemini */
+  public String urlGemini=AIBackendConfig.ENDPOINT_GEMINI;
+  
   
   /** Api key for OpenAI */
   public String apiKeyOpenAI="";
   
-  /** Model fot OpenAI */
+  /** Model for OpenAI */
   public String modelOpenAI="";
   
-  /** Api key for OpenAI */
+  /** Url for Google Gemini */
+  public String urlOpenAI=AIBackendConfig.ENDPOINT_OPENAI;  
+  
+  
+  /** Api key for OpenRouter */
   public String apiKeyOpenRouter="";
   
-  /** Model fot OpenAI */
+  /** Model fot OpenRouter */
   public String modelOpenRouter="";
+  
+  /** Url for OpenRouter */
+  public String urlOpenRouter=AIBackendConfig.ENDPOINT_OPENROUTER;
+  
   
   /** Api key for OpenCode */
   public String apiKeyOpenCode="";
   
-  /** Model fot OpenCode */
+  /** Model for OpenCode */
   public String modelOpenCode="";
+  
+  /** Url for Google Gemini */
+  public String urlOpenCode=AIBackendConfig.ENDPOINT_OPENCODE;
   
   
   

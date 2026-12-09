@@ -36,6 +36,7 @@ import javax.swing.UIManager;
 import sw_emulator.software.Assembler;
 import sw_emulator.software.Assembler.Name;
 import sw_emulator.software.SidId;
+import sw_emulator.software.ai.AIBackendConfig;
 
 import sw_emulator.software.cpu.M6510Dasm;
 import sw_emulator.software.machine.C64Dasm;
@@ -511,18 +512,27 @@ public class JOptionDialog extends javax.swing.JDialog {
     jLabelModelClaude = new javax.swing.JLabel();
     jTextFieldModelClaude = new javax.swing.JTextField();
     jLabelEgClaude = new javax.swing.JLabel();
+    jLabelUrlClaude = new javax.swing.JLabel();
+    jTextFieldUrlClaude = new javax.swing.JTextField();
+    jButtonClaudeDefault = new javax.swing.JButton();
     jPanelGemini = new javax.swing.JPanel();
     jLabelApiGemini = new javax.swing.JLabel();
     jPasswordFieldApiGemini = new javax.swing.JPasswordField();
     jLabelModelGemini = new javax.swing.JLabel();
     jTextFieldModelGemini = new javax.swing.JTextField();
     jLabelEgGemini = new javax.swing.JLabel();
+    jLabelUrlGemini = new javax.swing.JLabel();
+    jTextFieldUrlGemini = new javax.swing.JTextField();
+    jButtonGeminiDefault = new javax.swing.JButton();
     jPanelOpenAI = new javax.swing.JPanel();
     jLabelApiOpenAI = new javax.swing.JLabel();
     jPasswordFieldApiOpenAI = new javax.swing.JPasswordField();
-    jLabelModelGeminiOpenAI = new javax.swing.JLabel();
+    jLabelModelOpenAI = new javax.swing.JLabel();
     jTextFieldModelOpenAI = new javax.swing.JTextField();
     jLabelEgOpenAI = new javax.swing.JLabel();
+    jLabelUrlOpenAI = new javax.swing.JLabel();
+    jTextFieldUrlOpenAI = new javax.swing.JTextField();
+    jButtonOpenAIDefault = new javax.swing.JButton();
     jPanelOpenRouter = new javax.swing.JPanel();
     jLabelApiOpenRouter = new javax.swing.JLabel();
     jPasswordFieldApiOpenRouter = new javax.swing.JPasswordField();
@@ -3856,26 +3866,55 @@ public class JOptionDialog extends javax.swing.JDialog {
     jLabelEgClaude.setForeground(new java.awt.Color(153, 153, 153));
     jLabelEgClaude.setText("e.g. claude-haiku-4-5-20251001 · claude-sonnet-4-6");
 
+    jLabelUrlClaude.setText("URL:");
+
+    jTextFieldUrlClaude.addFocusListener(new java.awt.event.FocusAdapter() {
+      public void focusLost(java.awt.event.FocusEvent evt) {
+        jTextFieldUrlClaudeFocusLost(evt);
+      }
+    });
+
+    jButtonClaudeDefault.setText("Default");
+    jButtonClaudeDefault.setToolTipText("Reset to default url");
+    jButtonClaudeDefault.addActionListener(new java.awt.event.ActionListener() {
+      public void actionPerformed(java.awt.event.ActionEvent evt) {
+        jButtonClaudeDefaultActionPerformed(evt);
+      }
+    });
+
     javax.swing.GroupLayout jPanelClaudeLayout = new javax.swing.GroupLayout(jPanelClaude);
     jPanelClaude.setLayout(jPanelClaudeLayout);
     jPanelClaudeLayout.setHorizontalGroup(
       jPanelClaudeLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
       .addGroup(jPanelClaudeLayout.createSequentialGroup()
         .addContainerGap()
-        .addGroup(jPanelClaudeLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-          .addComponent(jLabelModelClaude, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-          .addComponent(jLabelApiClaude, javax.swing.GroupLayout.DEFAULT_SIZE, 49, Short.MAX_VALUE))
-        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
         .addGroup(jPanelClaudeLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-          .addComponent(jLabelEgClaude, javax.swing.GroupLayout.DEFAULT_SIZE, 315, Short.MAX_VALUE)
-          .addComponent(jTextFieldModelClaude)
-          .addComponent(jPasswordFieldApiClaude))
-        .addContainerGap(429, Short.MAX_VALUE))
+          .addComponent(jLabelUrlClaude, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+          .addComponent(jLabelModelClaude, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+          .addComponent(jLabelApiClaude, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 49, Short.MAX_VALUE))
+        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+        .addGroup(jPanelClaudeLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+          .addGroup(jPanelClaudeLayout.createSequentialGroup()
+            .addGroup(jPanelClaudeLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+              .addComponent(jLabelEgClaude, javax.swing.GroupLayout.DEFAULT_SIZE, 315, Short.MAX_VALUE)
+              .addComponent(jTextFieldModelClaude)
+              .addComponent(jPasswordFieldApiClaude))
+            .addContainerGap(429, Short.MAX_VALUE))
+          .addGroup(jPanelClaudeLayout.createSequentialGroup()
+            .addComponent(jTextFieldUrlClaude)
+            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+            .addComponent(jButtonClaudeDefault)
+            .addGap(293, 293, 293))))
     );
     jPanelClaudeLayout.setVerticalGroup(
       jPanelClaudeLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
       .addGroup(jPanelClaudeLayout.createSequentialGroup()
         .addContainerGap()
+        .addGroup(jPanelClaudeLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+          .addComponent(jTextFieldUrlClaude, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+          .addComponent(jButtonClaudeDefault)
+          .addComponent(jLabelUrlClaude))
+        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
         .addGroup(jPanelClaudeLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
           .addComponent(jLabelApiClaude)
           .addComponent(jPasswordFieldApiClaude, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
@@ -3885,7 +3924,7 @@ public class JOptionDialog extends javax.swing.JDialog {
           .addComponent(jTextFieldModelClaude, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
         .addComponent(jLabelEgClaude)
-        .addContainerGap(564, Short.MAX_VALUE))
+        .addContainerGap(534, Short.MAX_VALUE))
     );
 
     jPanelAIParam.add(jPanelClaude, "AntropicClaude");
@@ -3913,26 +3952,53 @@ public class JOptionDialog extends javax.swing.JDialog {
     jLabelEgGemini.setForeground(new java.awt.Color(153, 153, 153));
     jLabelEgGemini.setText("e.g. gpt-4o-mini · gpt-4o");
 
+    jLabelUrlGemini.setText("URL:");
+
+    jTextFieldUrlGemini.addFocusListener(new java.awt.event.FocusAdapter() {
+      public void focusLost(java.awt.event.FocusEvent evt) {
+        jTextFieldUrlGeminiFocusLost(evt);
+      }
+    });
+
+    jButtonGeminiDefault.setText("Default");
+    jButtonGeminiDefault.setToolTipText("Reset to default url");
+    jButtonGeminiDefault.addActionListener(new java.awt.event.ActionListener() {
+      public void actionPerformed(java.awt.event.ActionEvent evt) {
+        jButtonGeminiDefaultActionPerformed(evt);
+      }
+    });
+
     javax.swing.GroupLayout jPanelGeminiLayout = new javax.swing.GroupLayout(jPanelGemini);
     jPanelGemini.setLayout(jPanelGeminiLayout);
     jPanelGeminiLayout.setHorizontalGroup(
       jPanelGeminiLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
       .addGroup(jPanelGeminiLayout.createSequentialGroup()
         .addContainerGap()
-        .addGroup(jPanelGeminiLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-          .addComponent(jLabelModelGemini, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-          .addComponent(jLabelApiGemini, javax.swing.GroupLayout.DEFAULT_SIZE, 49, Short.MAX_VALUE))
-        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
         .addGroup(jPanelGeminiLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-          .addComponent(jLabelEgGemini, javax.swing.GroupLayout.DEFAULT_SIZE, 315, Short.MAX_VALUE)
-          .addComponent(jTextFieldModelGemini)
-          .addComponent(jPasswordFieldApiGemini))
-        .addContainerGap(429, Short.MAX_VALUE))
+          .addComponent(jLabelUrlGemini, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+          .addComponent(jLabelModelGemini, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+          .addComponent(jLabelApiGemini, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 49, Short.MAX_VALUE))
+        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+        .addGroup(jPanelGeminiLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+          .addComponent(jLabelEgGemini, javax.swing.GroupLayout.PREFERRED_SIZE, 315, javax.swing.GroupLayout.PREFERRED_SIZE)
+          .addGroup(jPanelGeminiLayout.createSequentialGroup()
+            .addGroup(jPanelGeminiLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+              .addComponent(jTextFieldModelGemini)
+              .addComponent(jPasswordFieldApiGemini, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 402, Short.MAX_VALUE)
+              .addComponent(jTextFieldUrlGemini, javax.swing.GroupLayout.Alignment.LEADING))
+            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+            .addComponent(jButtonGeminiDefault)))
+        .addContainerGap(263, Short.MAX_VALUE))
     );
     jPanelGeminiLayout.setVerticalGroup(
       jPanelGeminiLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
       .addGroup(jPanelGeminiLayout.createSequentialGroup()
         .addContainerGap()
+        .addGroup(jPanelGeminiLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+          .addComponent(jTextFieldUrlGemini, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+          .addComponent(jButtonGeminiDefault)
+          .addComponent(jLabelUrlGemini))
+        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
         .addGroup(jPanelGeminiLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
           .addComponent(jLabelApiGemini)
           .addComponent(jPasswordFieldApiGemini, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
@@ -3942,7 +4008,7 @@ public class JOptionDialog extends javax.swing.JDialog {
           .addComponent(jTextFieldModelGemini, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
         .addComponent(jLabelEgGemini)
-        .addContainerGap(564, Short.MAX_VALUE))
+        .addContainerGap(534, Short.MAX_VALUE))
     );
 
     jPanelAIParam.add(jPanelGemini, "GoogleGemini");
@@ -3958,7 +4024,7 @@ public class JOptionDialog extends javax.swing.JDialog {
       }
     });
 
-    jLabelModelGeminiOpenAI.setText("Model:");
+    jLabelModelOpenAI.setText("Model:");
 
     jTextFieldModelOpenAI.addFocusListener(new java.awt.event.FocusAdapter() {
       public void focusLost(java.awt.event.FocusEvent evt) {
@@ -3967,7 +4033,23 @@ public class JOptionDialog extends javax.swing.JDialog {
     });
 
     jLabelEgOpenAI.setForeground(new java.awt.Color(153, 153, 153));
-    jLabelEgOpenAI.setText("e.g. gemini-2.0-flash · gemini-1.5-pro");
+    jLabelEgOpenAI.setText("e.g. gpt-4o-mini · gpt-4o");
+
+    jLabelUrlOpenAI.setText("URL:");
+
+    jTextFieldUrlOpenAI.addFocusListener(new java.awt.event.FocusAdapter() {
+      public void focusLost(java.awt.event.FocusEvent evt) {
+        jTextFieldUrlOpenAIFocusLost(evt);
+      }
+    });
+
+    jButtonOpenAIDefault.setText("Default");
+    jButtonOpenAIDefault.setToolTipText("Reset to default url");
+    jButtonOpenAIDefault.addActionListener(new java.awt.event.ActionListener() {
+      public void actionPerformed(java.awt.event.ActionEvent evt) {
+        jButtonOpenAIDefaultActionPerformed(evt);
+      }
+    });
 
     javax.swing.GroupLayout jPanelOpenAILayout = new javax.swing.GroupLayout(jPanelOpenAI);
     jPanelOpenAI.setLayout(jPanelOpenAILayout);
@@ -3976,29 +4058,39 @@ public class JOptionDialog extends javax.swing.JDialog {
       .addGroup(jPanelOpenAILayout.createSequentialGroup()
         .addContainerGap()
         .addGroup(jPanelOpenAILayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-          .addComponent(jLabelModelGeminiOpenAI, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+          .addComponent(jLabelUrlOpenAI, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+          .addComponent(jLabelModelOpenAI, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
           .addComponent(jLabelApiOpenAI, javax.swing.GroupLayout.DEFAULT_SIZE, 49, Short.MAX_VALUE))
         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-        .addGroup(jPanelOpenAILayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-          .addComponent(jLabelEgOpenAI, javax.swing.GroupLayout.DEFAULT_SIZE, 315, Short.MAX_VALUE)
-          .addComponent(jTextFieldModelOpenAI)
-          .addComponent(jPasswordFieldApiOpenAI))
-        .addContainerGap(429, Short.MAX_VALUE))
+        .addGroup(jPanelOpenAILayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+          .addGroup(jPanelOpenAILayout.createSequentialGroup()
+            .addComponent(jLabelEgOpenAI, javax.swing.GroupLayout.PREFERRED_SIZE, 315, javax.swing.GroupLayout.PREFERRED_SIZE)
+            .addGap(0, 90, Short.MAX_VALUE))
+          .addComponent(jTextFieldUrlOpenAI)
+          .addComponent(jPasswordFieldApiOpenAI)
+          .addComponent(jTextFieldModelOpenAI))
+        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+        .addComponent(jButtonOpenAIDefault)
+        .addGap(260, 260, 260))
     );
     jPanelOpenAILayout.setVerticalGroup(
       jPanelOpenAILayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
       .addGroup(jPanelOpenAILayout.createSequentialGroup()
-        .addContainerGap()
+        .addGroup(jPanelOpenAILayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+          .addComponent(jLabelUrlOpenAI)
+          .addComponent(jTextFieldUrlOpenAI, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+          .addComponent(jButtonOpenAIDefault))
+        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
         .addGroup(jPanelOpenAILayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
           .addComponent(jLabelApiOpenAI)
           .addComponent(jPasswordFieldApiOpenAI, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
         .addGroup(jPanelOpenAILayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-          .addComponent(jLabelModelGeminiOpenAI)
+          .addComponent(jLabelModelOpenAI)
           .addComponent(jTextFieldModelOpenAI, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
         .addComponent(jLabelEgOpenAI)
-        .addContainerGap(564, Short.MAX_VALUE))
+        .addContainerGap(540, Short.MAX_VALUE))
     );
 
     jPanelAIParam.add(jPanelOpenAI, "OpenAI");
@@ -5307,6 +5399,33 @@ public class JOptionDialog extends javax.swing.JDialog {
     option.modelOpenCode=jTextFieldModelOpenCode.getText();
   }//GEN-LAST:event_jTextFieldModelOpenCodeFocusLost
 
+  private void jButtonOpenAIDefaultActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonOpenAIDefaultActionPerformed
+    option.urlOpenAI=AIBackendConfig.ENDPOINT_OPENAI;
+    jTextFieldUrlOpenAI.setText(option.urlOpenAI);    
+  }//GEN-LAST:event_jButtonOpenAIDefaultActionPerformed
+
+  private void jTextFieldUrlOpenAIFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_jTextFieldUrlOpenAIFocusLost
+    option.urlOpenAI=jTextFieldUrlOpenAI.getText();
+  }//GEN-LAST:event_jTextFieldUrlOpenAIFocusLost
+
+  private void jTextFieldUrlGeminiFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_jTextFieldUrlGeminiFocusLost
+    option.urlGemini=jTextFieldUrlGemini.getText();
+  }//GEN-LAST:event_jTextFieldUrlGeminiFocusLost
+
+  private void jButtonGeminiDefaultActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonGeminiDefaultActionPerformed
+    option.urlGemini=AIBackendConfig.ENDPOINT_GEMINI;
+    jTextFieldUrlGemini.setText(option.urlGemini);   
+  }//GEN-LAST:event_jButtonGeminiDefaultActionPerformed
+
+  private void jTextFieldUrlClaudeFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_jTextFieldUrlClaudeFocusLost
+    option.urlClaude=jTextFieldUrlClaude.getText();
+  }//GEN-LAST:event_jTextFieldUrlClaudeFocusLost
+
+  private void jButtonClaudeDefaultActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonClaudeDefaultActionPerformed
+    option.urlClaude=AIBackendConfig.ENDPOINT_ANTHROPIC;
+    jTextFieldUrlClaude.setText(option.urlClaude);   
+  }//GEN-LAST:event_jButtonClaudeDefaultActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -5366,8 +5485,11 @@ public class JOptionDialog extends javax.swing.JDialog {
   private sw_emulator.swing.JAcmePanel jAcmePanel;
   private javax.swing.JButton jButtonBrowse;
   private javax.swing.JButton jButtonBrowseSidId;
+  private javax.swing.JButton jButtonClaudeDefault;
   private javax.swing.JButton jButtonClose;
+  private javax.swing.JButton jButtonGeminiDefault;
   private javax.swing.JButton jButtonLoad;
+  private javax.swing.JButton jButtonOpenAIDefault;
   private javax.swing.JButton jButtonSave;
   private sw_emulator.swing.JCa65Panel jCa65Panel;
   private javax.swing.JCheckBox jCheckBoxAllowSIDFreq;
@@ -5571,9 +5693,9 @@ public class JOptionDialog extends javax.swing.JDialog {
   private javax.swing.JLabel jLabelMaxWord;
   private javax.swing.JLabel jLabelModelClaude;
   private javax.swing.JLabel jLabelModelGemini;
-  private javax.swing.JLabel jLabelModelGeminiOpenAI;
   private javax.swing.JLabel jLabelModelGeminiOpenCode;
   private javax.swing.JLabel jLabelModelGeminiOpenRouter;
+  private javax.swing.JLabel jLabelModelOpenAI;
   private javax.swing.JLabel jLabelNoconfig;
   private javax.swing.JLabel jLabelPSIDinitsong;
   private javax.swing.JLabel jLabelPSIDplaysound;
@@ -5585,6 +5707,9 @@ public class JOptionDialog extends javax.swing.JDialog {
   private javax.swing.JLabel jLabelTheme;
   private javax.swing.JLabel jLabelTmpPath;
   private javax.swing.JLabel jLabelTmpPathSidId;
+  private javax.swing.JLabel jLabelUrlClaude;
+  private javax.swing.JLabel jLabelUrlGemini;
+  private javax.swing.JLabel jLabelUrlOpenAI;
   private javax.swing.JLabel jLabelautocomment;
   private javax.swing.JList<String> jListLaf;
   private javax.swing.JPanel jPanelAI;
@@ -5731,6 +5856,9 @@ public class JOptionDialog extends javax.swing.JDialog {
   private javax.swing.JTextField jTextFieldSidFreqLo;
   private javax.swing.JTextField jTextFieldTmpPath;
   private javax.swing.JTextField jTextFieldTmpPathSidId;
+  private javax.swing.JTextField jTextFieldUrlClaude;
+  private javax.swing.JTextField jTextFieldUrlGemini;
+  private javax.swing.JTextField jTextFieldUrlOpenAI;
   private javax.swing.JTextPane jTextPaneCombinedTableLH;
   private javax.swing.JTextPane jTextPaneInverseLinearTableHL;
   private javax.swing.JTextPane jTextPaneInverseLinearTableLH;
@@ -5958,8 +6086,11 @@ public class JOptionDialog extends javax.swing.JDialog {
       jTextFieldModelClaude.setText(option.modelClaude);
       jPasswordFieldApiGemini.setText(option.apiKeyGemini);
       jTextFieldModelGemini.setText(option.modelGemini);
+      
       jPasswordFieldApiOpenAI.setText(option.apiKeyOpenAI);
       jTextFieldModelOpenAI.setText(option.modelOpenAI);
+      jTextFieldUrlOpenAI.setText(option.urlOpenAI);
+      
       jPasswordFieldApiOpenRouter.setText(option.apiKeyOpenRouter);
       jTextFieldModelOpenRouter.setText(option.modelOpenRouter);
               
@@ -6224,6 +6355,9 @@ public class JOptionDialog extends javax.swing.JDialog {
       SwingUtilities.invokeLater(new Runnable() {
         public void run() {
           model.fireTableDataChanged();  
+          
+          frame.disassembly(true);
+          
           if (option.showMiniaturePreview) frame.rSyntaxTextAreaDisMin.setText(frame.disassembly.disassembly);
           else frame.rSyntaxTextAreaDisMin.setText("");
                 
@@ -6234,9 +6368,8 @@ public class JOptionDialog extends javax.swing.JDialog {
           frame.jScrollPaneRightMin.setVisible(option.showMiniatureSource);
           
           frame.xRefPanelDis.setVisible(option.showXRefPreview);
-          frame.xRefPanelSource.setVisible(option.showXRefSource);
-          
-          frame.disassembly(true);
+          frame.xRefPanelSource.setVisible(option.showXRefSource);         
+
           frame.pack();
         }
       });

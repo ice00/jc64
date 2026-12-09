@@ -536,7 +536,12 @@ public class FileManager {
       option.asmMonoChar = Assembler.MonoChar.valueOf(in.readUTF());
       option.asmMultiChar = Assembler.MultiChar.valueOf(in.readUTF());
       option.asiMonoChar = Assembler.MonoChar.valueOf(in.readUTF());
-      option.asiMultiChar = Assembler.MultiChar.valueOf(in.readUTF());      
+      option.asiMultiChar = Assembler.MultiChar.valueOf(in.readUTF());   
+      option.urlClaude = in.readUTF();
+      option.urlGemini = in.readUTF();
+      option.urlOpenAI = in.readUTF();
+      option.urlOpenCode = in.readUTF();
+      option.urlOpenRouter = in.readUTF();
       
     } catch (FileNotFoundException e) {
          return true; 
@@ -1018,6 +1023,12 @@ public class FileManager {
       out.writeUTF(option.asmMultiChar.name());
       out.writeUTF(option.asiMonoChar.name());
       out.writeUTF(option.asiMultiChar.name());      
+      out.writeUTF(option.urlClaude);
+      out.writeUTF(option.urlGemini);
+      out.writeUTF(option.urlOpenAI);
+      out.writeUTF(option.urlOpenCode);
+      out.writeUTF(option.urlOpenRouter);
+      
       
       out.flush();
       out.close();
