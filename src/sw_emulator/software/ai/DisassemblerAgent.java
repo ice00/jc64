@@ -32,7 +32,14 @@ import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
 import java.util.function.BiConsumer;
+import java.util.function.BooleanSupplier;
 import java.util.function.Consumer;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -42,8 +49,8 @@ import org.json.JSONObject;
 import sw_emulator.software.Assembler;
 import sw_emulator.software.MemoryDasm;
 import sw_emulator.software.cpu.CpuDasm;
-import sw_emulator.swing.ai.JAgentProgressDialog;
 import sw_emulator.swing.main.Option;
+import sw_emulator.swing.ai.JAgentProgressDialog;
 
 /**
  * Autonomous AI agent that analyzes a MemoryDasm[] array and applies
@@ -88,6 +95,8 @@ import sw_emulator.swing.main.Option;
  */
 public class DisassemblerAgent {
 
+  private volatile BooleanSupplier cancelCheck = () -> false;
+  
   // ---------------------------------------------------------------------------
   // Constants
   // ---------------------------------------------------------------------------
@@ -270,19 +279,17 @@ public class DisassemblerAgent {
   public static int estimateSteps(int startAddr, int endAddr) {
     int rangeBytes  = Math.max(1, endAddr - startAddr + 1);
     int getDisasmCalls = Math.max(1, rangeBytes / 256);
-    int setLabelCalls  = Math.max(1, rangeBytes / 16);
-    int overhead       = 5;  // finish + comments + follow-up calls
+    int setLabelCalls = Math.max(1, rangeBytes / 16);
+    int overhead = 5;  // finish + comments + follow-up calls
     return Math.min(200, Math.max(10, getDisasmCalls + setLabelCalls + overhead));
   }
- 
-  
+
   /**
    * Convenience method for launching the agent from a Swing button.
    *
-   * Shows a modal progress dialog, runs the agent on a background thread,
-   * and updates the dialog as the agent works. The calling thread (EDT)
-   * is blocked by the modal dialog until the agent finishes or the user
-   * clicks Cancel.
+   * Shows a modal progress dialog, runs the agent on a background thread, and
+   * updates the dialog as the agent works. The calling thread (EDT) is blocked
+   * by the modal dialog until the agent finishes or the user clicks Cancel.
    *
    * Example usage from an ActionListener:
    * <pre>
@@ -295,44 +302,53 @@ public class DisassemblerAgent {
    *   });
    * </pre>
    *
-   * @param owner        parent JFrame for the modal dialog
-   * @param config       AI backend configuration
-   * @param startAddr    first address to analyze (inclusive)
-   * @param endAddr      last address to analyze (inclusive)
-   * @param onLabelSet   called each time a label is written to MemoryDasm
-   *                     (called on background thread – wrap in invokeLater if touching UI)
-   * @param onFinished   called when done (on EDT) with a summary message
+   * @param owner parent JFrame for the modal dialog
+   * @param config AI backend configuration
+   * @param startAddr first address to analyze (inclusive)
+   * @param endAddr last address to analyze (inclusive)
+   * @param onLabelSet called each time a label is written to MemoryDasm (called
+   * on background thread – wrap in invokeLater if touching UI)
+   * @param onFinished called when done (on EDT) with a summary message
    */
   public void analyzeWithProgress(Frame owner,
-                                   AIBackendConfig config,
-                                   int startAddr,
-                                   int endAddr,
-                                   BiConsumer<Integer, String> onLabelSet,
-                                   Consumer<String> onFinished) {
-    boolean cancelRequested = false;
-
-    int maxSteps = estimateSteps(startAddr, endAddr);
-    JAgentProgressDialog dlg = new JAgentProgressDialog(owner, maxSteps);
-
-    // Launch agent on a background thread BEFORE showing the modal dialog
+          AIBackendConfig config,
+          int startAddr,
+          int endAddr,
+          BiConsumer<Integer, String> onLabelSet,
+          Consumer<String> onFinished) {
+    
+    final JAgentProgressDialog dlg =
+            new JAgentProgressDialog(owner, estimateSteps(startAddr, endAddr));
+    cancelCheck = dlg::isCancelled;
+    
     Thread agentThread = new Thread(() -> {
       try {
         runAgent(config, startAddr, endAddr,
-            onLabelSet,
-            msg -> dlg.step(msg),              // each status update = one step
-            msg2 -> dlg.logAction(msg2));          
+                onLabelSet,
+                msg -> dlg.step(msg), // each status update = one step
+                msg2 -> dlg.logAction(msg2));
 
-        String summary = cancelRequested
-            ? "Cancelled by user."
-            : "Analysis complete.";
+        String summary = dlg.isCancelled()
+                ? "Cancelled by user."
+                : "Analysis complete.";
         dlg.finish(summary);
         SwingUtilities.invokeLater(() -> onFinished.accept(summary));
 
+      } catch (TimeoutException e) {
+          LOG.log(Level.WARNING, "Agent request timed out", e);
+          String msg = "Error: Request timed out. The model took too long to respond. Try reducing the prompt size.";
+          dlg.finish(msg);
+          SwingUtilities.invokeLater(() -> onFinished.accept(msg));
+      } catch (InterruptedException e) {
+          Thread.currentThread().interrupt();
+          String msg = "Error: Operation interrupted.";
+          dlg.finish(msg);
+          SwingUtilities.invokeLater(() -> onFinished.accept(msg));
       } catch (Exception e) {
-        LOG.log(Level.SEVERE, "Agent error", e);
-        String msg = "Error: " + e.getMessage();
-        dlg.finish(msg);
-        SwingUtilities.invokeLater(() -> onFinished.accept(msg));
+          LOG.log(Level.SEVERE, "Agent error", e);
+          String msg = "Error: " + e.getMessage();
+          dlg.finish(msg);
+         SwingUtilities.invokeLater(() -> onFinished.accept(msg));
       }
     }, "DisassemblerAgent");
     agentThread.setDaemon(true);
@@ -340,8 +356,8 @@ public class DisassemblerAgent {
 
     // Show the modal dialog – this BLOCKS the EDT until dispose() is called
     dlg.setVisible(true);
-  }  
-  
+  }
+
   /**
    * Starts the autonomous analysis in a background thread. Safe to call from
    * the Swing EDT.
@@ -362,38 +378,42 @@ public class DisassemblerAgent {
           Consumer<String> onStatus,
           Consumer<String> onFinished,
           Consumer<String> onAction) {
-
     Thread t = new Thread(() -> {
       try {
         runAgent(config, startAddr, endAddr, onLabelSet, onStatus, onAction);
         onFinished.accept("Analysis complete.");
+      } catch (TimeoutException e) {
+          LOG.log(Level.WARNING, "Agent request timed out", e);
+         onFinished.accept("Error: Request timed out. The model took too long to respond. Try reducing the prompt size.");
+      } catch (InterruptedException e) {
+          Thread.currentThread().interrupt();
+          onFinished.accept("Error: Operation interrupted.");
       } catch (Exception e) {
-        LOG.log(Level.SEVERE, "Agent error", e);
-        onFinished.accept("Error: " + e.getMessage());
-      }
-    }, "DisassemblerAgent");
-    t.setDaemon(true);
-    t.start();
+          LOG.log(Level.SEVERE, "Agent error", e);
+          onFinished.accept("Error: " + e.getMessage());
+        }
+      }, "DisassemblerAgent");
+      t.setDaemon(true);
+      t.start();
   }
 
   // ---------------------------------------------------------------------------
   // Agent loop
   // ---------------------------------------------------------------------------
-  private void runAgent(AIBackendConfig config,
-          int startAddr,
-          int endAddr,
-          BiConsumer<Integer, String> onLabelSet,
-          Consumer<String> onStatus,
-          Consumer<String> onAction)
-          throws IOException {
-
-    // Conversation history – grows as the agent works
+  /**
+   * Builds the initial conversation history (system prompt + first user message) for a new analysis.
+   *
+   * @param startAddr first address to analyze (inclusive)
+   * @param endAddr last address to analyze (inclusive)
+   * @return the initial JSONArray of messages
+   */
+  private JSONArray buildInitialPrompt(int startAddr, int endAddr) {
     JSONArray messages = new JSONArray();
-
-    // Initial user message telling the agent what to do
     messages.put(new JSONObject()
             .put("role", "system")
-            .put("content", SYSTEM_PROMPT)
+            .put("content", SYSTEM_PROMPT));
+            
+    messages.put(new JSONObject()
             .put("role", "user")
             .put("content",
                     "Analyze the C64 disassembly in the address range $"
@@ -402,42 +422,67 @@ public class DisassemblerAgent {
                     + String.format("%04X", endAddr)
                     + ". Use get_disassembly to read the code, then set meaningful labels "
                     + "and comments. Call finish() when done."));
+    return messages;
+  }
 
-    onStatus.accept("Agent started – analyzing $"
-            + String.format("%04X", startAddr)
-            + "–$" + String.format("%04X", endAddr));
+  /**
+   * Resets the agent's conversation history to the initial state, keeping all
+   * applied labels and comments in the MemoryDasm array. This allows the user
+   * to force a new session without losing the analysis progress already written
+   * to the memory.
+   *
+   * @param startAddr first address to analyze (inclusive)
+   * @param endAddr last address to analyze (inclusive)
+   * @return the fresh JSONArray of messages
+   */
+  public JSONArray resetSession(int startAddr, int endAddr) {
+    LOG.info("Agent session reset – keeping applied labels, clearing conversation history.");
+    return buildInitialPrompt(startAddr, endAddr);
+  }
 
-    int iterations = 0;
+  private void runAgent(AIBackendConfig config, int startAddr, int endAddr, BiConsumer<Integer, String> onLabelSet, Consumer<String> onStatus, Consumer<String> onAction) throws IOException, TimeoutException, InterruptedException {
 
-    while (iterations++ < MAX_ITERATIONS) {
+      // Conversation history – built from initial prompt, pruned to fit context window
+      JSONArray messages = buildInitialPrompt(startAddr, endAddr);
 
-      // Call the AI
-      JSONObject response = callApi(config, messages);
-      JSONObject choice = response.getJSONArray("choices").getJSONObject(0);
-      JSONObject message = choice.getJSONObject("message");
+      onStatus.accept("Agent started – analyzing $"
+              + String.format("%04X", startAddr)
+              + "–$" + String.format("%04X", endAddr));
 
-      // Add assistant message to history
-      messages.put(message);
+      int iterations = 0;
 
-      String finishReason = choice.getString("finish_reason");
+      while (iterations++ < MAX_ITERATIONS && !cancelCheck.getAsBoolean()) {
 
-      // No tool calls → agent replied with plain text (shouldn't happen, but handle it)
-      if (!"tool_calls".equals(finishReason)) {
-        LOG.info("Agent finished with reason: " + finishReason);
-        break;
-      }
+        // Automatically trim history to stay within the AI's context window
+        messages = trimHistory(messages);
 
-      JSONArray toolCalls = message.optJSONArray("tool_calls");
-      if (toolCalls == null || toolCalls.isEmpty()) {
-        break;
-      }
+        // Call the AI
+        JSONObject response = callApi(config, messages);
+        JSONObject choice = response.getJSONArray("choices").getJSONObject(0);
+        JSONObject message = choice.getJSONObject("message");
 
-      boolean done = false;
+        // Add assistant message to history
+        messages.put(message);
 
-      // Execute each tool call the AI requested
-      for (int i = 0; i < toolCalls.length(); i++) {
-        JSONObject call = toolCalls.getJSONObject(i);
-        String callId = call.getString("id");
+        String finishReason = choice.getString("finish_reason");
+
+        // No tool calls → agent replied with plain text (shouldn't happen, but handle it)
+        if (!"tool_calls".equals(finishReason)) {
+          LOG.info("Agent finished with reason: " + finishReason);
+          break;
+        }
+
+        JSONArray toolCalls = message.optJSONArray("tool_calls");
+        if (toolCalls == null || toolCalls.isEmpty()) {
+          break;
+        }
+
+        boolean done = false;
+
+        // Execute each tool call the AI requested
+        for (int i = 0; i < toolCalls.length(); i++) {
+          JSONObject call = toolCalls.getJSONObject(i);
+          String callId = call.getString("id");
         String toolName = call.getJSONObject("function").getString("name");
         JSONObject args = new JSONObject(
                 call.getJSONObject("function").getString("arguments"));
@@ -473,7 +518,39 @@ public class DisassemblerAgent {
   // Tool execution
   // ---------------------------------------------------------------------------
   
- /**
+  /**
+   * Trims the conversation history to stay within the AI's context window.
+   * Keeps the system prompt, the initial user instruction, and the last 8 turns (16 messages).
+   *
+   * @param messages the current conversation history
+   * @return the trimmed history
+   */
+   private JSONArray trimHistory(JSONArray messages) {
+    final int MAX_KEEP = 18;
+
+    if (messages.length() <= MAX_KEEP) {
+      return messages;
+    }
+
+    JSONArray fresh = new JSONArray();
+    fresh.put(messages.getJSONObject(0));
+    fresh.put(messages.getJSONObject(1));
+
+    int startCut = messages.length() - 16;
+    // Never start the kept window with a "tool" result: its assistant
+    // "tool_calls" message would have been cut and providers reject it.
+    while (startCut < messages.length()
+            && "tool".equals(messages.getJSONObject(startCut).optString("role"))) {
+      startCut++;
+    }
+    for (int i = startCut; i < messages.length(); i++) {
+      fresh.put(messages.getJSONObject(i));
+    }
+
+    return fresh;
+  }
+
+  /**
    * Parses an address from a JSON argument that may be:
    *   - an integer:  {"address": 49165}
    *   - a decimal string: {"address": "49165"}
@@ -802,8 +879,9 @@ public class DisassemblerAgent {
    * @param type The desired classification: "code", "data", or "garbage".
    * @return A status message indicating success or an error if the type is invalid.
    * @throws IllegalArgumentException if an invalid type string is passed.
-   *         (Note: The method currently returns an error string instead, so this tag
-   *         is informational; consider using Exception for strict enforcement in future refactors.)
+   *         (Note: The method currently returns an error string instead, so this tag is
+   * informational; consider using Exception for strict enforcement in future
+   * refactors.)
    */
   private String toolSetMemoryType(int addr, String type) {
     addr = clamp(addr);
@@ -841,70 +919,94 @@ public class DisassemblerAgent {
   }
 
   /**
-   * Executes an HTTP POST request to an AI API endpoint, sending a structured JSON payload.
+   * Executes an HTTP POST request to an AI API endpoint, sending a structured
+   * JSON payload.
    * <p>
-   * This method handles connection setup, authentication header injection,
-   * and response parsing. It supports extra custom headers defined in the configuration.
+   * This method handles connection setup, authentication header injection, and
+   * response parsing. It supports extra custom headers defined in the
+   * configuration.
    *
    * @param config The configuration object containing the API endpoint, model,
-   *               timeout settings, and authentication details.
+   * timeout settings, and authentication details.
    * @param messages An array of message objects to send to the AI model.
-   * @return A {@link JSONObject} representing the parsed JSON response from the server.
+   * @return A {@link JSONObject} representing the parsed JSON response from the
+   * server.
    * @throws IOException If the HTTP request fails (connection errors) or the
-   *         server returns a non-200 status code.
+   * server returns a non-200 status code.
    */
   private JSONObject callApi(AIBackendConfig config, JSONArray messages)
-          throws IOException {
+          throws IOException, TimeoutException, InterruptedException {
+    
+      JSONObject body = new JSONObject()                      
+              .put("model", config.getModel())
+              .put("messages", messages)
+              .put("tools", TOOL_DEFINITIONS)
+              .put("tool_choice", "auto")
+              .put("max_tokens", config.getMaxOutputTokens());
+      
+      // Run HTTP call in a separate thread to enforce a hard timeout without blocking indefinitely
+      ExecutorService executor = Executors.newSingleThreadExecutor();
+      try {
+        Future<JSONObject> future = executor.submit(() -> {
+          HttpURLConnection conn
+                  = (HttpURLConnection) new URL(config.getEndpoint()).openConnection();
+          try {
+            conn.setRequestMethod("POST");
+            conn.setDoOutput(true);
+            conn.setConnectTimeout(CONNECT_TIMEOUT);
+            // No setReadTimeout needed; the Future enforces a hard timeout
+            conn.setRequestProperty("Content-Type", "application/json");
+            conn.setRequestProperty("Accept", "application/json");
 
-    JSONObject body = new JSONObject();
-    body.put("model", config.getModel());
-    body.put("max_tokens", config.getMaxOutputTokens());
-    body.put("messages", messages);
-    body.put("tools", TOOL_DEFINITIONS);
-    body.put("tool_choice", "auto");   // AI decides which tools to call
+            if (config.requiresApiKey()) {
+              String prefix = config.getAuthHeaderPrefix();
+              String value = (prefix != null && !prefix.isBlank())
+                      ? prefix + " " + config.getApiKey()
+                      : config.getApiKey();
+              conn.setRequestProperty(config.getAuthHeaderName(), value);
+            }
+            String[] extra = config.getExtraHeaders();
+            for (int i = 0; i + 1 < extra.length; i += 2) {
+              conn.setRequestProperty(extra[i], extra[i + 1]);
+            }
 
-    HttpURLConnection conn
-            = (HttpURLConnection) new URL(config.getEndpoint()).openConnection();
-    try {
-      conn.setRequestMethod("POST");
-      conn.setDoOutput(true);
-      conn.setConnectTimeout(CONNECT_TIMEOUT);
-      conn.setReadTimeout(RESPONSE_TIMEOUT);
-      conn.setRequestProperty("Content-Type", "application/json");
-      conn.setRequestProperty("Accept", "application/json");
+            byte[] bodyBytes = body.toString().getBytes(StandardCharsets.UTF_8);
+            try (OutputStream os = conn.getOutputStream()) {
+              os.write(bodyBytes);
+              os.flush();
+            }
 
-      if (config.requiresApiKey()) {
-        String prefix = config.getAuthHeaderPrefix();
-        String value = (prefix != null && !prefix.isBlank())
-                ? prefix + " " + config.getApiKey()
-                : config.getApiKey();
-        conn.setRequestProperty(config.getAuthHeaderName(), value);
-      }
-      String[] extra = config.getExtraHeaders();
-      for (int i = 0; i + 1 < extra.length; i += 2) {
-        conn.setRequestProperty(extra[i], extra[i + 1]);
-      }
+            int status = conn.getResponseCode();
+            InputStream is = (status == 200)
+                    ? conn.getInputStream() : conn.getErrorStream();
+            String resp = new String(is.readAllBytes(), StandardCharsets.UTF_8);
 
-      byte[] bodyBytes = body.toString().getBytes(StandardCharsets.UTF_8);
-      try (OutputStream os = conn.getOutputStream()) {
-        os.write(bodyBytes);
-        os.flush();
-      }
+                  if (status != 200) {
+                      throw new IOException("API error HTTP " + status + ": " + resp);
+                  }
 
-      int status = conn.getResponseCode();
-      InputStream is = (status == 200)
-              ? conn.getInputStream() : conn.getErrorStream();
-      String resp = new String(is.readAllBytes(), StandardCharsets.UTF_8);
+                  return new JSONObject(resp);
 
-      if (status != 200) {
-        throw new IOException("API error HTTP " + status + ": " + resp);
-      }
+              } finally {
+                  conn.disconnect();
+              }
+          });
 
-      return new JSONObject(resp);
-
+          // Wait up to 15 minutes for the AI to respond
+          return future.get(900, TimeUnit.SECONDS);
+      } catch (TimeoutException e) {
+          LOG.warning("Request to AI endpoint timed out after 15 minutes.");
+          throw new IOException("Timeout waiting for AI response (> 15 minutes). Try reducing the prompt size.", e);
+      } catch (InterruptedException e) {
+          Thread.currentThread().interrupt();
+          throw new IOException("Thread interrupted while waiting for AI response.", e);
+      } catch (ExecutionException ex) {
+          LOG.log(Level.SEVERE, null, ex);
     } finally {
-      conn.disconnect();
-    }
+          executor.shutdownNow();
+      }
+      
+      return new JSONObject();
   }
 
   // ---------------------------------------------------------------------------

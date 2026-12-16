@@ -537,7 +537,7 @@ public class Option {
   public String modelClaude="";
   
   /** Url for Antropic Claude*/
-  public String urlClaude=AIBackendConfig.ENDPOINT_ANTHROPIC;
+  public String urlClaude=AIBackendConfig.BASE_ANTHROPIC;
   
   
   /** Api key for Google Gemini */
@@ -547,7 +547,7 @@ public class Option {
   public String modelGemini="";
   
   /** Url for Google Gemini */
-  public String urlGemini=AIBackendConfig.ENDPOINT_GEMINI;
+  public String urlGemini=AIBackendConfig.BASE_GEMINI;
   
   
   /** Api key for OpenAI */
@@ -557,7 +557,7 @@ public class Option {
   public String modelOpenAI="";
   
   /** Url for Google Gemini */
-  public String urlOpenAI=AIBackendConfig.ENDPOINT_OPENAI;  
+  public String urlOpenAI=AIBackendConfig.BASE_OPENAI;  
   
   
   /** Api key for OpenRouter */
@@ -567,7 +567,7 @@ public class Option {
   public String modelOpenRouter="";
   
   /** Url for OpenRouter */
-  public String urlOpenRouter=AIBackendConfig.ENDPOINT_OPENROUTER;
+  public String urlOpenRouter=AIBackendConfig.BASE_OPENROUTER;
   
   
   /** Api key for OpenCode */
@@ -577,7 +577,7 @@ public class Option {
   public String modelOpenCode="";
   
   /** Url for Google Gemini */
-  public String urlOpenCode=AIBackendConfig.ENDPOINT_OPENCODE;
+  public String urlOpenCode=AIBackendConfig.BASE_OPENCODE;
   
   
   

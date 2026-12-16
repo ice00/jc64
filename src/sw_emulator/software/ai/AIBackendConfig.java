@@ -168,19 +168,40 @@ public final class AIBackendConfig {
   private final int localPort;
 
   // ---------------------------------------------------------------------------
+  // Shared Path Constants
+  // ---------------------------------------------------------------------------
+
+  /** Shared suffix path for OpenAI-compatible chat completions API. */
+  private static final String PATH_CHAT_COMPLETIONS     = "/chat/completions";
+
+  /**
+   * Normalizes a base URL by stripping trailing slashes and appending the chat path.
+   * Prevents double slashes like "http://host/v1//v1/chat/completions".
+   */
+  private static String normalizeEndpoint(String baseUrl) {
+      if (baseUrl == null || baseUrl.isEmpty()) return PATH_CHAT_COMPLETIONS;
+      String clean = baseUrl.endsWith("/") ? baseUrl.substring(0, baseUrl.length() - 1) : baseUrl;
+      return clean + PATH_CHAT_COMPLETIONS;
+  }
+
+  // ---------------------------------------------------------------------------
   // Default Endpoint Constants
   // ---------------------------------------------------------------------------
 
-  /** Default endpoint for Anthropic Claude via OpenAI-compatible API */
-  public static final String ENDPOINT_ANTHROPIC         = "https://api.anthropic.com/v1/chat/completions";
-  /** Default endpoint for Google Gemini via OpenAI-compatible API */
-  public static final String ENDPOINT_GEMINI            = "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions";
-  /** Default endpoint for OpenAI */
-  public static final String ENDPOINT_OPENAI            = "https://api.openai.com/v1/chat/completions";
-  /** Default endpoint for OpenRouter */
-  public static final String ENDPOINT_OPENROUTER        = "https://openrouter.ai/api/v1/chat/completions";
-  /** Default endpoint for OpenCode.ai */
-  public static final String ENDPOINT_OPENCODE          = "https://api.opencode.ai/v1/chat/completions";
+  /** Base domain for Anthropic Claude. */
+  public static final String BASE_ANTHROPIC            = "https://api.anthropic.com/v1";
+
+   /** Base domain for Google Gemini. */
+  public static final String BASE_GEMINI               = "https://generativelanguage.googleapis.com/v1beta/openai";
+
+  /** Base domain for OpenAI. */
+  public static final String BASE_OPENAI               = "https://api.openai.com/v1";
+
+  /** Base domain for OpenRouter. */
+  public static final String BASE_OPENROUTER           = "https://openrouter.ai/api/v1";
+
+  /** Base domain for OpenCode.ai. */
+  public static final String BASE_OPENCODE             = "https://api.opencode.ai/v1";
 
   // ---------------------------------------------------------------------------
   // Private constructor – use Builder or factory methods
@@ -266,11 +287,12 @@ public final class AIBackendConfig {
    *
    * @param apiKey  Anthropic API key (sk-ant-...)
    * @param model   e.g. "claude-haiku-4-5-20251001", "claude-sonnet-4-6"
+   * @param url     Url of AI service
    * @return Claude instance
    */
   public static AIBackendConfig anthropic(String apiKey, String model, String url) {
     return new Builder("Anthropic Claude")
-            .endpoint(ENDPOINT_ANTHROPIC)
+            .endpoint(normalizeEndpoint(url))
             .model(model)
             .apiKey(apiKey)
             .extraHeader("anthropic-version", "2023-06-01")
@@ -284,11 +306,12 @@ public final class AIBackendConfig {
    *
    * @param apiKey  Google AI API key (AIza...)
    * @param model   e.g. "gemini-2.0-flash", "gemini-1.5-pro"
+   * @param url     Url of AI service
    * @return Gemini instance
    */
   public static AIBackendConfig gemini(String apiKey, String model, String url) {
     return new Builder("Google Gemini")
-            .endpoint(ENDPOINT_GEMINI)
+            .endpoint(normalizeEndpoint(url))
             .model(model)
             .apiKey(apiKey)
             .authHeader("x-goog-api-key", null)  // raw key, no "Bearer" prefix
@@ -301,11 +324,12 @@ public final class AIBackendConfig {
    *
    * @param apiKey  OpenAI API key (sk-...)
    * @param model   e.g. "gpt-4o-mini", "gpt-4o"
+   * @param url     Url of AI service
    * @return OpenAI instance
    */
   public static AIBackendConfig openAI(String apiKey, String model, String url) {
     return new Builder("OpenAI")
-            .endpoint(ENDPOINT_OPENAI)
+            .endpoint(normalizeEndpoint(url))
             .model(model)
             .apiKey(apiKey)
             .maxOutputTokens(8192)
@@ -317,11 +341,12 @@ public final class AIBackendConfig {
    *
    * @param apiKey  OpenRouter API key
    * @param model   e.g. "mistralai/mistral-7b-instruct", "google/gemma-3-4b"
+   * @param url     Url of AI service
    * @return Open Router instance
    */
   public static AIBackendConfig openRouter(String apiKey, String model, String url) {
     return new Builder("OpenRouter")
-            .endpoint(ENDPOINT_OPENROUTER)
+            .endpoint(normalizeEndpoint(url))
             .model(model)
             .apiKey(apiKey)
             .maxOutputTokens(8192)
@@ -333,16 +358,16 @@ public final class AIBackendConfig {
    *
    * @param apiKey OpenCode API key
    * @param model e.g. "opencode/llama-3.1-8b", "opencode/qwen-2.5-7b"
-   * @param url The endpoint URL (optional, defaults to ENDPOINT_OPENCODE)
+   * @param url   Url of AI service
    * @return OpenCode instance
    */
   public static AIBackendConfig openCode(String apiKey, String model, String url) {
     return new Builder("OpenCode.ai")
-            .endpoint(ENDPOINT_OPENCODE)
+            .endpoint(normalizeEndpoint(url))
             .model(model)
             .apiKey(apiKey)
             .maxOutputTokens(8192)
-              .build();
+            .build();
   }
 
 
