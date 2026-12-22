@@ -81,7 +81,8 @@ public class JDasmPanel extends javax.swing.JPanel {
     buttonGroupDasmWordSwapped = new javax.swing.ButtonGroup();
     buttonGroupDasmText = new javax.swing.ButtonGroup();
     buttonGroupDasmZeroText = new javax.swing.ButtonGroup();
-    jMenuItem1 = new javax.swing.JMenuItem();
+    buttonGroupDasmMonoChar = new javax.swing.ButtonGroup();
+    buttonGroupDasmMultiChar = new javax.swing.ButtonGroup();
     jCheckBoxDasmF3Comp = new javax.swing.JCheckBox();
     jLabelDasmByteDeclaration = new javax.swing.JLabel();
     jRadioButtonDasmDotByte = new javax.swing.JRadioButton();
@@ -290,8 +291,14 @@ public class JDasmPanel extends javax.swing.JPanel {
     jRadioButtonDasmDcDotBPetasciiText = new javax.swing.JRadioButton();
     jScrollPaneDasmDcDotBPetasciiText = new javax.swing.JScrollPane();
     jTextPaneDasmDcDotBPetasciText = new javax.swing.JTextPane();
-
-    jMenuItem1.setText("jMenuItem1");
+    jLabelDasmMonorCharDeclaration = new javax.swing.JLabel();
+    jLabelDasmMultiCharDeclaration = new javax.swing.JLabel();
+    jRadioButtonDasmMacroBinMonoChar = new javax.swing.JRadioButton();
+    jRadioButtonDasmMacroBinMultiChar = new javax.swing.JRadioButton();
+    jScrollPaneDasmByteHexMultiSprite1 = new javax.swing.JScrollPane();
+    jTextPaneDasmByteHexMultiChar = new javax.swing.JTextPane();
+    jScrollPaneDasmByteHexMonoSprite1 = new javax.swing.JScrollPane();
+    jTextPaneDasmByteHexMonoChar = new javax.swing.JTextPane();
 
     jCheckBoxDasmF3Comp.setText("Make source compatible with -f3 option");
     jCheckBoxDasmF3Comp.addActionListener(new java.awt.event.ActionListener() {
@@ -656,7 +663,6 @@ public class JDasmPanel extends javax.swing.JPanel {
     jScrollPaneDasmByteHexMultiSprite.setViewportView(jTextPaneDasmByteHexMultiSprite);
 
     buttonGroupDasmMultiSprite.add(jRadioButtonDasmByteBinMultiSprite);
-    jRadioButtonDasmByteBinMultiSprite.setSelected(true);
     jRadioButtonDasmByteBinMultiSprite.addItemListener(new java.awt.event.ItemListener() {
       public void itemStateChanged(java.awt.event.ItemEvent evt) {
         jRadioButtonDasmByteBinMultiSpriteItemStateChanged(evt);
@@ -1292,37 +1298,84 @@ public class JDasmPanel extends javax.swing.JPanel {
     jTextPaneDasmDcDotBPetasciText.setText("<html>\n  <head>\n\n  </head>\n  <body>\n    <p style=\"margin-top: 0\">\n      <b>dc.b</b> <font color='red'>\"xxx\"</font><br>\n\n    </p>\n  </body>\n</html>\n");
     jScrollPaneDasmDcDotBPetasciiText.setViewportView(jTextPaneDasmDcDotBPetasciText);
 
+    jLabelDasmMonorCharDeclaration.setText("Monocolor char:");
+
+    jLabelDasmMultiCharDeclaration.setText("Multicolor char:");
+
+    buttonGroupDasmMonoChar.add(jRadioButtonDasmMacroBinMonoChar);
+    jRadioButtonDasmMacroBinMonoChar.setSelected(true);
+    jRadioButtonDasmMacroBinMonoChar.addItemListener(new java.awt.event.ItemListener() {
+      public void itemStateChanged(java.awt.event.ItemEvent evt) {
+        jRadioButtonDasmMacroBinMonoCharItemStateChanged(evt);
+      }
+    });
+
+    buttonGroupDasmMultiSprite.add(jRadioButtonDasmMacroBinMultiChar);
+    jRadioButtonDasmMacroBinMultiChar.setSelected(true);
+    jRadioButtonDasmMacroBinMultiChar.addItemListener(new java.awt.event.ItemListener() {
+      public void itemStateChanged(java.awt.event.ItemEvent evt) {
+        jRadioButtonDasmMacroBinMultiCharItemStateChanged(evt);
+      }
+    });
+
+    jScrollPaneDasmByteHexMultiSprite1.setHorizontalScrollBarPolicy(javax.swing.ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
+    jScrollPaneDasmByteHexMultiSprite1.setVerticalScrollBarPolicy(javax.swing.ScrollPaneConstants.VERTICAL_SCROLLBAR_NEVER);
+
+    jTextPaneDasmByteHexMultiChar.setEditable(false);
+    jTextPaneDasmByteHexMultiChar.setContentType("text/html"); // NOI18N
+    jTextPaneDasmByteHexMultiChar.setText("<html>\n  <head>\n\n  </head>\n  <body>\n    <p style=\"margin-top: 0\">\n      <b> [.mac]</b> <font color='red'>%b..</font><br>\n\n    </p>\n  </body>\n</html>\n");
+    jScrollPaneDasmByteHexMultiSprite1.setViewportView(jTextPaneDasmByteHexMultiChar);
+
+    jScrollPaneDasmByteHexMonoSprite1.setHorizontalScrollBarPolicy(javax.swing.ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
+    jScrollPaneDasmByteHexMonoSprite1.setVerticalScrollBarPolicy(javax.swing.ScrollPaneConstants.VERTICAL_SCROLLBAR_NEVER);
+
+    jTextPaneDasmByteHexMonoChar.setEditable(false);
+    jTextPaneDasmByteHexMonoChar.setContentType("text/html"); // NOI18N
+    jTextPaneDasmByteHexMonoChar.setText("<html>\n  <head>\n\n  </head>\n  <body>\n    <p style=\"margin-top: 0\">\n      <b> [.mac]</b> <font color='red'>%b..</font><br>\n\n    </p>\n  </body>\n</html>\n");
+    jScrollPaneDasmByteHexMonoSprite1.setViewportView(jTextPaneDasmByteHexMonoChar);
+
     javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
     this.setLayout(layout);
     layout.setHorizontalGroup(
       layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
       .addGroup(layout.createSequentialGroup()
+        .addGap(6, 6, 6)
+        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+          .addComponent(jLabelDasmStarting, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+          .addComponent(jLabelDasmOriginDeclaration, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+          .addComponent(jLabelDasmCommentDeclaration, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+          .addComponent(jLabelDasmBlockCommentDeclaration, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+          .addComponent(jLabelDasmLabelDeclaration, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+          .addComponent(jLabelDasmByteDeclaration, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+          .addComponent(jLabelDasmWordDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 146, javax.swing.GroupLayout.PREFERRED_SIZE)
+          .addComponent(jLabelDasmWordSwappedDeclaration, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+          .addComponent(jLabelDasmTribyteDeclaration, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+          .addComponent(jLabelDasmLongDeclaration, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+          .addComponent(jLabelDasmAddressDeclaration, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+          .addComponent(jLabelDasmStackWordDeclaration, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+          .addComponent(jLabelDasmMonoSpriteDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 137, javax.swing.GroupLayout.PREFERRED_SIZE)
+          .addComponent(jLabelDasmMultiSpriteDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 137, javax.swing.GroupLayout.PREFERRED_SIZE)
+          .addComponent(jLabelDasmMonorCharDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 137, javax.swing.GroupLayout.PREFERRED_SIZE)
+          .addComponent(jLabelDasmMultiCharDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 137, javax.swing.GroupLayout.PREFERRED_SIZE)
+          .addComponent(jLabelDasmTextDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 137, javax.swing.GroupLayout.PREFERRED_SIZE)
+          .addComponent(jLabelDasmNumTextDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 137, javax.swing.GroupLayout.PREFERRED_SIZE)
+          .addComponent(jLabelDasmZeroTextDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 137, javax.swing.GroupLayout.PREFERRED_SIZE)
+          .addComponent(jLabelDasmHighTextDeclaration, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+          .addComponent(jLabelDasmShiftTextDeclaration, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+          .addComponent(jLabelDasmScreenTextDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 146, javax.swing.GroupLayout.PREFERRED_SIZE)
+          .addComponent(jLabelDasmPetasciiTextDeclaration, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
           .addGroup(layout.createSequentialGroup()
-            .addContainerGap()
             .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-              .addComponent(jLabelDasmStarting, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-              .addComponent(jLabelDasmOriginDeclaration, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-              .addComponent(jLabelDasmCommentDeclaration, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-              .addComponent(jLabelDasmBlockCommentDeclaration, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-              .addComponent(jLabelDasmLabelDeclaration, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-              .addComponent(jLabelDasmByteDeclaration, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-              .addComponent(jLabelDasmWordDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 146, javax.swing.GroupLayout.PREFERRED_SIZE)
-              .addComponent(jLabelDasmWordSwappedDeclaration, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-              .addComponent(jLabelDasmTribyteDeclaration, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-              .addComponent(jLabelDasmLongDeclaration, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-              .addComponent(jLabelDasmAddressDeclaration, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-              .addComponent(jLabelDasmStackWordDeclaration, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-              .addComponent(jLabelDasmMonoSpriteDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 137, javax.swing.GroupLayout.PREFERRED_SIZE)
-              .addComponent(jLabelDasmMultiSpriteDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 137, javax.swing.GroupLayout.PREFERRED_SIZE)
-              .addComponent(jLabelDasmTextDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 137, javax.swing.GroupLayout.PREFERRED_SIZE)
-              .addComponent(jLabelDasmNumTextDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 137, javax.swing.GroupLayout.PREFERRED_SIZE)
-              .addComponent(jLabelDasmZeroTextDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 137, javax.swing.GroupLayout.PREFERRED_SIZE)
-              .addComponent(jLabelDasmHighTextDeclaration, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-              .addComponent(jLabelDasmShiftTextDeclaration, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-              .addComponent(jLabelDasmScreenTextDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 146, javax.swing.GroupLayout.PREFERRED_SIZE)
-              .addComponent(jLabelDasmPetasciiTextDeclaration, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+              .addComponent(jRadioButtonDasmMacroBinMonoChar)
+              .addComponent(jRadioButtonDasmMacroBinMultiChar))
+            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+              .addComponent(jScrollPaneDasmByteHexMonoSprite1, javax.swing.GroupLayout.DEFAULT_SIZE, 134, Short.MAX_VALUE)
+              .addComponent(jScrollPaneDasmByteHexMultiSprite1))
+            .addGap(0, 0, Short.MAX_VALUE))
+          .addGroup(layout.createSequentialGroup()
             .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
               .addComponent(jRadioButtonDasmProcStarting)
               .addComponent(jRadioButtonDasmDotOrigin)
@@ -1337,14 +1390,7 @@ public class JDasmPanel extends javax.swing.JPanel {
               .addComponent(jRadioButtonDasmDotWordAddress)
               .addComponent(jRadioButtonDasmMacroStackWord)
               .addComponent(jRadioButtonDasmByteHexMonoSprite)
-              .addComponent(jRadioButtonDasmByteHexMultiSprite)
-              .addComponent(jRadioButtonDasmDotByteText)
-              .addComponent(jRadioButtonDasmDotByteNumText)
-              .addComponent(jRadioButtonDasmDotByteZeroText)
-              .addComponent(jRadioButtonDasmDotByteHighText)
-              .addComponent(jRadioButtonDasmDotByteShiftText)
-              .addComponent(jRadioButtonDasmDotByteScreenText)
-              .addComponent(jRadioButtonDasmDotBytePetasciiText))
+              .addComponent(jRadioButtonDasmByteHexMultiSprite))
             .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
             .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
               .addComponent(jScrollPaneDasmLabelName15, javax.swing.GroupLayout.PREFERRED_SIZE, 134, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -1360,14 +1406,7 @@ public class JDasmPanel extends javax.swing.JPanel {
               .addComponent(jScrollPaneDasmDotWordAddress)
               .addComponent(jScrollPaneDasmMacroStackWord)
               .addComponent(jScrollPaneDasmByteHexMonoSprite)
-              .addComponent(jScrollPaneDasmByteHexMultiSprite)
-              .addComponent(jScrollPaneDasmDotByteText)
-              .addComponent(jScrollPaneDasmDotByteNumText)
-              .addComponent(jScrollPaneDasmDotByteZeroText)
-              .addComponent(jScrollPaneDasmDotByteHighText)
-              .addComponent(jScrollPaneDasmDotByteShiftText)
-              .addComponent(jScrollPaneDasmDotByteScreenText)
-              .addComponent(jScrollPaneDasmDotBytePetasciiText))
+              .addComponent(jScrollPaneDasmByteHexMultiSprite))
             .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
             .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
               .addComponent(jRadioButtonDasmOrigin)
@@ -1379,14 +1418,7 @@ public class JDasmPanel extends javax.swing.JPanel {
               .addComponent(jRadioButtonDasmLong)
               .addComponent(jRadioButtonDasmWordAddress)
               .addComponent(jRadioButtonDasmByteBinMonoSprite)
-              .addComponent(jRadioButtonDasmByteBinMultiSprite)
-              .addComponent(jRadioButtonDasmByteText)
-              .addComponent(jRadioButtonDasmByteNumText)
-              .addComponent(jRadioButtonDasmByteZeroText)
-              .addComponent(jRadioButtonDasmByteHighText)
-              .addComponent(jRadioButtonDasmByteShiftText)
-              .addComponent(jRadioButtonDasmByteScreenText)
-              .addComponent(jRadioButtonDasmBytePetasciiText))
+              .addComponent(jRadioButtonDasmByteBinMultiSprite))
             .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
             .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
               .addComponent(jScrollPaneDasmLabelName9, javax.swing.GroupLayout.PREFERRED_SIZE, 126, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -1398,14 +1430,7 @@ public class JDasmPanel extends javax.swing.JPanel {
               .addComponent(jScrollPaneDasmLong)
               .addComponent(jScrollPaneDasmWordAddress, javax.swing.GroupLayout.PREFERRED_SIZE, 126, javax.swing.GroupLayout.PREFERRED_SIZE)
               .addComponent(jScrollPaneDasmByteBinMonoSprite, javax.swing.GroupLayout.DEFAULT_SIZE, 126, Short.MAX_VALUE)
-              .addComponent(jScrollPaneDasmByteBinMultiSprite)
-              .addComponent(jScrollPaneDasmByteText, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE)
-              .addComponent(jScrollPaneDasmByteNumText, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE)
-              .addComponent(jScrollPaneDasmByteZeroText, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE)
-              .addComponent(jScrollPaneDasmByteHighText, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE)
-              .addComponent(jScrollPaneDasmByteShiftText, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE)
-              .addComponent(jScrollPaneDasmByteScreenText, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE)
-              .addComponent(jScrollPaneDasmBytePetAsciiText, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE))
+              .addComponent(jScrollPaneDasmByteBinMultiSprite))
             .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
             .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
               .addComponent(jRadioButtonDasmIfBlockComment)
@@ -1414,26 +1439,13 @@ public class JDasmPanel extends javax.swing.JPanel {
               .addComponent(jRadioButtonDasmDcLLong)
               .addComponent(jRadioButtonDasmDcWWordAddress)
               .addComponent(jRadioButtonDasmMacroHexMonoSprite)
-              .addComponent(jRadioButtonDasmMacroHexMultiSprite)
-              .addComponent(jRadioButtonDasmDcText)
-              .addComponent(jRadioButtonDasmDcNumText)
-              .addComponent(jRadioButtonDasmDcZeroText)
-              .addComponent(jRadioButtonDasmDcHighText)
-              .addComponent(jRadioButtonDasmDcShiftText)
-              .addComponent(jRadioButtonDasmDcScreentText)
-              .addComponent(jRadioButtonDasmDcPetasciiText))
+              .addComponent(jRadioButtonDasmMacroHexMultiSprite))
             .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
             .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
               .addComponent(jScrollPaneDasmLabelName5)
               .addComponent(jScrollPaneDasmDcWWord)
               .addComponent(jScrollPaneDasmDcLLong, javax.swing.GroupLayout.DEFAULT_SIZE, 115, Short.MAX_VALUE)
               .addComponent(jScrollPaneDasmDcWWordAddress)
-              .addGroup(layout.createSequentialGroup()
-                .addComponent(jScrollPaneDasmDcZeroPetasciiText)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jRadioButtonDasmDcDotBPetasciiText)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jScrollPaneDasmDcDotBPetasciiText, javax.swing.GroupLayout.PREFERRED_SIZE, 102, javax.swing.GroupLayout.PREFERRED_SIZE))
               .addGroup(layout.createSequentialGroup()
                 .addComponent(jScrollPaneDasmMacroHexMultiSprite)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
@@ -1446,6 +1458,69 @@ public class JDasmPanel extends javax.swing.JPanel {
                 .addComponent(jRadioButtonDasmMacroBinMonoSprite)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jScrollPaneDasmMacroBinMonoSprite, javax.swing.GroupLayout.PREFERRED_SIZE, 102, javax.swing.GroupLayout.PREFERRED_SIZE))
+              .addGroup(layout.createSequentialGroup()
+                .addComponent(jScrollPaneDasmDcByte)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jRadioButtonDasmDcBByte)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jScrollPaneDasmDCBByte, javax.swing.GroupLayout.PREFERRED_SIZE, 102, javax.swing.GroupLayout.PREFERRED_SIZE)))
+            .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
+      .addGroup(layout.createSequentialGroup()
+        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+          .addGroup(layout.createSequentialGroup()
+            .addGap(164, 164, 164)
+            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+              .addComponent(jRadioButtonDasmDotByteText)
+              .addComponent(jRadioButtonDasmDotByteNumText)
+              .addComponent(jRadioButtonDasmDotByteZeroText)
+              .addComponent(jRadioButtonDasmDotByteHighText)
+              .addComponent(jRadioButtonDasmDotByteShiftText)
+              .addComponent(jRadioButtonDasmDotByteScreenText)
+              .addComponent(jRadioButtonDasmDotBytePetasciiText))
+            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+              .addComponent(jScrollPaneDasmDotByteText)
+              .addComponent(jScrollPaneDasmDotByteNumText)
+              .addComponent(jScrollPaneDasmDotByteZeroText)
+              .addComponent(jScrollPaneDasmDotByteHighText)
+              .addComponent(jScrollPaneDasmDotByteShiftText)
+              .addComponent(jScrollPaneDasmDotByteScreenText)
+              .addComponent(jScrollPaneDasmDotBytePetasciiText))
+            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+              .addComponent(jRadioButtonDasmByteText)
+              .addComponent(jRadioButtonDasmByteNumText)
+              .addComponent(jRadioButtonDasmByteZeroText)
+              .addComponent(jRadioButtonDasmByteHighText)
+              .addComponent(jRadioButtonDasmByteShiftText)
+              .addComponent(jRadioButtonDasmByteScreenText)
+              .addComponent(jRadioButtonDasmBytePetasciiText))
+            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+              .addComponent(jScrollPaneDasmByteText, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(jScrollPaneDasmByteNumText, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(jScrollPaneDasmByteZeroText, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(jScrollPaneDasmByteHighText, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(jScrollPaneDasmByteShiftText, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(jScrollPaneDasmByteScreenText, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(jScrollPaneDasmBytePetAsciiText, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE))
+            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+              .addComponent(jRadioButtonDasmDcText)
+              .addComponent(jRadioButtonDasmDcNumText)
+              .addComponent(jRadioButtonDasmDcZeroText)
+              .addComponent(jRadioButtonDasmDcHighText)
+              .addComponent(jRadioButtonDasmDcShiftText)
+              .addComponent(jRadioButtonDasmDcScreentText)
+              .addComponent(jRadioButtonDasmDcPetasciiText))
+            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+              .addGroup(layout.createSequentialGroup()
+                .addComponent(jScrollPaneDasmDcZeroPetasciiText)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jRadioButtonDasmDcDotBPetasciiText)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jScrollPaneDasmDcDotBPetasciiText, javax.swing.GroupLayout.PREFERRED_SIZE, 102, javax.swing.GroupLayout.PREFERRED_SIZE))
               .addGroup(layout.createSequentialGroup()
                 .addComponent(jScrollPaneDasmMacroHexMonoSprite1)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
@@ -1481,17 +1556,11 @@ public class JDasmPanel extends javax.swing.JPanel {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jRadioButtonDasmDcDotBScreenText)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jScrollPaneDasmDcDotBScreenText, javax.swing.GroupLayout.PREFERRED_SIZE, 102, javax.swing.GroupLayout.PREFERRED_SIZE))
-              .addGroup(layout.createSequentialGroup()
-                .addComponent(jScrollPaneDasmDcByte)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jRadioButtonDasmDcBByte)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jScrollPaneDasmDCBByte, javax.swing.GroupLayout.PREFERRED_SIZE, 102, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                .addComponent(jScrollPaneDasmDcDotBScreenText, javax.swing.GroupLayout.PREFERRED_SIZE, 102, javax.swing.GroupLayout.PREFERRED_SIZE))))
           .addGroup(layout.createSequentialGroup()
             .addGap(6, 6, 6)
             .addComponent(jCheckBoxDasmF3Comp, javax.swing.GroupLayout.PREFERRED_SIZE, 332, javax.swing.GroupLayout.PREFERRED_SIZE)))
-        .addContainerGap(41, Short.MAX_VALUE))
+        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
     );
 
     layout.linkSize(javax.swing.SwingConstants.HORIZONTAL, new java.awt.Component[] {jScrollPaneDasmDCBByte, jScrollPaneDasmDcDotBHighText, jScrollPaneDasmDcDotBNumText, jScrollPaneDasmDcDotBPetasciiText, jScrollPaneDasmDcDotBScreenText, jScrollPaneDasmDcDotBShiftText, jScrollPaneDasmDcDotBText, jScrollPaneDasmDcDotBZeroText, jScrollPaneDasmMacroBinMonoSprite, jScrollPaneDasmMacroBinMultiSprite});
@@ -1642,6 +1711,16 @@ public class JDasmPanel extends javax.swing.JPanel {
           .addComponent(jScrollPaneDasmMacroBinMultiSprite, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
+          .addComponent(jRadioButtonDasmMacroBinMonoChar)
+          .addComponent(jScrollPaneDasmByteHexMonoSprite1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+          .addComponent(jLabelDasmMonorCharDeclaration))
+        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
+          .addComponent(jRadioButtonDasmMacroBinMultiChar)
+          .addComponent(jScrollPaneDasmByteHexMultiSprite1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+          .addComponent(jLabelDasmMultiCharDeclaration))
+        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
           .addComponent(jLabelDasmTextDeclaration)
           .addComponent(jRadioButtonDasmDotByteText)
           .addComponent(jScrollPaneDasmDotByteText, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -1717,7 +1796,7 @@ public class JDasmPanel extends javax.swing.JPanel {
           .addComponent(jScrollPaneDasmDcZeroPetasciiText, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
           .addComponent(jRadioButtonDasmDcDotBPetasciiText)
           .addComponent(jScrollPaneDasmDcDotBPetasciiText, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-        .addContainerGap(80, Short.MAX_VALUE))
+        .addContainerGap(32, Short.MAX_VALUE))
     );
   }// </editor-fold>//GEN-END:initComponents
 
@@ -1973,6 +2052,14 @@ public class JDasmPanel extends javax.swing.JPanel {
         option.dasmPetasciiText=Assembler.PetasciiText.DC_B_BYTE_PETASCIITEXT;
     }//GEN-LAST:event_jRadioButtonDasmDcDotBPetasciiTextItemStateChanged
 
+  private void jRadioButtonDasmMacroBinMonoCharItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_jRadioButtonDasmMacroBinMonoCharItemStateChanged
+       option.dasmMonoChar=Assembler.MonoChar.MACRO_BIN;
+  }//GEN-LAST:event_jRadioButtonDasmMacroBinMonoCharItemStateChanged
+
+  private void jRadioButtonDasmMacroBinMultiCharItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_jRadioButtonDasmMacroBinMultiCharItemStateChanged
+      option.dasmMultiChar=Assembler.MultiChar.MACRO_BIN;
+  }//GEN-LAST:event_jRadioButtonDasmMacroBinMultiCharItemStateChanged
+
 
   // Variables declaration - do not modify//GEN-BEGIN:variables
   private javax.swing.ButtonGroup buttonGroupDasmAddress;
@@ -1982,7 +2069,9 @@ public class JDasmPanel extends javax.swing.JPanel {
   private javax.swing.ButtonGroup buttonGroupDasmHighText;
   private javax.swing.ButtonGroup buttonGroupDasmLabel;
   private javax.swing.ButtonGroup buttonGroupDasmLong;
+  private javax.swing.ButtonGroup buttonGroupDasmMonoChar;
   private javax.swing.ButtonGroup buttonGroupDasmMonoSprite;
+  private javax.swing.ButtonGroup buttonGroupDasmMultiChar;
   private javax.swing.ButtonGroup buttonGroupDasmMultiSprite;
   private javax.swing.ButtonGroup buttonGroupDasmNumText;
   private javax.swing.ButtonGroup buttonGroupDasmOrigin;
@@ -2005,6 +2094,8 @@ public class JDasmPanel extends javax.swing.JPanel {
   private javax.swing.JLabel jLabelDasmLabelDeclaration;
   private javax.swing.JLabel jLabelDasmLongDeclaration;
   private javax.swing.JLabel jLabelDasmMonoSpriteDeclaration;
+  private javax.swing.JLabel jLabelDasmMonorCharDeclaration;
+  private javax.swing.JLabel jLabelDasmMultiCharDeclaration;
   private javax.swing.JLabel jLabelDasmMultiSpriteDeclaration;
   private javax.swing.JLabel jLabelDasmNumTextDeclaration;
   private javax.swing.JLabel jLabelDasmOriginDeclaration;
@@ -2018,7 +2109,6 @@ public class JDasmPanel extends javax.swing.JPanel {
   private javax.swing.JLabel jLabelDasmWordDeclaration;
   private javax.swing.JLabel jLabelDasmWordSwappedDeclaration;
   private javax.swing.JLabel jLabelDasmZeroTextDeclaration;
-  private javax.swing.JMenuItem jMenuItem1;
   private javax.swing.JRadioButton jRadioButtonDasmByte;
   private javax.swing.JRadioButton jRadioButtonDasmByteBinMonoSprite;
   private javax.swing.JRadioButton jRadioButtonDasmByteBinMultiSprite;
@@ -2069,7 +2159,9 @@ public class JDasmPanel extends javax.swing.JPanel {
   private javax.swing.JRadioButton jRadioButtonDasmLabelName;
   private javax.swing.JRadioButton jRadioButtonDasmLabelNameColon;
   private javax.swing.JRadioButton jRadioButtonDasmLong;
+  private javax.swing.JRadioButton jRadioButtonDasmMacroBinMonoChar;
   private javax.swing.JRadioButton jRadioButtonDasmMacroBinMonoSprite;
+  private javax.swing.JRadioButton jRadioButtonDasmMacroBinMultiChar;
   private javax.swing.JRadioButton jRadioButtonDasmMacroBinMultiSprite;
   private javax.swing.JRadioButton jRadioButtonDasmMacroHexMonoSprite;
   private javax.swing.JRadioButton jRadioButtonDasmMacroHexMultiSprite;
@@ -2085,7 +2177,9 @@ public class JDasmPanel extends javax.swing.JPanel {
   private javax.swing.JScrollPane jScrollPaneDasmByteBinMonoSprite;
   private javax.swing.JScrollPane jScrollPaneDasmByteBinMultiSprite;
   private javax.swing.JScrollPane jScrollPaneDasmByteHexMonoSprite;
+  private javax.swing.JScrollPane jScrollPaneDasmByteHexMonoSprite1;
   private javax.swing.JScrollPane jScrollPaneDasmByteHexMultiSprite;
+  private javax.swing.JScrollPane jScrollPaneDasmByteHexMultiSprite1;
   private javax.swing.JScrollPane jScrollPaneDasmByteHighText;
   private javax.swing.JScrollPane jScrollPaneDasmByteNumText;
   private javax.swing.JScrollPane jScrollPaneDasmBytePetAsciiText;
@@ -2146,7 +2240,9 @@ public class JDasmPanel extends javax.swing.JPanel {
   private javax.swing.JTextPane jTextPaneDasmByte;
   private javax.swing.JTextPane jTextPaneDasmByteBinMonoSprite;
   private javax.swing.JTextPane jTextPaneDasmByteBinMultiSprite;
+  private javax.swing.JTextPane jTextPaneDasmByteHexMonoChar;
   private javax.swing.JTextPane jTextPaneDasmByteHexMonoSprite;
+  private javax.swing.JTextPane jTextPaneDasmByteHexMultiChar;
   private javax.swing.JTextPane jTextPaneDasmByteHexMultiSprite;
   private javax.swing.JTextPane jTextPaneDasmByteHighText;
   private javax.swing.JTextPane jTextPaneDasmByteNumText;
@@ -2358,6 +2454,18 @@ public class JDasmPanel extends javax.swing.JPanel {
         jRadioButtonDasmMacroBinMultiSprite.setSelected(true);
         break;  
     }    
+    
+    switch (option.dasmMonoChar) {
+      case MACRO_BIN:
+        jRadioButtonDasmMacroBinMonoChar.setSelected(true);
+        break;  
+    }
+    
+    switch (option.dasmMultiChar) {
+      case MACRO_BIN:
+        jRadioButtonDasmMacroBinMultiChar.setSelected(true);
+        break;  
+    }      
     
     switch (option.dasmText) {
       case DOT_BYTE_TEXT:

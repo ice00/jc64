@@ -948,7 +948,11 @@ public class Option {
    
   /** DASM: multi color sprite declaration */
   public Assembler.MultiSprite dasmMultiSprite=Assembler.MultiSprite.MACRO_BIN;
+  
+  /** DASM: mono color char declaration */
   public Assembler.MonoChar dasmMonoChar=Assembler.MonoChar.MACRO_BIN;
+  
+  /** DASM: multi color char declaration */
   public Assembler.MultiChar dasmMultiChar=Assembler.MultiChar.MACRO_BIN;
   
   /** DASM: text declaration */
@@ -1014,7 +1018,11 @@ public class Option {
    
   /** TMPx: multi color sprite declaration type */
   public Assembler.MultiSprite tmpxMultiSprite=Assembler.MultiSprite.MACRO4_BIN;
+  
+  /** TMPx: mono color char declaration type */
   public Assembler.MonoChar tmpxMonoChar=Assembler.MonoChar.MACRO4_BIN;
+  
+  /** TMPx: multi color char declaration type */
   public Assembler.MultiChar tmpxMultiChar=Assembler.MultiChar.MACRO4_BIN;
   
   /** TMPx: text declaration type */
@@ -1080,7 +1088,11 @@ public class Option {
    
   /** CA65: multi color sprite */
   public Assembler.MultiSprite ca65MultiSprite=Assembler.MultiSprite.MACRO3_BIN;
+  
+  /** CA65: mono color char */
   public Assembler.MonoChar ca65MonoChar=Assembler.MonoChar.MACRO3_BIN;
+  
+  /** CA65: multi color char */
   public Assembler.MultiChar ca65MultiChar=Assembler.MultiChar.MACRO3_BIN;
   
   /** CA65: text declaration */
@@ -1141,12 +1153,16 @@ public class Option {
   /** ACME: stack word declaration */
   public Assembler.StackWord acmeStackWord=Assembler.StackWord.MACRO2_STACKWORD;
   
-  /** ACME: mono color sprite*/
+  /** ACME: mono color sprite */
   public Assembler.MonoSprite acmeMonoSprite=Assembler.MonoSprite.MACRO2_BIN;
    
   /** ACME: multi color sprite */
   public Assembler.MultiSprite acmeMultiSprite=Assembler.MultiSprite.MACRO2_BIN;
+  
+  /** ACME: mono color char */
   public Assembler.MonoChar acmeMonoChar=Assembler.MonoChar.MACRO2_BIN;
+  
+  /** ACME: multi color char */
   public Assembler.MultiChar acmeMultiChar=Assembler.MultiChar.MACRO2_BIN;
   
   /** ACME: text declaration */
@@ -1210,12 +1226,16 @@ public class Option {
   /** KickAssembler: stack word declaration */
   public Assembler.StackWord kickStackWord=Assembler.StackWord.MACRO1_STACKWORD;  
   
-  /** KickAssembler: mono color sprite*/
+  /** KickAssembler: mono color sprite */
   public Assembler.MonoSprite kickMonoSprite=Assembler.MonoSprite.MACRO1_BIN;
    
   /** KickAsembler: multi color sprite */
   public Assembler.MultiSprite kickMultiSprite=Assembler.MultiSprite.MACRO1_BIN;
+  
+  /** KickAssembler: mono color char */
   public Assembler.MonoChar kickMonoChar=Assembler.MonoChar.MACRO1_BIN;
+  
+  /** KickAsembler: multi color char */
   public Assembler.MultiChar kickMultiChar=Assembler.MultiChar.MACRO1_BIN;  
     
   /** KickAsembler: text declaration type */
@@ -1276,12 +1296,16 @@ public class Option {
   /** Glass: Stack Word declaration */
   public Assembler.StackWord glassStackWord=Assembler.StackWord.MACRO4_STACKWORD;  
   
-  /** Glass: mono color sprite*/
+  /** Glass: mono color sprite */
   public Assembler.MonoSprite glassMonoSprite=Assembler.MonoSprite.BYTE_BIN;
    
   /** Glass: multi color sprite */
   public Assembler.MultiSprite glassMultiSprite=Assembler.MultiSprite.BYTE_BIN;
+  
+  /** Glass: mono color char */
   public Assembler.MonoChar glassMonoChar=Assembler.MonoChar.BYTE_BIN;
+  
+  /** Glass: multi color char */
   public Assembler.MultiChar glassMultiChar=Assembler.MultiChar.BYTE_BIN;
       
   /** Glass: text declaration type */
@@ -1348,7 +1372,11 @@ public class Option {
    
   /** 64Tass: multi color sprite */
   public Assembler.MultiSprite tass64MultiSprite=Assembler.MultiSprite.MACRO4_BIN;
+  
+  /** 64Tass: mono color char */
   public Assembler.MonoChar tass64MonoChar=Assembler.MonoChar.MACRO4_BIN;
+    
+  /** 64Tass: multi color char */
   public Assembler.MultiChar tass64MultiChar=Assembler.MultiChar.MACRO4_BIN;
   
   /** 64Tass: text declaration type */
@@ -1416,7 +1444,11 @@ public class Option {
    
   /** AS(M): multi color sprite declaration */
   public Assembler.MultiSprite asmMultiSprite=Assembler.MultiSprite.MACRO6_BIN;
+  
+  /** AS(M): mono color char declaration */
   public Assembler.MonoChar asmMonoChar=Assembler.MonoChar.MACRO6_BIN;
+  
+  /** AS(M): multi color char declaration */
   public Assembler.MultiChar asmMultiChar=Assembler.MultiChar.MACRO6_BIN;
   
   /** AS(M): text declaration */
@@ -1484,7 +1516,11 @@ public class Option {
    
   /** AS(I): multi color sprite declaration */
   public Assembler.MultiSprite asiMultiSprite=Assembler.MultiSprite.MACRO6_BIN;
+  
+  /** AS(I): multi color char declaration */
   public Assembler.MonoChar asiMonoChar=Assembler.MonoChar.MACRO6_BIN;
+  
+  /** AS(I): multi color char declaration */
   public Assembler.MultiChar asiMultiChar=Assembler.MultiChar.MACRO6_BIN;
   
   /** AS(I): text declaration */

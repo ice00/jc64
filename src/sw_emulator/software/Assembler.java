@@ -3627,7 +3627,9 @@ public class Assembler {
     */ 
    public enum MonoChar implements ActionType {
      BYTE_HEX, BYTE_BIN, TWENTYFOUR_HEX, TWENTYFOUR_BIN,
-     MACRO_HEX, MACRO_BIN, MACRO1_HEX, MACRO1_BIN, MACRO2_HEX, MACRO2_BIN,
+     MACRO_HEX, 
+     MACRO_BIN,     // [.mac] %b..    (Dasm) 
+     MACRO1_HEX, MACRO1_BIN, MACRO2_HEX, MACRO2_BIN,
      MACRO3_HEX, MACRO3_BIN, MACRO4_HEX, MACRO4_BIN, MACRO5_HEX, MACRO5_BIN,
      MACRO6_HEX, MACRO6_BIN;
      @Override

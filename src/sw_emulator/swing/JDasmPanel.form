@@ -44,10 +44,9 @@
     </Component>
     <Component class="javax.swing.ButtonGroup" name="buttonGroupDasmZeroText">
     </Component>
-    <Component class="javax.swing.JMenuItem" name="jMenuItem1">
-      <Properties>
-        <Property name="text" type="java.lang.String" value="jMenuItem1"/>
-      </Properties>
+    <Component class="javax.swing.ButtonGroup" name="buttonGroupDasmMonoChar">
+    </Component>
+    <Component class="javax.swing.ButtonGroup" name="buttonGroupDasmMultiChar">
     </Component>
   </NonVisualComponents>
   <AuxValues>
@@ -66,33 +65,47 @@
     <DimensionLayout dim="0">
       <Group type="103" groupAlignment="0" attributes="0">
           <Group type="102" attributes="0">
+              <EmptySpace min="-2" pref="6" max="-2" attributes="0"/>
               <Group type="103" groupAlignment="0" attributes="0">
-                  <Group type="102" attributes="0">
-                      <EmptySpace max="-2" attributes="0"/>
+                  <Component id="jLabelDasmStarting" linkSize="5" alignment="0" max="32767" attributes="0"/>
+                  <Component id="jLabelDasmOriginDeclaration" linkSize="5" alignment="0" max="32767" attributes="0"/>
+                  <Component id="jLabelDasmCommentDeclaration" linkSize="5" alignment="0" max="32767" attributes="0"/>
+                  <Component id="jLabelDasmBlockCommentDeclaration" linkSize="5" alignment="0" max="32767" attributes="0"/>
+                  <Component id="jLabelDasmLabelDeclaration" linkSize="5" alignment="0" max="32767" attributes="0"/>
+                  <Component id="jLabelDasmByteDeclaration" linkSize="5" alignment="0" max="32767" attributes="0"/>
+                  <Component id="jLabelDasmWordDeclaration" linkSize="5" alignment="0" min="-2" pref="146" max="-2" attributes="0"/>
+                  <Component id="jLabelDasmWordSwappedDeclaration" linkSize="5" alignment="0" max="32767" attributes="0"/>
+                  <Component id="jLabelDasmTribyteDeclaration" linkSize="5" alignment="0" max="32767" attributes="0"/>
+                  <Component id="jLabelDasmLongDeclaration" linkSize="5" alignment="0" max="32767" attributes="0"/>
+                  <Component id="jLabelDasmAddressDeclaration" linkSize="5" alignment="0" max="32767" attributes="0"/>
+                  <Component id="jLabelDasmStackWordDeclaration" linkSize="5" alignment="0" max="32767" attributes="0"/>
+                  <Component id="jLabelDasmMonoSpriteDeclaration" linkSize="5" alignment="0" min="-2" pref="137" max="-2" attributes="0"/>
+                  <Component id="jLabelDasmMultiSpriteDeclaration" linkSize="5" alignment="0" min="-2" pref="137" max="-2" attributes="0"/>
+                  <Component id="jLabelDasmMonorCharDeclaration" alignment="0" min="-2" pref="137" max="-2" attributes="0"/>
+                  <Component id="jLabelDasmMultiCharDeclaration" alignment="0" min="-2" pref="137" max="-2" attributes="0"/>
+                  <Component id="jLabelDasmTextDeclaration" linkSize="5" alignment="0" min="-2" pref="137" max="-2" attributes="0"/>
+                  <Component id="jLabelDasmNumTextDeclaration" linkSize="5" alignment="0" min="-2" pref="137" max="-2" attributes="0"/>
+                  <Component id="jLabelDasmZeroTextDeclaration" linkSize="5" alignment="0" min="-2" pref="137" max="-2" attributes="0"/>
+                  <Component id="jLabelDasmHighTextDeclaration" linkSize="5" alignment="0" max="32767" attributes="0"/>
+                  <Component id="jLabelDasmShiftTextDeclaration" linkSize="5" alignment="0" max="32767" attributes="0"/>
+                  <Component id="jLabelDasmScreenTextDeclaration" linkSize="5" alignment="0" min="-2" pref="146" max="-2" attributes="0"/>
+                  <Component id="jLabelDasmPetasciiTextDeclaration" linkSize="5" alignment="0" max="32767" attributes="0"/>
+              </Group>
+              <EmptySpace type="unrelated" max="-2" attributes="0"/>
+              <Group type="103" groupAlignment="0" attributes="0">
+                  <Group type="102" alignment="0" attributes="0">
                       <Group type="103" groupAlignment="0" attributes="0">
-                          <Component id="jLabelDasmStarting" linkSize="5" alignment="0" max="32767" attributes="0"/>
-                          <Component id="jLabelDasmOriginDeclaration" linkSize="5" alignment="0" max="32767" attributes="0"/>
-                          <Component id="jLabelDasmCommentDeclaration" linkSize="5" alignment="0" max="32767" attributes="0"/>
-                          <Component id="jLabelDasmBlockCommentDeclaration" linkSize="5" alignment="0" max="32767" attributes="0"/>
-                          <Component id="jLabelDasmLabelDeclaration" linkSize="5" alignment="0" max="32767" attributes="0"/>
-                          <Component id="jLabelDasmByteDeclaration" linkSize="5" alignment="0" max="32767" attributes="0"/>
-                          <Component id="jLabelDasmWordDeclaration" linkSize="5" alignment="0" min="-2" pref="146" max="-2" attributes="0"/>
-                          <Component id="jLabelDasmWordSwappedDeclaration" linkSize="5" alignment="0" max="32767" attributes="0"/>
-                          <Component id="jLabelDasmTribyteDeclaration" linkSize="5" alignment="0" max="32767" attributes="0"/>
-                          <Component id="jLabelDasmLongDeclaration" linkSize="5" alignment="0" max="32767" attributes="0"/>
-                          <Component id="jLabelDasmAddressDeclaration" linkSize="5" alignment="0" max="32767" attributes="0"/>
-                          <Component id="jLabelDasmStackWordDeclaration" linkSize="5" alignment="0" max="32767" attributes="0"/>
-                          <Component id="jLabelDasmMonoSpriteDeclaration" linkSize="5" alignment="0" min="-2" pref="137" max="-2" attributes="0"/>
-                          <Component id="jLabelDasmMultiSpriteDeclaration" linkSize="5" alignment="0" min="-2" pref="137" max="-2" attributes="0"/>
-                          <Component id="jLabelDasmTextDeclaration" linkSize="5" alignment="0" min="-2" pref="137" max="-2" attributes="0"/>
-                          <Component id="jLabelDasmNumTextDeclaration" linkSize="5" alignment="0" min="-2" pref="137" max="-2" attributes="0"/>
-                          <Component id="jLabelDasmZeroTextDeclaration" linkSize="5" alignment="0" min="-2" pref="137" max="-2" attributes="0"/>
-                          <Component id="jLabelDasmHighTextDeclaration" linkSize="5" alignment="0" max="32767" attributes="0"/>
-                          <Component id="jLabelDasmShiftTextDeclaration" linkSize="5" alignment="0" max="32767" attributes="0"/>
-                          <Component id="jLabelDasmScreenTextDeclaration" linkSize="5" alignment="0" min="-2" pref="146" max="-2" attributes="0"/>
-                          <Component id="jLabelDasmPetasciiTextDeclaration" linkSize="5" alignment="0" max="32767" attributes="0"/>
+                          <Component id="jRadioButtonDasmMacroBinMonoChar" alignment="0" min="-2" max="-2" attributes="0"/>
+                          <Component id="jRadioButtonDasmMacroBinMultiChar" alignment="0" min="-2" max="-2" attributes="0"/>
                       </Group>
-                      <EmptySpace type="unrelated" max="-2" attributes="0"/>
+                      <EmptySpace max="-2" attributes="0"/>
+                      <Group type="103" groupAlignment="0" max="-2" attributes="0">
+                          <Component id="jScrollPaneDasmByteHexMonoSprite1" pref="134" max="32767" attributes="0"/>
+                          <Component id="jScrollPaneDasmByteHexMultiSprite1" max="32767" attributes="0"/>
+                      </Group>
+                      <EmptySpace min="0" pref="0" max="32767" attributes="0"/>
+                  </Group>
+                  <Group type="102" alignment="0" attributes="0">
                       <Group type="103" groupAlignment="0" attributes="0">
                           <Component id="jRadioButtonDasmProcStarting" alignment="0" min="-2" max="-2" attributes="0"/>
                           <Component id="jRadioButtonDasmDotOrigin" alignment="0" min="-2" max="-2" attributes="0"/>
@@ -108,13 +121,6 @@
                           <Component id="jRadioButtonDasmMacroStackWord" alignment="0" min="-2" max="-2" attributes="0"/>
                           <Component id="jRadioButtonDasmByteHexMonoSprite" alignment="0" min="-2" max="-2" attributes="0"/>
                           <Component id="jRadioButtonDasmByteHexMultiSprite" alignment="0" min="-2" max="-2" attributes="0"/>
-                          <Component id="jRadioButtonDasmDotByteText" alignment="0" min="-2" max="-2" attributes="0"/>
-                          <Component id="jRadioButtonDasmDotByteNumText" alignment="0" min="-2" max="-2" attributes="0"/>
-                          <Component id="jRadioButtonDasmDotByteZeroText" alignment="0" min="-2" max="-2" attributes="0"/>
-                          <Component id="jRadioButtonDasmDotByteHighText" alignment="0" min="-2" max="-2" attributes="0"/>
-                          <Component id="jRadioButtonDasmDotByteShiftText" alignment="0" min="-2" max="-2" attributes="0"/>
-                          <Component id="jRadioButtonDasmDotByteScreenText" alignment="0" min="-2" max="-2" attributes="0"/>
-                          <Component id="jRadioButtonDasmDotBytePetasciiText" alignment="0" min="-2" max="-2" attributes="0"/>
                       </Group>
                       <EmptySpace max="-2" attributes="0"/>
                       <Group type="103" groupAlignment="0" attributes="0">
@@ -132,13 +138,6 @@
                           <Component id="jScrollPaneDasmMacroStackWord" linkSize="4" alignment="0" max="32767" attributes="0"/>
                           <Component id="jScrollPaneDasmByteHexMonoSprite" linkSize="4" alignment="0" max="32767" attributes="0"/>
                           <Component id="jScrollPaneDasmByteHexMultiSprite" linkSize="4" alignment="0" max="32767" attributes="0"/>
-                          <Component id="jScrollPaneDasmDotByteText" linkSize="4" alignment="0" max="32767" attributes="0"/>
-                          <Component id="jScrollPaneDasmDotByteNumText" linkSize="4" alignment="0" max="32767" attributes="0"/>
-                          <Component id="jScrollPaneDasmDotByteZeroText" linkSize="4" alignment="0" max="32767" attributes="0"/>
-                          <Component id="jScrollPaneDasmDotByteHighText" linkSize="4" alignment="0" max="32767" attributes="0"/>
-                          <Component id="jScrollPaneDasmDotByteShiftText" linkSize="4" alignment="0" max="32767" attributes="0"/>
-                          <Component id="jScrollPaneDasmDotByteScreenText" linkSize="4" alignment="0" max="32767" attributes="0"/>
-                          <Component id="jScrollPaneDasmDotBytePetasciiText" linkSize="4" alignment="0" max="32767" attributes="0"/>
                       </Group>
                       <EmptySpace type="unrelated" max="-2" attributes="0"/>
                       <Group type="103" groupAlignment="0" attributes="0">
@@ -152,13 +151,6 @@
                           <Component id="jRadioButtonDasmWordAddress" alignment="0" min="-2" max="-2" attributes="0"/>
                           <Component id="jRadioButtonDasmByteBinMonoSprite" alignment="0" min="-2" max="-2" attributes="0"/>
                           <Component id="jRadioButtonDasmByteBinMultiSprite" alignment="0" min="-2" max="-2" attributes="0"/>
-                          <Component id="jRadioButtonDasmByteText" alignment="0" min="-2" max="-2" attributes="0"/>
-                          <Component id="jRadioButtonDasmByteNumText" alignment="0" min="-2" max="-2" attributes="0"/>
-                          <Component id="jRadioButtonDasmByteZeroText" alignment="0" min="-2" max="-2" attributes="0"/>
-                          <Component id="jRadioButtonDasmByteHighText" alignment="0" min="-2" max="-2" attributes="0"/>
-                          <Component id="jRadioButtonDasmByteShiftText" alignment="0" min="-2" max="-2" attributes="0"/>
-                          <Component id="jRadioButtonDasmByteScreenText" alignment="0" min="-2" max="-2" attributes="0"/>
-                          <Component id="jRadioButtonDasmBytePetasciiText" alignment="0" min="-2" max="-2" attributes="0"/>
                       </Group>
                       <EmptySpace max="-2" attributes="0"/>
                       <Group type="103" groupAlignment="0" attributes="0">
@@ -172,13 +164,6 @@
                           <Component id="jScrollPaneDasmWordAddress" linkSize="3" alignment="0" min="-2" pref="126" max="-2" attributes="0"/>
                           <Component id="jScrollPaneDasmByteBinMonoSprite" linkSize="3" alignment="0" pref="126" max="32767" attributes="0"/>
                           <Component id="jScrollPaneDasmByteBinMultiSprite" linkSize="3" alignment="0" max="32767" attributes="0"/>
-                          <Component id="jScrollPaneDasmByteText" linkSize="3" alignment="0" min="-2" pref="125" max="-2" attributes="0"/>
-                          <Component id="jScrollPaneDasmByteNumText" linkSize="3" alignment="0" min="-2" pref="125" max="-2" attributes="0"/>
-                          <Component id="jScrollPaneDasmByteZeroText" linkSize="3" alignment="0" min="-2" pref="125" max="-2" attributes="0"/>
-                          <Component id="jScrollPaneDasmByteHighText" linkSize="3" alignment="0" min="-2" pref="125" max="-2" attributes="0"/>
-                          <Component id="jScrollPaneDasmByteShiftText" linkSize="3" alignment="0" min="-2" pref="125" max="-2" attributes="0"/>
-                          <Component id="jScrollPaneDasmByteScreenText" linkSize="3" alignment="0" min="-2" pref="125" max="-2" attributes="0"/>
-                          <Component id="jScrollPaneDasmBytePetAsciiText" linkSize="3" alignment="0" min="-2" pref="125" max="-2" attributes="0"/>
                       </Group>
                       <EmptySpace type="unrelated" max="-2" attributes="0"/>
                       <Group type="103" groupAlignment="0" attributes="0">
@@ -189,13 +174,6 @@
                           <Component id="jRadioButtonDasmDcWWordAddress" alignment="0" min="-2" max="-2" attributes="0"/>
                           <Component id="jRadioButtonDasmMacroHexMonoSprite" alignment="0" min="-2" max="-2" attributes="0"/>
                           <Component id="jRadioButtonDasmMacroHexMultiSprite" alignment="0" min="-2" max="-2" attributes="0"/>
-                          <Component id="jRadioButtonDasmDcText" alignment="0" min="-2" max="-2" attributes="0"/>
-                          <Component id="jRadioButtonDasmDcNumText" alignment="0" min="-2" max="-2" attributes="0"/>
-                          <Component id="jRadioButtonDasmDcZeroText" alignment="0" min="-2" max="-2" attributes="0"/>
-                          <Component id="jRadioButtonDasmDcHighText" alignment="0" min="-2" max="-2" attributes="0"/>
-                          <Component id="jRadioButtonDasmDcShiftText" alignment="0" min="-2" max="-2" attributes="0"/>
-                          <Component id="jRadioButtonDasmDcScreentText" alignment="0" min="-2" max="-2" attributes="0"/>
-                          <Component id="jRadioButtonDasmDcPetasciiText" alignment="0" min="-2" max="-2" attributes="0"/>
                       </Group>
                       <EmptySpace max="-2" attributes="0"/>
                       <Group type="103" groupAlignment="0" attributes="0">
@@ -203,13 +181,6 @@
                           <Component id="jScrollPaneDasmDcWWord" linkSize="2" alignment="0" max="32767" attributes="0"/>
                           <Component id="jScrollPaneDasmDcLLong" linkSize="2" alignment="0" pref="115" max="32767" attributes="0"/>
                           <Component id="jScrollPaneDasmDcWWordAddress" linkSize="2" alignment="0" max="32767" attributes="0"/>
-                          <Group type="102" alignment="0" attributes="0">
-                              <Component id="jScrollPaneDasmDcZeroPetasciiText" linkSize="2" max="32767" attributes="0"/>
-                              <EmptySpace type="unrelated" max="-2" attributes="0"/>
-                              <Component id="jRadioButtonDasmDcDotBPetasciiText" min="-2" max="-2" attributes="0"/>
-                              <EmptySpace max="-2" attributes="0"/>
-                              <Component id="jScrollPaneDasmDcDotBPetasciiText" linkSize="1" min="-2" pref="102" max="-2" attributes="0"/>
-                          </Group>
                           <Group type="102" alignment="0" attributes="0">
                               <Component id="jScrollPaneDasmMacroHexMultiSprite" linkSize="2" max="32767" attributes="0"/>
                               <EmptySpace type="unrelated" max="-2" attributes="0"/>
@@ -223,6 +194,80 @@
                               <Component id="jRadioButtonDasmMacroBinMonoSprite" min="-2" max="-2" attributes="0"/>
                               <EmptySpace max="-2" attributes="0"/>
                               <Component id="jScrollPaneDasmMacroBinMonoSprite" linkSize="1" min="-2" pref="102" max="-2" attributes="0"/>
+                          </Group>
+                          <Group type="102" alignment="0" attributes="0">
+                              <Component id="jScrollPaneDasmDcByte" linkSize="2" max="32767" attributes="0"/>
+                              <EmptySpace type="unrelated" max="-2" attributes="0"/>
+                              <Component id="jRadioButtonDasmDcBByte" min="-2" max="-2" attributes="0"/>
+                              <EmptySpace max="-2" attributes="0"/>
+                              <Component id="jScrollPaneDasmDCBByte" linkSize="1" min="-2" pref="102" max="-2" attributes="0"/>
+                          </Group>
+                      </Group>
+                      <EmptySpace min="41" max="32767" attributes="0"/>
+                  </Group>
+              </Group>
+          </Group>
+          <Group type="102" attributes="0">
+              <Group type="103" groupAlignment="0" attributes="0">
+                  <Group type="102" alignment="0" attributes="0">
+                      <EmptySpace min="164" pref="164" max="-2" attributes="0"/>
+                      <Group type="103" groupAlignment="0" attributes="0">
+                          <Component id="jRadioButtonDasmDotByteText" alignment="0" min="-2" max="-2" attributes="0"/>
+                          <Component id="jRadioButtonDasmDotByteNumText" alignment="0" min="-2" max="-2" attributes="0"/>
+                          <Component id="jRadioButtonDasmDotByteZeroText" alignment="0" min="-2" max="-2" attributes="0"/>
+                          <Component id="jRadioButtonDasmDotByteHighText" alignment="0" min="-2" max="-2" attributes="0"/>
+                          <Component id="jRadioButtonDasmDotByteShiftText" alignment="0" min="-2" max="-2" attributes="0"/>
+                          <Component id="jRadioButtonDasmDotByteScreenText" alignment="0" min="-2" max="-2" attributes="0"/>
+                          <Component id="jRadioButtonDasmDotBytePetasciiText" alignment="0" min="-2" max="-2" attributes="0"/>
+                      </Group>
+                      <EmptySpace max="-2" attributes="0"/>
+                      <Group type="103" groupAlignment="0" attributes="0">
+                          <Component id="jScrollPaneDasmDotByteText" linkSize="4" alignment="0" max="32767" attributes="0"/>
+                          <Component id="jScrollPaneDasmDotByteNumText" linkSize="4" alignment="0" max="32767" attributes="0"/>
+                          <Component id="jScrollPaneDasmDotByteZeroText" linkSize="4" alignment="0" max="32767" attributes="0"/>
+                          <Component id="jScrollPaneDasmDotByteHighText" linkSize="4" alignment="0" max="32767" attributes="0"/>
+                          <Component id="jScrollPaneDasmDotByteShiftText" linkSize="4" alignment="0" max="32767" attributes="0"/>
+                          <Component id="jScrollPaneDasmDotByteScreenText" linkSize="4" alignment="0" max="32767" attributes="0"/>
+                          <Component id="jScrollPaneDasmDotBytePetasciiText" linkSize="4" alignment="0" max="32767" attributes="0"/>
+                      </Group>
+                      <EmptySpace type="unrelated" max="-2" attributes="0"/>
+                      <Group type="103" groupAlignment="0" attributes="0">
+                          <Component id="jRadioButtonDasmByteText" alignment="0" min="-2" max="-2" attributes="0"/>
+                          <Component id="jRadioButtonDasmByteNumText" alignment="0" min="-2" max="-2" attributes="0"/>
+                          <Component id="jRadioButtonDasmByteZeroText" alignment="0" min="-2" max="-2" attributes="0"/>
+                          <Component id="jRadioButtonDasmByteHighText" alignment="0" min="-2" max="-2" attributes="0"/>
+                          <Component id="jRadioButtonDasmByteShiftText" alignment="0" min="-2" max="-2" attributes="0"/>
+                          <Component id="jRadioButtonDasmByteScreenText" alignment="0" min="-2" max="-2" attributes="0"/>
+                          <Component id="jRadioButtonDasmBytePetasciiText" alignment="0" min="-2" max="-2" attributes="0"/>
+                      </Group>
+                      <EmptySpace max="-2" attributes="0"/>
+                      <Group type="103" groupAlignment="0" attributes="0">
+                          <Component id="jScrollPaneDasmByteText" linkSize="3" alignment="0" min="-2" pref="125" max="-2" attributes="0"/>
+                          <Component id="jScrollPaneDasmByteNumText" linkSize="3" alignment="0" min="-2" pref="125" max="-2" attributes="0"/>
+                          <Component id="jScrollPaneDasmByteZeroText" linkSize="3" alignment="0" min="-2" pref="125" max="-2" attributes="0"/>
+                          <Component id="jScrollPaneDasmByteHighText" linkSize="3" alignment="0" min="-2" pref="125" max="-2" attributes="0"/>
+                          <Component id="jScrollPaneDasmByteShiftText" linkSize="3" alignment="0" min="-2" pref="125" max="-2" attributes="0"/>
+                          <Component id="jScrollPaneDasmByteScreenText" linkSize="3" alignment="0" min="-2" pref="125" max="-2" attributes="0"/>
+                          <Component id="jScrollPaneDasmBytePetAsciiText" linkSize="3" alignment="0" min="-2" pref="125" max="-2" attributes="0"/>
+                      </Group>
+                      <EmptySpace type="unrelated" max="-2" attributes="0"/>
+                      <Group type="103" groupAlignment="0" attributes="0">
+                          <Component id="jRadioButtonDasmDcText" alignment="0" min="-2" max="-2" attributes="0"/>
+                          <Component id="jRadioButtonDasmDcNumText" alignment="0" min="-2" max="-2" attributes="0"/>
+                          <Component id="jRadioButtonDasmDcZeroText" alignment="0" min="-2" max="-2" attributes="0"/>
+                          <Component id="jRadioButtonDasmDcHighText" alignment="0" min="-2" max="-2" attributes="0"/>
+                          <Component id="jRadioButtonDasmDcShiftText" alignment="0" min="-2" max="-2" attributes="0"/>
+                          <Component id="jRadioButtonDasmDcScreentText" alignment="0" min="-2" max="-2" attributes="0"/>
+                          <Component id="jRadioButtonDasmDcPetasciiText" alignment="0" min="-2" max="-2" attributes="0"/>
+                      </Group>
+                      <EmptySpace max="-2" attributes="0"/>
+                      <Group type="103" groupAlignment="0" attributes="0">
+                          <Group type="102" alignment="0" attributes="0">
+                              <Component id="jScrollPaneDasmDcZeroPetasciiText" linkSize="2" max="32767" attributes="0"/>
+                              <EmptySpace type="unrelated" max="-2" attributes="0"/>
+                              <Component id="jRadioButtonDasmDcDotBPetasciiText" min="-2" max="-2" attributes="0"/>
+                              <EmptySpace max="-2" attributes="0"/>
+                              <Component id="jScrollPaneDasmDcDotBPetasciiText" linkSize="1" min="-2" pref="102" max="-2" attributes="0"/>
                           </Group>
                           <Group type="102" alignment="0" attributes="0">
                               <Component id="jScrollPaneDasmMacroHexMonoSprite1" linkSize="2" max="32767" attributes="0"/>
@@ -266,13 +311,6 @@
                               <EmptySpace max="-2" attributes="0"/>
                               <Component id="jScrollPaneDasmDcDotBScreenText" linkSize="1" min="-2" pref="102" max="-2" attributes="0"/>
                           </Group>
-                          <Group type="102" alignment="0" attributes="0">
-                              <Component id="jScrollPaneDasmDcByte" linkSize="2" max="32767" attributes="0"/>
-                              <EmptySpace type="unrelated" max="-2" attributes="0"/>
-                              <Component id="jRadioButtonDasmDcBByte" min="-2" max="-2" attributes="0"/>
-                              <EmptySpace max="-2" attributes="0"/>
-                              <Component id="jScrollPaneDasmDCBByte" linkSize="1" min="-2" pref="102" max="-2" attributes="0"/>
-                          </Group>
                       </Group>
                   </Group>
                   <Group type="102" attributes="0">
@@ -280,7 +318,7 @@
                       <Component id="jCheckBoxDasmF3Comp" min="-2" pref="332" max="-2" attributes="0"/>
                   </Group>
               </Group>
-              <EmptySpace pref="41" max="32767" attributes="0"/>
+              <EmptySpace max="32767" attributes="0"/>
           </Group>
       </Group>
     </DimensionLayout>
@@ -451,6 +489,18 @@
               </Group>
               <EmptySpace max="-2" attributes="0"/>
               <Group type="103" groupAlignment="2" attributes="0">
+                  <Component id="jRadioButtonDasmMacroBinMonoChar" alignment="2" min="-2" max="-2" attributes="0"/>
+                  <Component id="jScrollPaneDasmByteHexMonoSprite1" alignment="2" min="-2" max="-2" attributes="0"/>
+                  <Component id="jLabelDasmMonorCharDeclaration" alignment="2" min="-2" max="-2" attributes="0"/>
+              </Group>
+              <EmptySpace max="-2" attributes="0"/>
+              <Group type="103" groupAlignment="2" attributes="0">
+                  <Component id="jRadioButtonDasmMacroBinMultiChar" alignment="2" min="-2" max="-2" attributes="0"/>
+                  <Component id="jScrollPaneDasmByteHexMultiSprite1" alignment="2" min="-2" max="-2" attributes="0"/>
+                  <Component id="jLabelDasmMultiCharDeclaration" alignment="2" min="-2" max="-2" attributes="0"/>
+              </Group>
+              <EmptySpace max="-2" attributes="0"/>
+              <Group type="103" groupAlignment="2" attributes="0">
                   <Component id="jLabelDasmTextDeclaration" alignment="2" min="-2" max="-2" attributes="0"/>
                   <Component id="jRadioButtonDasmDotByteText" alignment="2" min="-2" max="-2" attributes="0"/>
                   <Component id="jScrollPaneDasmDotByteText" alignment="2" min="-2" max="-2" attributes="0"/>
@@ -533,7 +583,7 @@
                   <Component id="jRadioButtonDasmDcDotBPetasciiText" alignment="2" min="-2" max="-2" attributes="0"/>
                   <Component id="jScrollPaneDasmDcDotBPetasciiText" alignment="2" min="-2" max="-2" attributes="0"/>
               </Group>
-              <EmptySpace pref="80" max="32767" attributes="0"/>
+              <EmptySpace pref="32" max="32767" attributes="0"/>
           </Group>
       </Group>
     </DimensionLayout>
@@ -1264,7 +1314,6 @@
         <Property name="buttonGroup" type="javax.swing.ButtonGroup" editor="org.netbeans.modules.form.RADComponent$ButtonGroupPropertyEditor">
           <ComponentRef name="buttonGroupDasmMultiSprite"/>
         </Property>
-        <Property name="selected" type="boolean" value="true"/>
       </Properties>
       <Events>
         <EventHandler event="itemStateChanged" listener="java.awt.event.ItemListener" parameters="java.awt.event.ItemEvent" handler="jRadioButtonDasmByteBinMultiSpriteItemStateChanged"/>
@@ -2528,6 +2577,78 @@
             <Property name="editable" type="boolean" value="false"/>
             <Property name="contentType" type="java.lang.String" value="text/html" noResource="true"/>
             <Property name="text" type="java.lang.String" value="&lt;html&gt;&#xa;  &lt;head&gt;&#xa;&#xa;  &lt;/head&gt;&#xa;  &lt;body&gt;&#xa;    &lt;p style=&quot;margin-top: 0&quot;&gt;&#xa;      &lt;b&gt;dc.b&lt;/b&gt; &lt;font color=&apos;red&apos;&gt;&quot;xxx&quot;&lt;/font&gt;&lt;br&gt;&#xa;&#xa;    &lt;/p&gt;&#xa;  &lt;/body&gt;&#xa;&lt;/html&gt;&#xa;"/>
+          </Properties>
+        </Component>
+      </SubComponents>
+    </Container>
+    <Component class="javax.swing.JLabel" name="jLabelDasmMonorCharDeclaration">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Monocolor char:"/>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JLabel" name="jLabelDasmMultiCharDeclaration">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Multicolor char:"/>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JRadioButton" name="jRadioButtonDasmMacroBinMonoChar">
+      <Properties>
+        <Property name="buttonGroup" type="javax.swing.ButtonGroup" editor="org.netbeans.modules.form.RADComponent$ButtonGroupPropertyEditor">
+          <ComponentRef name="buttonGroupDasmMonoChar"/>
+        </Property>
+        <Property name="selected" type="boolean" value="true"/>
+      </Properties>
+      <Events>
+        <EventHandler event="itemStateChanged" listener="java.awt.event.ItemListener" parameters="java.awt.event.ItemEvent" handler="jRadioButtonDasmMacroBinMonoCharItemStateChanged"/>
+      </Events>
+    </Component>
+    <Component class="javax.swing.JRadioButton" name="jRadioButtonDasmMacroBinMultiChar">
+      <Properties>
+        <Property name="buttonGroup" type="javax.swing.ButtonGroup" editor="org.netbeans.modules.form.RADComponent$ButtonGroupPropertyEditor">
+          <ComponentRef name="buttonGroupDasmMultiSprite"/>
+        </Property>
+        <Property name="selected" type="boolean" value="true"/>
+      </Properties>
+      <Events>
+        <EventHandler event="itemStateChanged" listener="java.awt.event.ItemListener" parameters="java.awt.event.ItemEvent" handler="jRadioButtonDasmMacroBinMultiCharItemStateChanged"/>
+      </Events>
+    </Component>
+    <Container class="javax.swing.JScrollPane" name="jScrollPaneDasmByteHexMultiSprite1">
+      <Properties>
+        <Property name="horizontalScrollBarPolicy" type="int" value="31"/>
+        <Property name="verticalScrollBarPolicy" type="int" value="21"/>
+      </Properties>
+      <AuxValues>
+        <AuxValue name="autoScrollPane" type="java.lang.Boolean" value="true"/>
+      </AuxValues>
+
+      <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
+      <SubComponents>
+        <Component class="javax.swing.JTextPane" name="jTextPaneDasmByteHexMultiChar">
+          <Properties>
+            <Property name="editable" type="boolean" value="false"/>
+            <Property name="contentType" type="java.lang.String" value="text/html" noResource="true"/>
+            <Property name="text" type="java.lang.String" value="&lt;html&gt;&#xa;  &lt;head&gt;&#xa;&#xa;  &lt;/head&gt;&#xa;  &lt;body&gt;&#xa;    &lt;p style=&quot;margin-top: 0&quot;&gt;&#xa;      &lt;b&gt; [.mac]&lt;/b&gt; &lt;font color=&apos;red&apos;&gt;%b..&lt;/font&gt;&lt;br&gt;&#xa;&#xa;    &lt;/p&gt;&#xa;  &lt;/body&gt;&#xa;&lt;/html&gt;&#xa;"/>
+          </Properties>
+        </Component>
+      </SubComponents>
+    </Container>
+    <Container class="javax.swing.JScrollPane" name="jScrollPaneDasmByteHexMonoSprite1">
+      <Properties>
+        <Property name="horizontalScrollBarPolicy" type="int" value="31"/>
+        <Property name="verticalScrollBarPolicy" type="int" value="21"/>
+      </Properties>
+      <AuxValues>
+        <AuxValue name="autoScrollPane" type="java.lang.Boolean" value="true"/>
+      </AuxValues>
+
+      <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
+      <SubComponents>
+        <Component class="javax.swing.JTextPane" name="jTextPaneDasmByteHexMonoChar">
+          <Properties>
+            <Property name="editable" type="boolean" value="false"/>
+            <Property name="contentType" type="java.lang.String" value="text/html" noResource="true"/>
+            <Property name="text" type="java.lang.String" value="&lt;html&gt;&#xa;  &lt;head&gt;&#xa;&#xa;  &lt;/head&gt;&#xa;  &lt;body&gt;&#xa;    &lt;p style=&quot;margin-top: 0&quot;&gt;&#xa;      &lt;b&gt; [.mac]&lt;/b&gt; &lt;font color=&apos;red&apos;&gt;%b..&lt;/font&gt;&lt;br&gt;&#xa;&#xa;    &lt;/p&gt;&#xa;  &lt;/body&gt;&#xa;&lt;/html&gt;&#xa;"/>
           </Properties>
         </Component>
       </SubComponents>
