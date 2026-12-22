@@ -296,7 +296,8 @@ public final class AIBackendConfig {
             .model(model)
             .apiKey(apiKey)
             .extraHeader("anthropic-version", "2023-06-01")
-            .maxOutputTokens(8192)
+            .maxOutputTokens(16384)
+            .contextWindow(200_000)
             .build();
   }
 
@@ -315,7 +316,8 @@ public final class AIBackendConfig {
             .model(model)
             .apiKey(apiKey)
             .authHeader("x-goog-api-key", null)  // raw key, no "Bearer" prefix
-            .maxOutputTokens(8192)
+            .maxOutputTokens(16384)
+            .contextWindow(1_000_000)
             .build();
   }
 
@@ -332,7 +334,8 @@ public final class AIBackendConfig {
             .endpoint(normalizeEndpoint(url))
             .model(model)
             .apiKey(apiKey)
-            .maxOutputTokens(8192)
+            .maxOutputTokens(16384)
+            .contextWindow(128_000)
             .build();
   }
 
@@ -349,7 +352,8 @@ public final class AIBackendConfig {
             .endpoint(normalizeEndpoint(url))
             .model(model)
             .apiKey(apiKey)
-            .maxOutputTokens(8192)
+            .maxOutputTokens(16384)
+            .contextWindow(131_072)
             .build();
   }
 
@@ -366,7 +370,8 @@ public final class AIBackendConfig {
             .endpoint(normalizeEndpoint(url))
             .model(model)
             .apiKey(apiKey)
-            .maxOutputTokens(8192)
+            .maxOutputTokens(16384)
+            .contextWindow(131_072)
             .build();
   }
 

@@ -179,6 +179,68 @@ public class Disassembly {
   
   /** Reuse a string builder to avoid too much GC */
   private final StringBuilder builder=new StringBuilder();
+  
+  /**
+   * Builds the format-specific memory blocks for a range of logical
+   * memory addresses and disassembles them into a plain preview listing.
+   * The original blocks list is restored before returning.
+   *
+   * @param startAddr first logical memory address of the range (inclusive)
+   * @param endAddr last logical memory address of the range (inclusive)
+   * @param prg the CPU disassembler used to produce the listing
+   * @return the plain disassembly preview of the requested range, or
+   * {@code null} if there are no blocks or the range does not intersect
+   * any block
+   */
+  public String disassembleRange(int startAddr, int endAddr, CpuDasm prg) {
+    if (blocks == null || blocks.isEmpty()) {
+      return null;
+    }
+    ArrayList<Block> saved = blocks;
+    blocks = getBlocksForRange(startAddr, endAddr);
+    if (blocks.isEmpty()) {
+      blocks = saved;
+      return null;
+    }
+    StringBuilder tmp = new StringBuilder();
+    disassemblyBlocks(false, prg, tmp);
+    blocks = saved;
+    return tmp.toString();
+  }
+  
+  /**
+   * Returns the memory blocks covering the given logical address range.
+   * Each existing block is clipped to the intersection with
+   * {@code [startAddr, endAddr]}; blocks entirely outside the range are
+   * skipped. The clipped blocks share the underlying buffer of the
+   * original blocks.
+   *
+   * @param startAddr first logical memory address of the range (inclusive)
+   * @param endAddr last logical memory address of the range (inclusive)
+   * @return the clipped blocks for the requested range; empty if none
+   * intersect the requested range
+   */
+  public ArrayList<Block> getBlocksForRange(int startAddr, int endAddr) {
+    ArrayList<Block> result = new ArrayList();
+    if (blocks == null) {
+      return result;
+    }
+    for (Block b : blocks) {
+      int start = Math.max(startAddr, b.startAddress);
+      int end = Math.min(endAddr, b.endAddress);
+      if (start > end) {
+        continue;
+      }
+      Block clip = new Block();
+      clip.inB = b.inB;
+      clip.startAddress = start;
+      clip.endAddress = end;
+      clip.startBuffer = b.startBuffer + (start - b.startAddress);
+      clip.endBuffer = clip.startBuffer + (end - start);
+      result.add(clip);
+    }
+    return result;
+  }
     
   /**
    * Disassemble the given data
@@ -195,6 +257,7 @@ public class Disassembly {
    * @param binAddress eventual raw binary starting address
    * @param targetType target machine type
    * @param asSource true if disassembly output should be as a source file
+   * @param xRefManager the cross reference manager used to label the disassembly
    */
   public void dissassembly(FileType fileType, byte[] inB, Option option,  
                            MemoryDasm[] memory, Constant constant, MPR mpr,
@@ -1250,7 +1313,7 @@ public class Disassembly {
   }   
   
   /**
-   * Get the min starting address inside the blovks
+   * Get the min starting address inside the blocks
    * 
    * @return the min starting address
    */
@@ -1351,9 +1414,6 @@ public class Disassembly {
     }
   }
   
-  /**
-   * Merge blocks thare are in adjacent area, so the disassembly can be uniform
-   */
  /**
  * Merge blocks that are adjacent or overlapping, based on logical addresses.
  */

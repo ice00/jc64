@@ -47,6 +47,7 @@ import javax.swing.SwingUtilities;
 import org.json.JSONArray;
 import org.json.JSONObject;
 import sw_emulator.software.Assembler;
+import sw_emulator.software.Disassembly;
 import sw_emulator.software.MemoryDasm;
 import sw_emulator.software.cpu.CpuDasm;
 import sw_emulator.swing.main.Option;
@@ -211,6 +212,16 @@ public class DisassemblerAgent {
   private final CpuDasm dasm;
   private final byte[] buffer;   // raw memory buffer parallel to memory[]
   private final Option option;
+  
+  /**
+   * Optional {@link Disassembly} instance that already contains the
+   * format-aware memory blocks (PRG load address, PSID/NSF data offset,
+   * CRT chip selection, MPR blocks, etc.) of the currently loaded file.
+   * When set, {@link #toolGetDisassembly(int, int)} uses it to build the
+   * correct memory blocks for the requested range instead of treating the
+   * raw file buffer as memory.
+   */
+  private Disassembly disassembly;
 
   private static final Logger LOG
           = Logger.getLogger(DisassemblerAgent.class.getName());
@@ -226,8 +237,9 @@ public class DisassemblerAgent {
    * @param dasm the configured M6510Dasm instance (with option/assembler set)
    * @param option the assembler option
    * @param buffer the raw 65536-byte memory buffer (parallel to memory[])
+   * @param disassembly the disassembler instance
    */
-  public DisassemblerAgent(MemoryDasm[] memory, CpuDasm dasm, Option option, byte[] buffer) {
+  public DisassemblerAgent(MemoryDasm[] memory, CpuDasm dasm, Option option, byte[] buffer, Disassembly disassembly) {
     if (memory == null || memory.length != 65536) {
       throw new IllegalArgumentException("memory must be a 65536-element MemoryDasm array");
     }
@@ -238,9 +250,9 @@ public class DisassemblerAgent {
     this.dasm = dasm;
     this.buffer = buffer;
     this.option=option;
+    this.disassembly=disassembly;
     dasm.setMemory(memory);
-    dasm.setOption(option, new Assembler());
-          
+    dasm.setOption(option, new Assembler());          
   }
 
   /**
@@ -668,6 +680,18 @@ public class DisassemblerAgent {
 
     if (startAddr > endAddr) {
       return "Error: startAddr > endAddr";
+    }
+    
+    // --- Format-aware disassembly via the shared Disassembly instance ---
+    // The Disassembly already built the format-specific memory blocks
+    // (PRG load address, PSID/NSF data offset, CRT chip mapping, etc.),
+    // so we clip the blocks to the requested range instead of treating
+    // the raw file buffer as memory.
+    if (disassembly != null) {
+      String result = disassembly.disassembleRange(startAddr, endAddr, dasm);
+      if (result != null && !result.isBlank()) {
+        return result;
+      }
     }
 
     // --- Real disassembly via M6510Dasm ---

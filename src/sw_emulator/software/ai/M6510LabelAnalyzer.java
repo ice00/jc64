@@ -23,7 +23,9 @@
  */
 package sw_emulator.software.ai;
 
+import java.io.BufferedReader;
 import java.io.IOException;
+import java.io.InputStreamReader;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.net.HttpURLConnection;
@@ -60,9 +62,40 @@ public class M6510LabelAnalyzer {
   // ---------------------------------------------------------------------------
 
   private static final int CONNECT_TIMEOUT_MS  = 5_000;
-  private static final int RESPONSE_TIMEOUT_MS = 180_000; // 3 min – local models can be slow
+  private static final int RESPONSE_TIMEOUT_MS = 180_000*10; // 30 min – local models can be slow
   private volatile int maxTokensOverride = 0;
-  private volatile int lastPromptTokens  = 0; 
+  private volatile int lastPromptTokens  = 0;
+
+  // ---------------------------------------------------------------------------
+  // TEMP DEBUG LOGGING - remove entirely in production
+  // Logs every request body to ai-request.log and every API response to
+  // ai-response.log (both in the temp folder) so the exact payload sent to
+  // and received from the AI backend can be inspected. Flip DEBUG_LOG to
+  // false (or delete every block marked "TEMP DEBUG") when going to prod.
+  // ---------------------------------------------------------------------------
+  private static final boolean DEBUG_LOG = true;
+  private static final String DEBUG_REQUEST_FILE
+          = System.getProperty("java.io.tmpdir") + "/ai-request.log";
+  private static final String DEBUG_RESPONSE_FILE
+          = System.getProperty("java.io.tmpdir") + "/ai-response.log";
+
+  /**
+   * TEMP DEBUG - appends a timestamped entry to the given debug log file.
+   * Silently ignores I/O errors so logging never breaks the analysis.
+   *
+   * @param file    destination log file path
+   * @param content text to append
+   */
+  private static void debugLog(String file, String content) {
+    if (!DEBUG_LOG) return;
+    try (java.io.FileWriter w = new java.io.FileWriter(file, true)) {
+      w.write("=== " + new java.util.Date() + " ===\n");
+      w.write(content);
+      w.write("\n\n");
+    } catch (IOException e) {
+      LOG.log(Level.FINE, "Debug log write failed: {0}", e.getMessage());
+    }
+  } 
 
   // ---------------------------------------------------------------------------
   // System prompt
@@ -138,6 +171,7 @@ public class M6510LabelAnalyzer {
    *
    * @param config  backend to use for this call (must not be null)
    * @param source  disassembled listing
+   * @param knownLabels the known labels
    * @return the result
    * @throws java.io.IOException
    */
@@ -152,6 +186,7 @@ public class M6510LabelAnalyzer {
    * @param config       backend to use for this call (must not be null)
    * @param source       disassembled listing
    * @param knownLabels  labels confirmed in previous calls, or null
+   * @param onProgress   progress consumer
    * @return the result as map
    * @throws java.io.IOException 
    */
@@ -160,7 +195,7 @@ public class M6510LabelAnalyzer {
     applyConfig(config);
     Map<String, String> known = knownLabels != null ? knownLabels : new LinkedHashMap<>();
 
-    int ctx = AIContextChunker.detectContext(config, 8192);
+    int ctx = AIContextChunker.detectContext(config, 65536);
     LOG.log(Level.INFO, "AI context window: {0} tokens", ctx);
     AIContextChunker chunker = new AIContextChunker(ctx, config.getMaxOutputTokens());
     chunker.setPromptOverheadChars(SYSTEM_PROMPT.length());
@@ -302,7 +337,20 @@ public class M6510LabelAnalyzer {
 
     long t0 = System.currentTimeMillis();
 
-    String responseBody = httpPost(body);
+    // TEMP DEBUG: dump the exact request body sent to the AI backend
+    debugLog(DEBUG_REQUEST_FILE, body);
+
+    String responseBody;
+    try {
+      responseBody = httpPost(body);
+    } catch (IOException e) {
+      // TEMP DEBUG: also log error responses (e.g. HTTP 504 timeout bodies)
+      debugLog(DEBUG_RESPONSE_FILE, "HTTP ERROR: " + e.getMessage());
+      throw e;
+    }
+    // TEMP DEBUG: dump the full API response received from the AI backend
+    debugLog(DEBUG_RESPONSE_FILE, responseBody);
+
     long elapsed = System.currentTimeMillis() - t0;
     LOG.log(Level.INFO, "← response in {0} ms", elapsed);
     LOG.log(Level.FINE, "Response body: {0}", responseBody);
@@ -324,6 +372,9 @@ public class M6510LabelAnalyzer {
     JSONObject body = new JSONObject();
     body.put("model", config.getModel());
     body.put("max_tokens", maxTokensOverride > 0 ? maxTokensOverride : config.getMaxOutputTokens());
+    // Ask the server to stream: bytes keep flowing so intermediate proxies
+    // don't kill the request with their own idle timeout (e.g. 504 at 10 min).
+    body.put("stream", true);
 
     JSONArray messages = new JSONArray();
     messages.put(new JSONObject().put("role", "system").put("content", SYSTEM_PROMPT));
@@ -494,16 +545,74 @@ public class M6510LabelAnalyzer {
 
       int status = conn.getResponseCode();
       InputStream is = (status == 200) ? conn.getInputStream() : conn.getErrorStream();
+
+      // If the server honours "stream": true, consume the SSE stream.
+      // Bytes keep flowing the whole time so intermediate proxies
+      // (e.g. orcarouter at 172.26.90.217) never see an idle connection and
+      // do not cut the request off with their own upstream timeout
+      // (the 504 "Upstream model server timed out" at ~10 min).
+      String contentType = conn.getContentType();
+      if (status == 200 && contentType != null && contentType.contains("text/event-stream")) {
+        return consumeSse(is);
+      }
+
       String response = new String(is.readAllBytes(), StandardCharsets.UTF_8);
 
       if (status != 200) {
-        AIContextChunker.throwIfContextError(response);  
+        AIContextChunker.throwIfContextError(response);
         throw new IOException("API error HTTP " + status + " [" + config + "]: " + response);
       }
       return response;
     } finally {
       conn.disconnect();
     }
+  }
+
+  /**
+   * Consumes an SSE (text/event-stream) response body and reassembles it
+   * into a single OpenAI-compatible JSON object:
+   * {"choices":[{"message":{"content":"..."}}],"usage":{...}}
+   *
+   * Because bytes keep arriving while the model generates, the HTTP
+   * connection never goes idle and intermediate proxies do not kill the
+   * request with their own (typically 10 min) upstream timeout.
+   * extractText() then processes it transparently as if the server had
+   * returned the full JSON in one shot.
+   *
+   * @param is the SSE input stream of the response body
+   * @return a synthetic JSON string consumable by extractText()
+   * @throws IOException on I/O error while reading the stream
+   */
+  private String consumeSse(InputStream is) throws IOException {
+    StringBuilder content = new StringBuilder();
+    String usageJson = null;
+    try (BufferedReader reader = new BufferedReader(
+            new InputStreamReader(is, StandardCharsets.UTF_8))) {
+      String line;
+      while ((line = reader.readLine()) != null) {
+        if (!line.startsWith("data:")) continue;
+        String data = line.substring(5).trim();
+        if (data.isEmpty() || "[DONE]".equals(data)) continue;
+        try {
+          JSONObject ev = new JSONObject(data);
+          if (ev.optJSONObject("usage") != null) {
+            usageJson = ev.getJSONObject("usage").toString();
+          }
+          JSONArray choices = ev.optJSONArray("choices");
+          if (choices != null && choices.length() > 0) {
+            JSONObject delta = choices.getJSONObject(0).optJSONObject("delta");
+            if (delta != null) content.append(delta.optString("content", ""));
+          }
+        } catch (Exception ignore) {
+          // skip malformed / non-JSON events
+        }
+      }
+    }
+    JSONObject out = new JSONObject();
+    out.put("choices", new JSONArray().put(
+            new JSONObject().put("message", new JSONObject().put("content", content.toString()))));
+    if (usageJson != null) out.put("usage", new JSONObject(usageJson));
+    return out.toString();
   }
 
   /**
