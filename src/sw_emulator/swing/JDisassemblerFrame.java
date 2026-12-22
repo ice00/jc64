@@ -1531,7 +1531,6 @@ public class JDisassemblerFrame extends javax.swing.JFrame implements userAction
 
     jMenuItemSpriteMono.setIcon(new javax.swing.ImageIcon(getClass().getResource("/sw_emulator/swing/icons/mini/O.png"))); // NOI18N
     jMenuItemSpriteMono.setText("(O) Mark data as Monocromatic Sprite definitions");
-    jMenuItemSpriteMono.setToolTipText("");
     jMenuItemSpriteMono.addActionListener(new java.awt.event.ActionListener() {
       public void actionPerformed(java.awt.event.ActionEvent evt) {
         jMenuItemSpriteMonoActionPerformed(evt);
@@ -1541,25 +1540,24 @@ public class JDisassemblerFrame extends javax.swing.JFrame implements userAction
 
     jMenuItemSpriteMulti.setIcon(new javax.swing.ImageIcon(getClass().getResource("/sw_emulator/swing/icons/mini/F.png"))); // NOI18N
     jMenuItemSpriteMulti.setText("(F) Mark data as Multicolor Sprite definitions");
-    jMenuItemSpriteMulti.setToolTipText("");
     jMenuItemSpriteMulti.addActionListener(new java.awt.event.ActionListener() {
       public void actionPerformed(java.awt.event.ActionEvent evt) {
         jMenuItemSpriteMultiActionPerformed(evt);
       }
     });
     jPopupMenuData.add(jMenuItemSpriteMulti);
+
     jMenuItemCharMono.setIcon(new javax.swing.ImageIcon(getClass().getResource("/sw_emulator/swing/icons/mini/G.png"))); // NOI18N
     jMenuItemCharMono.setText("(G) Mark data as Monocromatic Char definitions");
-    jMenuItemCharMono.setToolTipText("");
     jMenuItemCharMono.addActionListener(new java.awt.event.ActionListener() {
       public void actionPerformed(java.awt.event.ActionEvent evt) {
         jMenuItemCharMonoActionPerformed(evt);
       }
     });
     jPopupMenuData.add(jMenuItemCharMono);
+
     jMenuItemCharMulti.setIcon(new javax.swing.ImageIcon(getClass().getResource("/sw_emulator/swing/icons/mini/J.png"))); // NOI18N
     jMenuItemCharMulti.setText("(J) Mark data as Multicolor Char definitions");
-    jMenuItemCharMulti.setToolTipText("");
     jMenuItemCharMulti.addActionListener(new java.awt.event.ActionListener() {
       public void actionPerformed(java.awt.event.ActionEvent evt) {
         jMenuItemCharMultiActionPerformed(evt);
@@ -1570,7 +1568,6 @@ public class JDisassemblerFrame extends javax.swing.JFrame implements userAction
 
     jMenuItemText.setIcon(new javax.swing.ImageIcon(getClass().getResource("/sw_emulator/swing/icons/mini/T.png"))); // NOI18N
     jMenuItemText.setText("(T) Mark data as Text");
-    jMenuItemText.setToolTipText("");
     jMenuItemText.addActionListener(new java.awt.event.ActionListener() {
       public void actionPerformed(java.awt.event.ActionEvent evt) {
         jMenuItemTextActionPerformed(evt);
@@ -1608,7 +1605,6 @@ public class JDisassemblerFrame extends javax.swing.JFrame implements userAction
 
     jMenuItemtextShifted.setIcon(new javax.swing.ImageIcon(getClass().getResource("/sw_emulator/swing/icons/mini/H.png"))); // NOI18N
     jMenuItemtextShifted.setText("(H) Mark data as Text left shifted");
-    jMenuItemtextShifted.setToolTipText("");
     jMenuItemtextShifted.addActionListener(new java.awt.event.ActionListener() {
       public void actionPerformed(java.awt.event.ActionEvent evt) {
         jMenuItemtextShiftedActionPerformed(evt);
@@ -1618,7 +1614,6 @@ public class JDisassemblerFrame extends javax.swing.JFrame implements userAction
 
     jMenuItemTextScreen.setIcon(new javax.swing.ImageIcon(getClass().getResource("/sw_emulator/swing/icons/mini/C.png"))); // NOI18N
     jMenuItemTextScreen.setText("(C) Mark data as Text converted to screen code");
-    jMenuItemTextScreen.setToolTipText("");
     jMenuItemTextScreen.addActionListener(new java.awt.event.ActionListener() {
       public void actionPerformed(java.awt.event.ActionEvent evt) {
         jMenuItemTextScreenActionPerformed(evt);
@@ -1628,7 +1623,6 @@ public class JDisassemblerFrame extends javax.swing.JFrame implements userAction
 
     jMenuItemTextPetascii.setIcon(new javax.swing.ImageIcon(getClass().getResource("/sw_emulator/swing/icons/mini/I.png"))); // NOI18N
     jMenuItemTextPetascii.setText("(I) Mark data as Text converted to petAscii code");
-    jMenuItemTextPetascii.setToolTipText("");
     jMenuItemTextPetascii.addActionListener(new java.awt.event.ActionListener() {
       public void actionPerformed(java.awt.event.ActionEvent evt) {
         jMenuItemTextPetasciiActionPerformed(evt);
@@ -2057,6 +2051,7 @@ public class JDisassemblerFrame extends javax.swing.JFrame implements userAction
       }
     });
     jMenuDataSel.add(jMenuItemSpriteMulti2);
+
     jMenuItemCharMono2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/sw_emulator/swing/icons/mini/G.png"))); // NOI18N
     jMenuItemCharMono2.setText("(G) Mark data as Monocromatic Char definitions");
     jMenuItemCharMono2.setToolTipText("");
@@ -2066,6 +2061,7 @@ public class JDisassemblerFrame extends javax.swing.JFrame implements userAction
       }
     });
     jMenuDataSel.add(jMenuItemCharMono2);
+
     jMenuItemCharMulti2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/sw_emulator/swing/icons/mini/J.png"))); // NOI18N
     jMenuItemCharMulti2.setText("(J) Mark data as Multicolor Char definitions");
     jMenuItemCharMulti2.setToolTipText("");
@@ -3850,7 +3846,6 @@ public class JDisassemblerFrame extends javax.swing.JFrame implements userAction
   jMenuItemSpriteMono1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/sw_emulator/swing/icons/mini/O.png"))); // NOI18N
   jMenuItemSpriteMono1.setMnemonic('o');
   jMenuItemSpriteMono1.setText("(O) Mark data as Monocromatic Sprite definitions");
-  jMenuItemSpriteMono1.setToolTipText("");
   jMenuItemSpriteMono1.addActionListener(new java.awt.event.ActionListener() {
     public void actionPerformed(java.awt.event.ActionEvent evt) {
       jMenuItemSpriteMono1ActionPerformed(evt);
@@ -3862,29 +3857,28 @@ public class JDisassemblerFrame extends javax.swing.JFrame implements userAction
   jMenuItemSpriteMulti1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/sw_emulator/swing/icons/mini/F.png"))); // NOI18N
   jMenuItemSpriteMulti1.setMnemonic('f');
   jMenuItemSpriteMulti1.setText("(F) Mark data as Multicolor Sprite definitions");
-  jMenuItemSpriteMulti1.setToolTipText("");
   jMenuItemSpriteMulti1.addActionListener(new java.awt.event.ActionListener() {
     public void actionPerformed(java.awt.event.ActionEvent evt) {
       jMenuItemSpriteMulti1ActionPerformed(evt);
     }
   });
   jSubMenu.add(jMenuItemSpriteMulti1);
+
   jMenuItemCharMono1.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_G, java.awt.event.InputEvent.ALT_DOWN_MASK | java.awt.event.InputEvent.CTRL_DOWN_MASK));
   jMenuItemCharMono1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/sw_emulator/swing/icons/mini/G.png"))); // NOI18N
   jMenuItemCharMono1.setMnemonic('g');
   jMenuItemCharMono1.setText("(G) Mark data as Monocromatic Char definitions");
-  jMenuItemCharMono1.setToolTipText("");
   jMenuItemCharMono1.addActionListener(new java.awt.event.ActionListener() {
     public void actionPerformed(java.awt.event.ActionEvent evt) {
       jMenuItemCharMono1ActionPerformed(evt);
     }
   });
   jSubMenu.add(jMenuItemCharMono1);
+
   jMenuItemCharMulti1.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_J, java.awt.event.InputEvent.ALT_DOWN_MASK | java.awt.event.InputEvent.CTRL_DOWN_MASK));
   jMenuItemCharMulti1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/sw_emulator/swing/icons/mini/J.png"))); // NOI18N
   jMenuItemCharMulti1.setMnemonic('j');
   jMenuItemCharMulti1.setText("(J) Mark data as Multicolor Char definitions");
-  jMenuItemCharMulti1.setToolTipText("");
   jMenuItemCharMulti1.addActionListener(new java.awt.event.ActionListener() {
     public void actionPerformed(java.awt.event.ActionEvent evt) {
       jMenuItemCharMulti1ActionPerformed(evt);
@@ -3897,7 +3891,6 @@ public class JDisassemblerFrame extends javax.swing.JFrame implements userAction
   jMenuItemText1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/sw_emulator/swing/icons/mini/T.png"))); // NOI18N
   jMenuItemText1.setMnemonic('t');
   jMenuItemText1.setText("(T) Mark data as Text");
-  jMenuItemText1.setToolTipText("");
   jMenuItemText1.addActionListener(new java.awt.event.ActionListener() {
     public void actionPerformed(java.awt.event.ActionEvent evt) {
       jMenuItemText1ActionPerformed(evt);
@@ -3931,7 +3924,6 @@ public class JDisassemblerFrame extends javax.swing.JFrame implements userAction
   jMenuItemtextHighOne1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/sw_emulator/swing/icons/mini/M.png"))); // NOI18N
   jMenuItemtextHighOne1.setMnemonic('m');
   jMenuItemtextHighOne1.setText("(M) Mark data as Text with high bit 1");
-  jMenuItemtextHighOne1.setToolTipText("");
   jMenuItemtextHighOne1.addActionListener(new java.awt.event.ActionListener() {
     public void actionPerformed(java.awt.event.ActionEvent evt) {
       jMenuItemtextHighOne1ActionPerformed(evt);
@@ -3943,7 +3935,6 @@ public class JDisassemblerFrame extends javax.swing.JFrame implements userAction
   jMenuItemtextShifted1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/sw_emulator/swing/icons/mini/H.png"))); // NOI18N
   jMenuItemtextShifted1.setMnemonic('h');
   jMenuItemtextShifted1.setText("(H) Mark data as Text left shifted");
-  jMenuItemtextShifted1.setToolTipText("");
   jMenuItemtextShifted1.addActionListener(new java.awt.event.ActionListener() {
     public void actionPerformed(java.awt.event.ActionEvent evt) {
       jMenuItemtextShifted1ActionPerformed(evt);
@@ -3955,7 +3946,6 @@ public class JDisassemblerFrame extends javax.swing.JFrame implements userAction
   jMenuItemTextScreen1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/sw_emulator/swing/icons/mini/C.png"))); // NOI18N
   jMenuItemTextScreen1.setMnemonic('c');
   jMenuItemTextScreen1.setText("(C) Mark data as Text converted to screen code");
-  jMenuItemTextScreen1.setToolTipText("");
   jMenuItemTextScreen1.addActionListener(new java.awt.event.ActionListener() {
     public void actionPerformed(java.awt.event.ActionEvent evt) {
       jMenuItemTextScreen1ActionPerformed(evt);
@@ -3967,7 +3957,6 @@ public class JDisassemblerFrame extends javax.swing.JFrame implements userAction
   jMenuItemTextPetascii1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/sw_emulator/swing/icons/mini/I.png"))); // NOI18N
   jMenuItemTextPetascii1.setMnemonic('i');
   jMenuItemTextPetascii1.setText("(I) Mark data as Text converted to petAscii code");
-  jMenuItemTextPetascii1.setToolTipText("");
   jMenuItemTextPetascii1.addActionListener(new java.awt.event.ActionListener() {
     public void actionPerformed(java.awt.event.ActionEvent evt) {
       jMenuItemTextPetascii1ActionPerformed(evt);
@@ -6467,6 +6456,12 @@ public class JDisassemblerFrame extends javax.swing.JFrame implements userAction
   private javax.swing.JMenuItem jMenuItemByteHex;
   private javax.swing.JMenuItem jMenuItemByteHex1;
   private javax.swing.JMenuItem jMenuItemByteHex2;
+  private javax.swing.JMenuItem jMenuItemCharMono;
+  private javax.swing.JMenuItem jMenuItemCharMono1;
+  private javax.swing.JMenuItem jMenuItemCharMono2;
+  private javax.swing.JMenuItem jMenuItemCharMulti;
+  private javax.swing.JMenuItem jMenuItemCharMulti1;
+  private javax.swing.JMenuItem jMenuItemCharMulti2;
   private javax.swing.JMenuItem jMenuItemClearDLabel;
   private javax.swing.JMenuItem jMenuItemClearDMem;
   private javax.swing.JMenuItem jMenuItemClearUMem;
@@ -6621,14 +6616,8 @@ public class JDisassemblerFrame extends javax.swing.JFrame implements userAction
   private javax.swing.JMenuItem jMenuItemSpriteMono1;
   private javax.swing.JMenuItem jMenuItemSpriteMono2;
   private javax.swing.JMenuItem jMenuItemSpriteMulti;
-  private javax.swing.JMenuItem jMenuItemCharMono;
-  private javax.swing.JMenuItem jMenuItemCharMulti;
   private javax.swing.JMenuItem jMenuItemSpriteMulti1;
-  private javax.swing.JMenuItem jMenuItemCharMono1;
-  private javax.swing.JMenuItem jMenuItemCharMulti1;
   private javax.swing.JMenuItem jMenuItemSpriteMulti2;
-  private javax.swing.JMenuItem jMenuItemCharMono2;
-  private javax.swing.JMenuItem jMenuItemCharMulti2;
   private javax.swing.JMenuItem jMenuItemStackWord;
   private javax.swing.JMenuItem jMenuItemStackWord1;
   private javax.swing.JMenuItem jMenuItemStackWord2;
@@ -10578,7 +10567,7 @@ public class JDisassemblerFrame extends javax.swing.JFrame implements userAction
           config = AIBackendConfig.openRouter(option.apiKeyOpenRouter, option.modelOpenRouter, option.urlOpenRouter);
           break;
         case OPEN_CODE:
-          config = AIBackendConfig.openRouter(option.apiKeyOpenCode, option.modelOpenCode, option.urlOpenCode);
+          config = AIBackendConfig.openCode(option.apiKeyOpenCode, option.modelOpenCode, option.urlOpenCode);
           break;  
         default:
           config = AIBackendConfig.lmStudio();
@@ -10644,7 +10633,7 @@ public class JDisassemblerFrame extends javax.swing.JFrame implements userAction
    */
   public void aiAutomatic() {
     DisassemblerAgent agent = new DisassemblerAgent(
-        project.memory, project.targetType.getDasm(), option, project.getMemoryCopy());
+        project.memory, project.targetType.getDasm(), option, project.getMemoryCopy(), disassembly);
 
     agent.analyzeWithProgress(
         this,              // JFrame owner per il dialog modale

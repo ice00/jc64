@@ -533,7 +533,7 @@
                   <Component id="jRadioButtonDasmDcDotBPetasciiText" alignment="2" min="-2" max="-2" attributes="0"/>
                   <Component id="jScrollPaneDasmDcDotBPetasciiText" alignment="2" min="-2" max="-2" attributes="0"/>
               </Group>
-              <EmptySpace pref="15" max="32767" attributes="0"/>
+              <EmptySpace pref="80" max="32767" attributes="0"/>
           </Group>
       </Group>
     </DimensionLayout>
@@ -1138,6 +1138,7 @@
         <Property name="buttonGroup" type="javax.swing.ButtonGroup" editor="org.netbeans.modules.form.RADComponent$ButtonGroupPropertyEditor">
           <ComponentRef name="buttonGroupDasmMonoSprite"/>
         </Property>
+        <Property name="selected" type="boolean" value="true"/>
       </Properties>
       <Events>
         <EventHandler event="itemStateChanged" listener="java.awt.event.ItemListener" parameters="java.awt.event.ItemEvent" handler="jRadioButtonDasmByteBinMonoSpriteItemStateChanged"/>
@@ -1359,6 +1360,7 @@
         <Property name="buttonGroup" type="javax.swing.ButtonGroup" editor="org.netbeans.modules.form.RADComponent$ButtonGroupPropertyEditor">
           <ComponentRef name="buttonGroupDasmTribyte"/>
         </Property>
+        <Property name="selected" type="boolean" value="true"/>
       </Properties>
       <Events>
         <EventHandler event="itemStateChanged" listener="java.awt.event.ItemListener" parameters="java.awt.event.ItemEvent" handler="jRadioButtonDasmMacroTribyteItemStateChanged"/>
@@ -1392,7 +1394,7 @@
     <Component class="javax.swing.JRadioButton" name="jRadioButtonDasmDotLong">
       <Properties>
         <Property name="buttonGroup" type="javax.swing.ButtonGroup" editor="org.netbeans.modules.form.RADComponent$ButtonGroupPropertyEditor">
-          <ComponentRef name="buttonGroupDasmTribyte"/>
+          <ComponentRef name="buttonGroupDasmLong"/>
         </Property>
         <Property name="selected" type="boolean" value="true"/>
       </Properties>
@@ -1423,7 +1425,7 @@
     <Component class="javax.swing.JRadioButton" name="jRadioButtonDasmLong">
       <Properties>
         <Property name="buttonGroup" type="javax.swing.ButtonGroup" editor="org.netbeans.modules.form.RADComponent$ButtonGroupPropertyEditor">
-          <ComponentRef name="buttonGroupDasmTribyte"/>
+          <ComponentRef name="buttonGroupDasmLong"/>
         </Property>
       </Properties>
       <Events>
@@ -1453,7 +1455,7 @@
     <Component class="javax.swing.JRadioButton" name="jRadioButtonDasmDcLLong">
       <Properties>
         <Property name="buttonGroup" type="javax.swing.ButtonGroup" editor="org.netbeans.modules.form.RADComponent$ButtonGroupPropertyEditor">
-          <ComponentRef name="buttonGroupDasmTribyte"/>
+          <ComponentRef name="buttonGroupDasmLong"/>
         </Property>
       </Properties>
       <Events>

@@ -630,6 +630,7 @@ public class JTmpxPanel extends javax.swing.JPanel {
     jLabelTmpxScreenTextDeclaration.setText("Text to screen code:");
 
     buttonGroupTmpxScreenText.add(jRadioButtonTmpxDotScreenText);
+    jRadioButtonTmpxDotScreenText.setSelected(true);
     jRadioButtonTmpxDotScreenText.addItemListener(new java.awt.event.ItemListener() {
       public void itemStateChanged(java.awt.event.ItemEvent evt) {
         jRadioButtonTmpxDotScreenTextItemStateChanged(evt);
@@ -647,6 +648,7 @@ public class JTmpxPanel extends javax.swing.JPanel {
     jLabelTmpxPetasciiTextDeclaration.setText("Text to petascii code:");
 
     buttonGroupTmpxPetasciiText.add(jRadioButtonTmpxDotPetasciiText);
+    jRadioButtonTmpxDotPetasciiText.setSelected(true);
     jRadioButtonTmpxDotPetasciiText.addItemListener(new java.awt.event.ItemListener() {
       public void itemStateChanged(java.awt.event.ItemEvent evt) {
         jRadioButtonTmpxDotPetasciiTextItemStateChanged(evt);
@@ -898,7 +900,7 @@ public class JTmpxPanel extends javax.swing.JPanel {
           .addComponent(jLabelTmpxPetasciiTextDeclaration)
           .addComponent(jRadioButtonTmpxDotPetasciiText)
           .addComponent(jScrollPaneTmpxDotPetasciiText, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-        .addContainerGap(35, Short.MAX_VALUE))
+        .addContainerGap(41, Short.MAX_VALUE))
     );
   }// </editor-fold>//GEN-END:initComponents
 

@@ -535,7 +535,6 @@
               <Image iconType="3" name="/sw_emulator/swing/icons/mini/O.png"/>
             </Property>
             <Property name="text" type="java.lang.String" value="(O) Mark data as Monocromatic Sprite definitions"/>
-            <Property name="toolTipText" type="java.lang.String" value=""/>
           </Properties>
           <Events>
             <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jMenuItemSpriteMonoActionPerformed"/>
@@ -547,7 +546,6 @@
               <Image iconType="3" name="/sw_emulator/swing/icons/mini/F.png"/>
             </Property>
             <Property name="text" type="java.lang.String" value="(F) Mark data as Multicolor Sprite definitions"/>
-            <Property name="toolTipText" type="java.lang.String" value=""/>
           </Properties>
           <Events>
             <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jMenuItemSpriteMultiActionPerformed"/>
@@ -559,7 +557,6 @@
               <Image iconType="3" name="/sw_emulator/swing/icons/mini/G.png"/>
             </Property>
             <Property name="text" type="java.lang.String" value="(G) Mark data as Monocromatic Char definitions"/>
-            <Property name="toolTipText" type="java.lang.String" value=""/>
           </Properties>
           <Events>
             <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jMenuItemCharMonoActionPerformed"/>
@@ -571,7 +568,6 @@
               <Image iconType="3" name="/sw_emulator/swing/icons/mini/J.png"/>
             </Property>
             <Property name="text" type="java.lang.String" value="(J) Mark data as Multicolor Char definitions"/>
-            <Property name="toolTipText" type="java.lang.String" value=""/>
           </Properties>
           <Events>
             <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jMenuItemCharMultiActionPerformed"/>
@@ -585,7 +581,6 @@
               <Image iconType="3" name="/sw_emulator/swing/icons/mini/T.png"/>
             </Property>
             <Property name="text" type="java.lang.String" value="(T) Mark data as Text"/>
-            <Property name="toolTipText" type="java.lang.String" value=""/>
           </Properties>
           <Events>
             <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jMenuItemTextActionPerformed"/>
@@ -631,7 +626,6 @@
               <Image iconType="3" name="/sw_emulator/swing/icons/mini/H.png"/>
             </Property>
             <Property name="text" type="java.lang.String" value="(H) Mark data as Text left shifted"/>
-            <Property name="toolTipText" type="java.lang.String" value=""/>
           </Properties>
           <Events>
             <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jMenuItemtextShiftedActionPerformed"/>
@@ -643,7 +637,6 @@
               <Image iconType="3" name="/sw_emulator/swing/icons/mini/C.png"/>
             </Property>
             <Property name="text" type="java.lang.String" value="(C) Mark data as Text converted to screen code"/>
-            <Property name="toolTipText" type="java.lang.String" value=""/>
           </Properties>
           <Events>
             <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jMenuItemTextScreenActionPerformed"/>
@@ -655,7 +648,6 @@
               <Image iconType="3" name="/sw_emulator/swing/icons/mini/I.png"/>
             </Property>
             <Property name="text" type="java.lang.String" value="(I) Mark data as Text converted to petAscii code"/>
-            <Property name="toolTipText" type="java.lang.String" value=""/>
           </Properties>
           <Events>
             <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jMenuItemTextPetasciiActionPerformed"/>
@@ -2302,7 +2294,6 @@
                     </Property>
                     <Property name="mnemonic" type="int" value="111"/>
                     <Property name="text" type="java.lang.String" value="(O) Mark data as Monocromatic Sprite definitions"/>
-                    <Property name="toolTipText" type="java.lang.String" value=""/>
                   </Properties>
                   <Events>
                     <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jMenuItemSpriteMono1ActionPerformed"/>
@@ -2318,7 +2309,6 @@
                     </Property>
                     <Property name="mnemonic" type="int" value="102"/>
                     <Property name="text" type="java.lang.String" value="(F) Mark data as Multicolor Sprite definitions"/>
-                    <Property name="toolTipText" type="java.lang.String" value=""/>
                   </Properties>
                   <Events>
                     <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jMenuItemSpriteMulti1ActionPerformed"/>
@@ -2334,7 +2324,6 @@
                     </Property>
                     <Property name="mnemonic" type="int" value="103"/>
                     <Property name="text" type="java.lang.String" value="(G) Mark data as Monocromatic Char definitions"/>
-                    <Property name="toolTipText" type="java.lang.String" value=""/>
                   </Properties>
                   <Events>
                     <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jMenuItemCharMono1ActionPerformed"/>
@@ -2350,7 +2339,6 @@
                     </Property>
                     <Property name="mnemonic" type="int" value="106"/>
                     <Property name="text" type="java.lang.String" value="(J) Mark data as Multicolor Char definitions"/>
-                    <Property name="toolTipText" type="java.lang.String" value=""/>
                   </Properties>
                   <Events>
                     <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jMenuItemCharMulti1ActionPerformed"/>
@@ -2368,7 +2356,6 @@
                     </Property>
                     <Property name="mnemonic" type="int" value="116"/>
                     <Property name="text" type="java.lang.String" value="(T) Mark data as Text"/>
-                    <Property name="toolTipText" type="java.lang.String" value=""/>
                   </Properties>
                   <Events>
                     <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jMenuItemText1ActionPerformed"/>
@@ -2414,7 +2401,6 @@
                     </Property>
                     <Property name="mnemonic" type="int" value="109"/>
                     <Property name="text" type="java.lang.String" value="(M) Mark data as Text with high bit 1"/>
-                    <Property name="toolTipText" type="java.lang.String" value=""/>
                   </Properties>
                   <Events>
                     <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jMenuItemtextHighOne1ActionPerformed"/>
@@ -2430,7 +2416,6 @@
                     </Property>
                     <Property name="mnemonic" type="int" value="104"/>
                     <Property name="text" type="java.lang.String" value="(H) Mark data as Text left shifted"/>
-                    <Property name="toolTipText" type="java.lang.String" value=""/>
                   </Properties>
                   <Events>
                     <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jMenuItemtextShifted1ActionPerformed"/>
@@ -2446,7 +2431,6 @@
                     </Property>
                     <Property name="mnemonic" type="int" value="99"/>
                     <Property name="text" type="java.lang.String" value="(C) Mark data as Text converted to screen code"/>
-                    <Property name="toolTipText" type="java.lang.String" value=""/>
                   </Properties>
                   <Events>
                     <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jMenuItemTextScreen1ActionPerformed"/>
@@ -2462,7 +2446,6 @@
                     </Property>
                     <Property name="mnemonic" type="int" value="105"/>
                     <Property name="text" type="java.lang.String" value="(I) Mark data as Text converted to petAscii code"/>
-                    <Property name="toolTipText" type="java.lang.String" value=""/>
                   </Properties>
                   <Events>
                     <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jMenuItemTextPetascii1ActionPerformed"/>

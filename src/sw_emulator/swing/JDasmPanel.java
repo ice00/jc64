@@ -593,6 +593,7 @@ public class JDasmPanel extends javax.swing.JPanel {
     jScrollPaneDasmByteHexMonoSprite.setViewportView(jTextPaneDasmByteHexMonoSprite);
 
     buttonGroupDasmMonoSprite.add(jRadioButtonDasmByteBinMonoSprite);
+    jRadioButtonDasmByteBinMonoSprite.setSelected(true);
     jRadioButtonDasmByteBinMonoSprite.addItemListener(new java.awt.event.ItemListener() {
       public void itemStateChanged(java.awt.event.ItemEvent evt) {
         jRadioButtonDasmByteBinMonoSpriteItemStateChanged(evt);
@@ -703,6 +704,7 @@ public class JDasmPanel extends javax.swing.JPanel {
     jLabelDasmTribyteDeclaration.setText("Tribyte:");
 
     buttonGroupDasmTribyte.add(jRadioButtonDasmMacroTribyte);
+    jRadioButtonDasmMacroTribyte.setSelected(true);
     jRadioButtonDasmMacroTribyte.addItemListener(new java.awt.event.ItemListener() {
       public void itemStateChanged(java.awt.event.ItemEvent evt) {
         jRadioButtonDasmMacroTribyteItemStateChanged(evt);
@@ -719,7 +721,7 @@ public class JDasmPanel extends javax.swing.JPanel {
 
     jLabelDasmLongDeclaration.setText("Long:");
 
-    buttonGroupDasmTribyte.add(jRadioButtonDasmDotLong);
+    buttonGroupDasmLong.add(jRadioButtonDasmDotLong);
     jRadioButtonDasmDotLong.setSelected(true);
     jRadioButtonDasmDotLong.addItemListener(new java.awt.event.ItemListener() {
       public void itemStateChanged(java.awt.event.ItemEvent evt) {
@@ -735,7 +737,7 @@ public class JDasmPanel extends javax.swing.JPanel {
     jTextPaneDasmDotLong.setText("<html>\n  <head>\n\n  </head>\n  <body>\n    <p style=\"margin-top: 0\">\n      <b> .long</b> <font color='red'>$xxyyzzkk</font><br>\n\n    </p>\n  </body>\n</html>\n");
     jScrollPaneDasmDotLong.setViewportView(jTextPaneDasmDotLong);
 
-    buttonGroupDasmTribyte.add(jRadioButtonDasmLong);
+    buttonGroupDasmLong.add(jRadioButtonDasmLong);
     jRadioButtonDasmLong.addItemListener(new java.awt.event.ItemListener() {
       public void itemStateChanged(java.awt.event.ItemEvent evt) {
         jRadioButtonDasmLongItemStateChanged(evt);
@@ -750,7 +752,7 @@ public class JDasmPanel extends javax.swing.JPanel {
     jTextPaneDasmLong.setText("<html>\n  <head>\n\n  </head>\n  <body>\n    <p style=\"margin-top: 0\">\n      <b> long</b> <font color='red'>$xxyyzzkk</font><br>\n\n    </p>\n  </body>\n</html>\n");
     jScrollPaneDasmLong.setViewportView(jTextPaneDasmLong);
 
-    buttonGroupDasmTribyte.add(jRadioButtonDasmDcLLong);
+    buttonGroupDasmLong.add(jRadioButtonDasmDcLLong);
     jRadioButtonDasmDcLLong.addItemListener(new java.awt.event.ItemListener() {
       public void itemStateChanged(java.awt.event.ItemEvent evt) {
         jRadioButtonDasmDcLLongItemStateChanged(evt);
@@ -1715,7 +1717,7 @@ public class JDasmPanel extends javax.swing.JPanel {
           .addComponent(jScrollPaneDasmDcZeroPetasciiText, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
           .addComponent(jRadioButtonDasmDcDotBPetasciiText)
           .addComponent(jScrollPaneDasmDcDotBPetasciiText, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-        .addContainerGap(15, Short.MAX_VALUE))
+        .addContainerGap(80, Short.MAX_VALUE))
     );
   }// </editor-fold>//GEN-END:initComponents
 
