@@ -44,6 +44,10 @@
     </Component>
     <Component class="javax.swing.ButtonGroup" name="buttonGroupTmpxPetasciiText">
     </Component>
+    <Component class="javax.swing.ButtonGroup" name="buttonGroupTmpxMonoChar">
+    </Component>
+    <Component class="javax.swing.ButtonGroup" name="buttonGroupTmpxMultiChar">
+    </Component>
   </NonVisualComponents>
   <AuxValues>
     <AuxValue name="FormSettings_autoResourcing" type="java.lang.Integer" value="0"/>
@@ -62,79 +66,109 @@
       <Group type="103" groupAlignment="0" attributes="0">
           <Group type="102" attributes="0">
               <EmptySpace max="-2" attributes="0"/>
-              <Group type="103" groupAlignment="0" attributes="0">
-                  <Component id="jLabelTmpxStartingDeclaration" linkSize="1" alignment="0" min="-2" pref="140" max="-2" attributes="0"/>
-                  <Component id="jLabelTmpxOriginDeclaration" linkSize="1" alignment="0" min="-2" pref="140" max="-2" attributes="0"/>
-                  <Component id="jLabelTmpxCommentDeclaration" linkSize="1" alignment="0" min="-2" pref="140" max="-2" attributes="0"/>
-                  <Component id="jLabelTmpxBlockCommentDeclaration" linkSize="1" alignment="0" min="-2" pref="140" max="-2" attributes="0"/>
-                  <Component id="jLabelTmpxLabelDeclaration" linkSize="1" alignment="0" min="-2" pref="140" max="-2" attributes="0"/>
-                  <Component id="jLabelTmpxByteDeclaration" linkSize="1" alignment="0" min="-2" pref="140" max="-2" attributes="0"/>
-                  <Component id="jLabelTmpxWordDeclaration" linkSize="1" alignment="0" min="-2" pref="140" max="-2" attributes="0"/>
-                  <Component id="jLabelTmpxWordSwappedDeclaration" linkSize="1" alignment="0" min="-2" pref="140" max="-2" attributes="0"/>
-                  <Component id="jLabelTmpxTribyteDeclaration" linkSize="1" alignment="0" min="-2" pref="140" max="-2" attributes="0"/>
-                  <Component id="jLabelTmpxLongDeclaration" linkSize="1" alignment="0" min="-2" pref="140" max="-2" attributes="0"/>
-                  <Component id="jLabelTmpxAddressDeclaration" linkSize="1" alignment="0" min="-2" pref="140" max="-2" attributes="0"/>
-                  <Component id="jLabelTmpxStackWordDeclaration" linkSize="1" alignment="0" min="-2" pref="140" max="-2" attributes="0"/>
-                  <Component id="jLabelTmpxMonoSpriteDeclaration" linkSize="1" alignment="0" min="-2" pref="140" max="-2" attributes="0"/>
-                  <Component id="jLabelTmpxMultiSpriteDeclaration" linkSize="1" alignment="0" min="-2" pref="140" max="-2" attributes="0"/>
-                  <Component id="jLabelTmpxTextDeclaration" linkSize="1" alignment="0" min="-2" pref="140" max="-2" attributes="0"/>
-                  <Component id="jLabelTmpxNumTextDeclaration" linkSize="1" alignment="0" min="-2" pref="140" max="-2" attributes="0"/>
-                  <Component id="jLabelTmpxZeroTextDeclaration" linkSize="1" alignment="0" min="-2" pref="140" max="-2" attributes="0"/>
-                  <Component id="jLabelTmpxHighTextDeclaration" linkSize="1" alignment="0" min="-2" pref="140" max="-2" attributes="0"/>
-                  <Component id="jLabelTmpxShiftTextDeclaration" linkSize="1" alignment="0" min="-2" pref="140" max="-2" attributes="0"/>
-                  <Component id="jLabelTmpxScreenTextDeclaration" linkSize="1" alignment="0" min="-2" pref="140" max="-2" attributes="0"/>
-                  <Component id="jLabelTmpxPetasciiTextDeclaration" linkSize="1" alignment="0" min="-2" pref="140" max="-2" attributes="0"/>
-              </Group>
-              <EmptySpace max="-2" attributes="0"/>
-              <Group type="103" groupAlignment="0" attributes="0">
-                  <Component id="jRadioButtonTmpxFakeStarting" alignment="0" min="-2" max="-2" attributes="0"/>
-                  <Component id="jRadioButtonTmpxAsterixOrigin" alignment="0" min="-2" max="-2" attributes="0"/>
-                  <Component id="jRadioButtonTmpxSemicolonComment" alignment="0" min="-2" max="-2" attributes="0"/>
-                  <Component id="jRadioButtonTmpxSemicolonBlockComment" alignment="0" min="-2" max="-2" attributes="0"/>
-                  <Component id="jRadioButtonTmpxLabelName" alignment="0" min="-2" max="-2" attributes="0"/>
-                  <Component id="jRadioButtonTmpxDotByte" alignment="0" min="-2" max="-2" attributes="0"/>
-                  <Component id="jRadioButtonTmpxDotWord" alignment="0" min="-2" max="-2" attributes="0"/>
-                  <Component id="jRadioButtonTmpxMacroWordSwapped" alignment="0" min="-2" max="-2" attributes="0"/>
-                  <Component id="jRadioButtonTmpxMacroTribyte" alignment="0" min="-2" max="-2" attributes="0"/>
-                  <Component id="jRadioButtonTmpxMacroLong" alignment="0" min="-2" max="-2" attributes="0"/>
-                  <Component id="jRadioButtonTmpxDotAddrAddress" alignment="0" min="-2" max="-2" attributes="0"/>
-                  <Component id="jRadioButtonTmpxDotRdaStackWord" alignment="0" min="-2" max="-2" attributes="0"/>
-                  <Component id="jRadioButtonTmpxByteHexMonoSprite" alignment="0" min="-2" max="-2" attributes="0"/>
-                  <Component id="jRadioButtonTmpxByteHexMultiSprite" alignment="0" min="-2" max="-2" attributes="0"/>
-                  <Component id="jRadioButtonTmpxDotText" alignment="0" min="-2" max="-2" attributes="0"/>
-                  <Component id="jRadioButtonTmpxPTextNumText" alignment="0" min="-2" max="-2" attributes="0"/>
-                  <Component id="jRadioButtonTmpxDotNullZeroText" alignment="0" min="-2" max="-2" attributes="0"/>
-                  <Component id="jRadioButtonTmpxDotShiftHighText" alignment="0" min="-2" max="-2" attributes="0"/>
-                  <Component id="jRadioButtonTmpxDotShiflShiftText" alignment="0" min="-2" max="-2" attributes="0"/>
-                  <Component id="jRadioButtonTmpxDotScreenText" alignment="0" min="-2" max="-2" attributes="0"/>
-                  <Component id="jRadioButtonTmpxDotPetasciiText" alignment="0" min="-2" max="-2" attributes="0"/>
-              </Group>
-              <EmptySpace max="-2" attributes="0"/>
-              <Group type="103" groupAlignment="0" attributes="0">
-                  <Group type="103" groupAlignment="0" max="-2" attributes="0">
-                      <Component id="jScrollPaneTmpxDotShiftlShiftText" linkSize="6" alignment="0" max="32767" attributes="0"/>
-                      <Component id="jScrollPaneTmpxDotShiftHighText" linkSize="6" alignment="0" max="32767" attributes="0"/>
-                      <Component id="jScrollPaneTmpxDotNullZeroText" linkSize="6" alignment="0" max="32767" attributes="0"/>
-                      <Component id="jScrollPaneTmpxDotTextNumText" linkSize="6" alignment="0" max="32767" attributes="0"/>
-                      <Component id="jScrollPaneTmpxDotText" linkSize="6" alignment="0" max="32767" attributes="0"/>
-                      <Component id="jScrollPaneTmpxByteHexMultiSprite" linkSize="6" alignment="0" max="32767" attributes="0"/>
-                      <Component id="jScrollPaneTmpxByteHexMonoSprite" linkSize="6" alignment="1" max="32767" attributes="0"/>
-                      <Component id="jScrollPaneTmpxDotPetasciiText" linkSize="6" alignment="0" max="32767" attributes="0"/>
-                      <Component id="jScrollPaneTmpxDotScreenText" linkSize="6" alignment="1" pref="138" max="32767" attributes="0"/>
+              <Group type="103" groupAlignment="0" max="-2" attributes="0">
+                  <Group type="102" attributes="0">
+                      <Group type="103" groupAlignment="0" attributes="0">
+                          <Component id="jLabelTmpxStartingDeclaration" linkSize="1" alignment="0" min="-2" pref="140" max="-2" attributes="0"/>
+                          <Component id="jLabelTmpxOriginDeclaration" linkSize="1" alignment="0" min="-2" pref="140" max="-2" attributes="0"/>
+                          <Component id="jLabelTmpxCommentDeclaration" linkSize="1" alignment="0" min="-2" pref="140" max="-2" attributes="0"/>
+                          <Component id="jLabelTmpxBlockCommentDeclaration" linkSize="1" alignment="0" min="-2" pref="140" max="-2" attributes="0"/>
+                          <Component id="jLabelTmpxLabelDeclaration" linkSize="1" alignment="0" min="-2" pref="140" max="-2" attributes="0"/>
+                          <Component id="jLabelTmpxByteDeclaration" linkSize="1" alignment="0" min="-2" pref="140" max="-2" attributes="0"/>
+                          <Component id="jLabelTmpxWordDeclaration" linkSize="1" alignment="0" min="-2" pref="140" max="-2" attributes="0"/>
+                          <Component id="jLabelTmpxWordSwappedDeclaration" linkSize="1" alignment="0" min="-2" pref="140" max="-2" attributes="0"/>
+                          <Component id="jLabelTmpxTribyteDeclaration" linkSize="1" alignment="0" min="-2" pref="140" max="-2" attributes="0"/>
+                          <Component id="jLabelTmpxLongDeclaration" linkSize="1" alignment="0" min="-2" pref="140" max="-2" attributes="0"/>
+                          <Component id="jLabelTmpxAddressDeclaration" linkSize="1" alignment="0" min="-2" pref="140" max="-2" attributes="0"/>
+                          <Component id="jLabelTmpxStackWordDeclaration" linkSize="1" alignment="0" min="-2" pref="140" max="-2" attributes="0"/>
+                          <Component id="jLabelTmpxMonoSpriteDeclaration" linkSize="1" alignment="0" min="-2" pref="140" max="-2" attributes="0"/>
+                          <Component id="jLabelTmpxMultiSpriteDeclaration" linkSize="1" alignment="0" min="-2" pref="140" max="-2" attributes="0"/>
+                      </Group>
+                      <EmptySpace max="-2" attributes="0"/>
+                      <Group type="103" groupAlignment="0" attributes="0">
+                          <Component id="jRadioButtonTmpxFakeStarting" alignment="0" min="-2" max="-2" attributes="0"/>
+                          <Component id="jRadioButtonTmpxAsterixOrigin" alignment="0" min="-2" max="-2" attributes="0"/>
+                          <Component id="jRadioButtonTmpxSemicolonComment" alignment="0" min="-2" max="-2" attributes="0"/>
+                          <Component id="jRadioButtonTmpxSemicolonBlockComment" alignment="0" min="-2" max="-2" attributes="0"/>
+                          <Component id="jRadioButtonTmpxLabelName" alignment="0" min="-2" max="-2" attributes="0"/>
+                          <Component id="jRadioButtonTmpxDotByte" alignment="0" min="-2" max="-2" attributes="0"/>
+                          <Component id="jRadioButtonTmpxDotWord" alignment="0" min="-2" max="-2" attributes="0"/>
+                          <Component id="jRadioButtonTmpxMacroWordSwapped" alignment="0" min="-2" max="-2" attributes="0"/>
+                          <Component id="jRadioButtonTmpxMacroTribyte" alignment="0" min="-2" max="-2" attributes="0"/>
+                          <Component id="jRadioButtonTmpxMacroLong" alignment="0" min="-2" max="-2" attributes="0"/>
+                          <Component id="jRadioButtonTmpxDotAddrAddress" alignment="0" min="-2" max="-2" attributes="0"/>
+                          <Component id="jRadioButtonTmpxDotRdaStackWord" alignment="0" min="-2" max="-2" attributes="0"/>
+                          <Component id="jRadioButtonTmpxByteHexMonoSprite" alignment="0" min="-2" max="-2" attributes="0"/>
+                          <Component id="jRadioButtonTmpxByteHexMultiSprite" alignment="0" min="-2" max="-2" attributes="0"/>
+                      </Group>
+                      <EmptySpace max="-2" attributes="0"/>
+                      <Group type="103" groupAlignment="0" attributes="0">
+                          <Group type="103" groupAlignment="0" max="-2" attributes="0">
+                              <Component id="jScrollPaneTmpxByteHexMultiSprite" linkSize="6" alignment="0" max="32767" attributes="0"/>
+                              <Component id="jScrollPaneTmpxByteHexMonoSprite" linkSize="6" alignment="1" max="32767" attributes="0"/>
+                          </Group>
+                          <Group type="103" groupAlignment="1" max="-2" attributes="0">
+                              <Component id="jScrollPaneTmpxDotRtaStackWord" linkSize="6" alignment="0" max="32767" attributes="0"/>
+                              <Component id="jScrollPaneTmpxMacroLong" linkSize="6" alignment="0" pref="138" max="32767" attributes="0"/>
+                              <Component id="jScrollPaneTmpxMacroTribyte" linkSize="6" alignment="0" max="32767" attributes="0"/>
+                              <Component id="jScrollPaneTmpxMacroWordSwapped" linkSize="6" alignment="0" max="32767" attributes="0"/>
+                              <Component id="jScrollPaneTmpxDotWord" linkSize="6" alignment="0" max="32767" attributes="0"/>
+                              <Component id="jScrollPaneTmpxWord" linkSize="6" alignment="0" max="32767" attributes="0"/>
+                              <Component id="jScrollPaneTmpxByte" linkSize="6" alignment="0" max="32767" attributes="0"/>
+                              <Component id="jScrollPaneTmpxSemicolonBlockComment" linkSize="6" alignment="0" max="32767" attributes="0"/>
+                              <Component id="jScrollPaneTmpxSemicolonComment" linkSize="6" alignment="0" max="32767" attributes="0"/>
+                              <Component id="jScrollPaneTmpxAsterixOrigin" linkSize="6" alignment="0" max="32767" attributes="0"/>
+                              <Component id="jScrollPaneTmpxFakeStarting" linkSize="6" alignment="0" max="32767" attributes="0"/>
+                              <Component id="jScrollPaneTmpxDotAddrAddress" linkSize="6" max="32767" attributes="0"/>
+                          </Group>
+                      </Group>
                   </Group>
-                  <Group type="103" groupAlignment="1" max="-2" attributes="0">
-                      <Component id="jScrollPaneTmpxDotRtaStackWord" linkSize="6" alignment="0" max="32767" attributes="0"/>
-                      <Component id="jScrollPaneTmpxMacroLong" linkSize="6" alignment="0" pref="138" max="32767" attributes="0"/>
-                      <Component id="jScrollPaneTmpxMacroTribyte" linkSize="6" alignment="0" max="32767" attributes="0"/>
-                      <Component id="jScrollPaneTmpxMacroWordSwapped" linkSize="6" alignment="0" max="32767" attributes="0"/>
-                      <Component id="jScrollPaneTmpxDotWord" linkSize="6" alignment="0" max="32767" attributes="0"/>
-                      <Component id="jScrollPaneTmpxWord" linkSize="6" alignment="0" max="32767" attributes="0"/>
-                      <Component id="jScrollPaneTmpxByte" linkSize="6" alignment="0" max="32767" attributes="0"/>
-                      <Component id="jScrollPaneTmpxSemicolonBlockComment" linkSize="6" alignment="0" max="32767" attributes="0"/>
-                      <Component id="jScrollPaneTmpxSemicolonComment" linkSize="6" alignment="0" max="32767" attributes="0"/>
-                      <Component id="jScrollPaneTmpxAsterixOrigin" linkSize="6" alignment="0" max="32767" attributes="0"/>
-                      <Component id="jScrollPaneTmpxFakeStarting" linkSize="6" alignment="0" max="32767" attributes="0"/>
-                      <Component id="jScrollPaneTmpxDotAddrAddress" linkSize="6" max="32767" attributes="0"/>
+                  <Group type="102" alignment="0" attributes="0">
+                      <Group type="103" groupAlignment="0" attributes="0">
+                          <Component id="jLabelTmpxMonoCharDeclaration" alignment="0" min="-2" pref="140" max="-2" attributes="0"/>
+                          <Component id="jLabelTmpxMultiCharDeclaration" alignment="0" min="-2" pref="140" max="-2" attributes="0"/>
+                      </Group>
+                      <EmptySpace max="-2" attributes="0"/>
+                      <Group type="103" groupAlignment="0" attributes="0">
+                          <Component id="jRadioButtonTmpxMacroBinMonoChar" alignment="0" min="-2" max="-2" attributes="0"/>
+                          <Component id="jRadioButtonTmpxMacroBinMultiChar" alignment="0" min="-2" max="-2" attributes="0"/>
+                      </Group>
+                      <EmptySpace max="-2" attributes="0"/>
+                      <Group type="103" groupAlignment="0" attributes="0">
+                          <Component id="jScrollPaneTmpxByteHexMultiSprite1" max="32767" attributes="0"/>
+                          <Component id="jScrollPaneTmpxByteHexMonoSprite1" max="32767" attributes="0"/>
+                      </Group>
+                  </Group>
+                  <Group type="102" alignment="0" attributes="0">
+                      <Group type="103" groupAlignment="0" attributes="0">
+                          <Component id="jLabelTmpxTextDeclaration" linkSize="1" alignment="0" min="-2" pref="140" max="-2" attributes="0"/>
+                          <Component id="jLabelTmpxNumTextDeclaration" linkSize="1" alignment="0" min="-2" pref="140" max="-2" attributes="0"/>
+                          <Component id="jLabelTmpxZeroTextDeclaration" linkSize="1" alignment="0" min="-2" pref="140" max="-2" attributes="0"/>
+                          <Component id="jLabelTmpxHighTextDeclaration" linkSize="1" alignment="0" min="-2" pref="140" max="-2" attributes="0"/>
+                          <Component id="jLabelTmpxShiftTextDeclaration" linkSize="1" alignment="0" min="-2" pref="140" max="-2" attributes="0"/>
+                          <Component id="jLabelTmpxScreenTextDeclaration" linkSize="1" alignment="0" min="-2" pref="140" max="-2" attributes="0"/>
+                          <Component id="jLabelTmpxPetasciiTextDeclaration" linkSize="1" alignment="0" min="-2" pref="140" max="-2" attributes="0"/>
+                      </Group>
+                      <EmptySpace max="-2" attributes="0"/>
+                      <Group type="103" groupAlignment="0" attributes="0">
+                          <Component id="jRadioButtonTmpxDotText" alignment="0" min="-2" max="-2" attributes="0"/>
+                          <Component id="jRadioButtonTmpxPTextNumText" alignment="0" min="-2" max="-2" attributes="0"/>
+                          <Component id="jRadioButtonTmpxDotNullZeroText" alignment="0" min="-2" max="-2" attributes="0"/>
+                          <Component id="jRadioButtonTmpxDotShiftHighText" alignment="0" min="-2" max="-2" attributes="0"/>
+                          <Component id="jRadioButtonTmpxDotShiflShiftText" alignment="0" min="-2" max="-2" attributes="0"/>
+                          <Component id="jRadioButtonTmpxDotScreenText" alignment="0" min="-2" max="-2" attributes="0"/>
+                          <Component id="jRadioButtonTmpxDotPetasciiText" alignment="0" min="-2" max="-2" attributes="0"/>
+                      </Group>
+                      <EmptySpace max="-2" attributes="0"/>
+                      <Group type="103" groupAlignment="0" max="-2" attributes="0">
+                          <Component id="jScrollPaneTmpxDotShiftlShiftText" linkSize="6" alignment="0" max="32767" attributes="0"/>
+                          <Component id="jScrollPaneTmpxDotShiftHighText" linkSize="6" alignment="0" max="32767" attributes="0"/>
+                          <Component id="jScrollPaneTmpxDotNullZeroText" linkSize="6" alignment="0" max="32767" attributes="0"/>
+                          <Component id="jScrollPaneTmpxDotTextNumText" linkSize="6" alignment="0" max="32767" attributes="0"/>
+                          <Component id="jScrollPaneTmpxDotText" linkSize="6" alignment="0" max="32767" attributes="0"/>
+                          <Component id="jScrollPaneTmpxDotPetasciiText" linkSize="6" alignment="0" max="32767" attributes="0"/>
+                          <Component id="jScrollPaneTmpxDotScreenText" linkSize="6" alignment="1" pref="138" max="32767" attributes="0"/>
+                      </Group>
                   </Group>
               </Group>
               <EmptySpace type="unrelated" max="-2" attributes="0"/>
@@ -276,6 +310,18 @@
               </Group>
               <EmptySpace max="-2" attributes="0"/>
               <Group type="103" groupAlignment="2" attributes="0">
+                  <Component id="jLabelTmpxMonoCharDeclaration" alignment="2" min="-2" max="-2" attributes="0"/>
+                  <Component id="jRadioButtonTmpxMacroBinMonoChar" alignment="2" min="-2" max="-2" attributes="0"/>
+                  <Component id="jScrollPaneTmpxByteHexMonoSprite1" alignment="2" min="-2" max="-2" attributes="0"/>
+              </Group>
+              <EmptySpace max="-2" attributes="0"/>
+              <Group type="103" groupAlignment="2" attributes="0">
+                  <Component id="jLabelTmpxMultiCharDeclaration" alignment="2" min="-2" max="-2" attributes="0"/>
+                  <Component id="jRadioButtonTmpxMacroBinMultiChar" alignment="2" min="-2" max="-2" attributes="0"/>
+                  <Component id="jScrollPaneTmpxByteHexMultiSprite1" alignment="2" min="-2" max="-2" attributes="0"/>
+              </Group>
+              <EmptySpace max="-2" attributes="0"/>
+              <Group type="103" groupAlignment="2" attributes="0">
                   <Component id="jLabelTmpxTextDeclaration" alignment="2" min="-2" max="-2" attributes="0"/>
                   <Component id="jRadioButtonTmpxDotText" alignment="2" min="-2" max="-2" attributes="0"/>
                   <Component id="jScrollPaneTmpxDotText" alignment="2" min="-2" max="-2" attributes="0"/>
@@ -316,7 +362,7 @@
                   <Component id="jRadioButtonTmpxDotPetasciiText" alignment="2" min="-2" max="-2" attributes="0"/>
                   <Component id="jScrollPaneTmpxDotPetasciiText" alignment="2" min="-2" max="-2" attributes="0"/>
               </Group>
-              <EmptySpace pref="41" max="32767" attributes="0"/>
+              <EmptySpace pref="31" max="32767" attributes="0"/>
           </Group>
       </Group>
     </DimensionLayout>
@@ -1287,6 +1333,78 @@
             <Property name="editable" type="boolean" value="false"/>
             <Property name="contentType" type="java.lang.String" value="text/html" noResource="true"/>
             <Property name="text" type="java.lang.String" value="&lt;html&gt;&#xa;  &lt;head&gt;&#xa;&#xa;  &lt;/head&gt;&#xa;  &lt;body&gt;&#xa;    &lt;p style=&quot;margin-top: 0&quot;&gt;&#xa;      &lt;b&gt; .text&lt;/b&gt; &lt;font color=&apos;red&apos;&gt;&quot;xxx&quot;&lt;/font&gt;&lt;br&gt;&#xa;&#xa;    &lt;/p&gt;&#xa;  &lt;/body&gt;&#xa;&lt;/html&gt;&#xa;"/>
+          </Properties>
+        </Component>
+      </SubComponents>
+    </Container>
+    <Component class="javax.swing.JLabel" name="jLabelTmpxMonoCharDeclaration">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Monocolor char:"/>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JLabel" name="jLabelTmpxMultiCharDeclaration">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Multicolor char:"/>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JRadioButton" name="jRadioButtonTmpxMacroBinMonoChar">
+      <Properties>
+        <Property name="buttonGroup" type="javax.swing.ButtonGroup" editor="org.netbeans.modules.form.RADComponent$ButtonGroupPropertyEditor">
+          <ComponentRef name="buttonGroupTmpxMonoChar"/>
+        </Property>
+        <Property name="selected" type="boolean" value="true"/>
+      </Properties>
+      <Events>
+        <EventHandler event="itemStateChanged" listener="java.awt.event.ItemListener" parameters="java.awt.event.ItemEvent" handler="jRadioButtonTmpxMacroBinMonoCharItemStateChanged"/>
+      </Events>
+    </Component>
+    <Container class="javax.swing.JScrollPane" name="jScrollPaneTmpxByteHexMonoSprite1">
+      <Properties>
+        <Property name="horizontalScrollBarPolicy" type="int" value="31"/>
+        <Property name="verticalScrollBarPolicy" type="int" value="21"/>
+      </Properties>
+      <AuxValues>
+        <AuxValue name="autoScrollPane" type="java.lang.Boolean" value="true"/>
+      </AuxValues>
+
+      <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
+      <SubComponents>
+        <Component class="javax.swing.JTextPane" name="jTextPaneTmpxByteHexMonoChar">
+          <Properties>
+            <Property name="editable" type="boolean" value="false"/>
+            <Property name="contentType" type="java.lang.String" value="text/html" noResource="true"/>
+            <Property name="text" type="java.lang.String" value="&lt;html&gt;&#xa;  &lt;head&gt;&#xa;&#xa;  &lt;/head&gt;&#xa;  &lt;body&gt;&#xa;    &lt;p style=&quot;margin-top: 0&quot;&gt;&#xa;      &lt;b&gt; [byte]&lt;/b&gt; &lt;font color=&apos;red&apos;&gt;$xx..&lt;/font&gt;&lt;br&gt;&#xa;&#xa;    &lt;/p&gt;&#xa;  &lt;/body&gt;&#xa;&lt;/html&gt;&#xa;"/>
+          </Properties>
+        </Component>
+      </SubComponents>
+    </Container>
+    <Component class="javax.swing.JRadioButton" name="jRadioButtonTmpxMacroBinMultiChar">
+      <Properties>
+        <Property name="buttonGroup" type="javax.swing.ButtonGroup" editor="org.netbeans.modules.form.RADComponent$ButtonGroupPropertyEditor">
+          <ComponentRef name="buttonGroupTmpxMultiChar"/>
+        </Property>
+        <Property name="selected" type="boolean" value="true"/>
+      </Properties>
+      <Events>
+        <EventHandler event="itemStateChanged" listener="java.awt.event.ItemListener" parameters="java.awt.event.ItemEvent" handler="jRadioButtonTmpxMacroBinMultiCharItemStateChanged"/>
+      </Events>
+    </Component>
+    <Container class="javax.swing.JScrollPane" name="jScrollPaneTmpxByteHexMultiSprite1">
+      <Properties>
+        <Property name="horizontalScrollBarPolicy" type="int" value="31"/>
+        <Property name="verticalScrollBarPolicy" type="int" value="21"/>
+      </Properties>
+      <AuxValues>
+        <AuxValue name="autoScrollPane" type="java.lang.Boolean" value="true"/>
+      </AuxValues>
+
+      <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
+      <SubComponents>
+        <Component class="javax.swing.JTextPane" name="TmpxPaneTmpxByteHexMultiChar">
+          <Properties>
+            <Property name="editable" type="boolean" value="false"/>
+            <Property name="contentType" type="java.lang.String" value="text/html" noResource="true"/>
+            <Property name="text" type="java.lang.String" value="&lt;html&gt;&#xa;  &lt;head&gt;&#xa;&#xa;  &lt;/head&gt;&#xa;  &lt;body&gt;&#xa;    &lt;p style=&quot;margin-top: 0&quot;&gt;&#xa;      &lt;b&gt; [byte]&lt;/b&gt; &lt;font color=&apos;red&apos;&gt;$xx..&lt;/font&gt;&lt;br&gt;&#xa;&#xa;    &lt;/p&gt;&#xa;  &lt;/body&gt;&#xa;&lt;/html&gt;&#xa;"/>
           </Properties>
         </Component>
       </SubComponents>

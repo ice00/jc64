@@ -81,6 +81,8 @@ public class JTmpxPanel extends javax.swing.JPanel {
     buttonGroupTmpxShiftText = new javax.swing.ButtonGroup();
     buttonGroupTmpxScreenText = new javax.swing.ButtonGroup();
     buttonGroupTmpxPetasciiText = new javax.swing.ButtonGroup();
+    buttonGroupTmpxMonoChar = new javax.swing.ButtonGroup();
+    buttonGroupTmpxMultiChar = new javax.swing.ButtonGroup();
     jLabelTmpxLabelDeclaration = new javax.swing.JLabel();
     jRadioButtonTmpxLabelName = new javax.swing.JRadioButton();
     jScrollPaneTmpxByte = new javax.swing.JScrollPane();
@@ -186,6 +188,14 @@ public class JTmpxPanel extends javax.swing.JPanel {
     jRadioButtonTmpxDotPetasciiText = new javax.swing.JRadioButton();
     jScrollPaneTmpxDotPetasciiText = new javax.swing.JScrollPane();
     jTextPaneTmpxDotPetasciiText = new javax.swing.JTextPane();
+    jLabelTmpxMonoCharDeclaration = new javax.swing.JLabel();
+    jLabelTmpxMultiCharDeclaration = new javax.swing.JLabel();
+    jRadioButtonTmpxMacroBinMonoChar = new javax.swing.JRadioButton();
+    jScrollPaneTmpxByteHexMonoSprite1 = new javax.swing.JScrollPane();
+    jTextPaneTmpxByteHexMonoChar = new javax.swing.JTextPane();
+    jRadioButtonTmpxMacroBinMultiChar = new javax.swing.JRadioButton();
+    jScrollPaneTmpxByteHexMultiSprite1 = new javax.swing.JScrollPane();
+    TmpxPaneTmpxByteHexMultiChar = new javax.swing.JTextPane();
 
     jLabelTmpxLabelDeclaration.setText("Label:");
 
@@ -663,82 +673,138 @@ public class JTmpxPanel extends javax.swing.JPanel {
     jTextPaneTmpxDotPetasciiText.setText("<html>\n  <head>\n\n  </head>\n  <body>\n    <p style=\"margin-top: 0\">\n      <b> .text</b> <font color='red'>\"xxx\"</font><br>\n\n    </p>\n  </body>\n</html>\n");
     jScrollPaneTmpxDotPetasciiText.setViewportView(jTextPaneTmpxDotPetasciiText);
 
+    jLabelTmpxMonoCharDeclaration.setText("Monocolor char:");
+
+    jLabelTmpxMultiCharDeclaration.setText("Multicolor char:");
+
+    buttonGroupTmpxMonoChar.add(jRadioButtonTmpxMacroBinMonoChar);
+    jRadioButtonTmpxMacroBinMonoChar.setSelected(true);
+    jRadioButtonTmpxMacroBinMonoChar.addItemListener(new java.awt.event.ItemListener() {
+      public void itemStateChanged(java.awt.event.ItemEvent evt) {
+        jRadioButtonTmpxMacroBinMonoCharItemStateChanged(evt);
+      }
+    });
+
+    jScrollPaneTmpxByteHexMonoSprite1.setHorizontalScrollBarPolicy(javax.swing.ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
+    jScrollPaneTmpxByteHexMonoSprite1.setVerticalScrollBarPolicy(javax.swing.ScrollPaneConstants.VERTICAL_SCROLLBAR_NEVER);
+
+    jTextPaneTmpxByteHexMonoChar.setEditable(false);
+    jTextPaneTmpxByteHexMonoChar.setContentType("text/html"); // NOI18N
+    jTextPaneTmpxByteHexMonoChar.setText("<html>\n  <head>\n\n  </head>\n  <body>\n    <p style=\"margin-top: 0\">\n      <b> [byte]</b> <font color='red'>$xx..</font><br>\n\n    </p>\n  </body>\n</html>\n");
+    jScrollPaneTmpxByteHexMonoSprite1.setViewportView(jTextPaneTmpxByteHexMonoChar);
+
+    buttonGroupTmpxMultiChar.add(jRadioButtonTmpxMacroBinMultiChar);
+    jRadioButtonTmpxMacroBinMultiChar.setSelected(true);
+    jRadioButtonTmpxMacroBinMultiChar.addItemListener(new java.awt.event.ItemListener() {
+      public void itemStateChanged(java.awt.event.ItemEvent evt) {
+        jRadioButtonTmpxMacroBinMultiCharItemStateChanged(evt);
+      }
+    });
+
+    jScrollPaneTmpxByteHexMultiSprite1.setHorizontalScrollBarPolicy(javax.swing.ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
+    jScrollPaneTmpxByteHexMultiSprite1.setVerticalScrollBarPolicy(javax.swing.ScrollPaneConstants.VERTICAL_SCROLLBAR_NEVER);
+
+    TmpxPaneTmpxByteHexMultiChar.setEditable(false);
+    TmpxPaneTmpxByteHexMultiChar.setContentType("text/html"); // NOI18N
+    TmpxPaneTmpxByteHexMultiChar.setText("<html>\n  <head>\n\n  </head>\n  <body>\n    <p style=\"margin-top: 0\">\n      <b> [byte]</b> <font color='red'>$xx..</font><br>\n\n    </p>\n  </body>\n</html>\n");
+    jScrollPaneTmpxByteHexMultiSprite1.setViewportView(TmpxPaneTmpxByteHexMultiChar);
+
     javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
     this.setLayout(layout);
     layout.setHorizontalGroup(
       layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
       .addGroup(layout.createSequentialGroup()
         .addContainerGap()
-        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-          .addComponent(jLabelTmpxStartingDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jLabelTmpxOriginDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jLabelTmpxCommentDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jLabelTmpxBlockCommentDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jLabelTmpxLabelDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jLabelTmpxByteDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jLabelTmpxWordDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jLabelTmpxWordSwappedDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jLabelTmpxTribyteDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jLabelTmpxLongDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jLabelTmpxAddressDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jLabelTmpxStackWordDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jLabelTmpxMonoSpriteDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jLabelTmpxMultiSpriteDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jLabelTmpxTextDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jLabelTmpxNumTextDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jLabelTmpxZeroTextDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jLabelTmpxHighTextDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jLabelTmpxShiftTextDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jLabelTmpxScreenTextDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jLabelTmpxPetasciiTextDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE))
-        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-          .addComponent(jRadioButtonTmpxFakeStarting)
-          .addComponent(jRadioButtonTmpxAsterixOrigin)
-          .addComponent(jRadioButtonTmpxSemicolonComment)
-          .addComponent(jRadioButtonTmpxSemicolonBlockComment)
-          .addComponent(jRadioButtonTmpxLabelName)
-          .addComponent(jRadioButtonTmpxDotByte)
-          .addComponent(jRadioButtonTmpxDotWord)
-          .addComponent(jRadioButtonTmpxMacroWordSwapped)
-          .addComponent(jRadioButtonTmpxMacroTribyte)
-          .addComponent(jRadioButtonTmpxMacroLong)
-          .addComponent(jRadioButtonTmpxDotAddrAddress)
-          .addComponent(jRadioButtonTmpxDotRdaStackWord)
-          .addComponent(jRadioButtonTmpxByteHexMonoSprite)
-          .addComponent(jRadioButtonTmpxByteHexMultiSprite)
-          .addComponent(jRadioButtonTmpxDotText)
-          .addComponent(jRadioButtonTmpxPTextNumText)
-          .addComponent(jRadioButtonTmpxDotNullZeroText)
-          .addComponent(jRadioButtonTmpxDotShiftHighText)
-          .addComponent(jRadioButtonTmpxDotShiflShiftText)
-          .addComponent(jRadioButtonTmpxDotScreenText)
-          .addComponent(jRadioButtonTmpxDotPetasciiText))
-        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-          .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-            .addComponent(jScrollPaneTmpxDotShiftlShiftText)
-            .addComponent(jScrollPaneTmpxDotShiftHighText)
-            .addComponent(jScrollPaneTmpxDotNullZeroText)
-            .addComponent(jScrollPaneTmpxDotTextNumText)
-            .addComponent(jScrollPaneTmpxDotText)
-            .addComponent(jScrollPaneTmpxByteHexMultiSprite)
-            .addComponent(jScrollPaneTmpxByteHexMonoSprite, javax.swing.GroupLayout.Alignment.TRAILING)
-            .addComponent(jScrollPaneTmpxDotPetasciiText)
-            .addComponent(jScrollPaneTmpxDotScreenText, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 138, Short.MAX_VALUE))
-          .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-            .addComponent(jScrollPaneTmpxDotRtaStackWord, javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jScrollPaneTmpxMacroLong, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 138, Short.MAX_VALUE)
-            .addComponent(jScrollPaneTmpxMacroTribyte, javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jScrollPaneTmpxMacroWordSwapped, javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jScrollPaneTmpxDotWord, javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jScrollPaneTmpxWord, javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jScrollPaneTmpxByte, javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jScrollPaneTmpxSemicolonBlockComment, javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jScrollPaneTmpxSemicolonComment, javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jScrollPaneTmpxAsterixOrigin, javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jScrollPaneTmpxFakeStarting, javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jScrollPaneTmpxDotAddrAddress)))
+        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+          .addGroup(layout.createSequentialGroup()
+            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+              .addComponent(jLabelTmpxStartingDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(jLabelTmpxOriginDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(jLabelTmpxCommentDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(jLabelTmpxBlockCommentDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(jLabelTmpxLabelDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(jLabelTmpxByteDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(jLabelTmpxWordDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(jLabelTmpxWordSwappedDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(jLabelTmpxTribyteDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(jLabelTmpxLongDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(jLabelTmpxAddressDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(jLabelTmpxStackWordDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(jLabelTmpxMonoSpriteDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(jLabelTmpxMultiSpriteDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE))
+            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+              .addComponent(jRadioButtonTmpxFakeStarting)
+              .addComponent(jRadioButtonTmpxAsterixOrigin)
+              .addComponent(jRadioButtonTmpxSemicolonComment)
+              .addComponent(jRadioButtonTmpxSemicolonBlockComment)
+              .addComponent(jRadioButtonTmpxLabelName)
+              .addComponent(jRadioButtonTmpxDotByte)
+              .addComponent(jRadioButtonTmpxDotWord)
+              .addComponent(jRadioButtonTmpxMacroWordSwapped)
+              .addComponent(jRadioButtonTmpxMacroTribyte)
+              .addComponent(jRadioButtonTmpxMacroLong)
+              .addComponent(jRadioButtonTmpxDotAddrAddress)
+              .addComponent(jRadioButtonTmpxDotRdaStackWord)
+              .addComponent(jRadioButtonTmpxByteHexMonoSprite)
+              .addComponent(jRadioButtonTmpxByteHexMultiSprite))
+            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+              .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                .addComponent(jScrollPaneTmpxByteHexMultiSprite)
+                .addComponent(jScrollPaneTmpxByteHexMonoSprite, javax.swing.GroupLayout.Alignment.TRAILING))
+              .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                .addComponent(jScrollPaneTmpxDotRtaStackWord, javax.swing.GroupLayout.Alignment.LEADING)
+                .addComponent(jScrollPaneTmpxMacroLong, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 138, Short.MAX_VALUE)
+                .addComponent(jScrollPaneTmpxMacroTribyte, javax.swing.GroupLayout.Alignment.LEADING)
+                .addComponent(jScrollPaneTmpxMacroWordSwapped, javax.swing.GroupLayout.Alignment.LEADING)
+                .addComponent(jScrollPaneTmpxDotWord, javax.swing.GroupLayout.Alignment.LEADING)
+                .addComponent(jScrollPaneTmpxWord, javax.swing.GroupLayout.Alignment.LEADING)
+                .addComponent(jScrollPaneTmpxByte, javax.swing.GroupLayout.Alignment.LEADING)
+                .addComponent(jScrollPaneTmpxSemicolonBlockComment, javax.swing.GroupLayout.Alignment.LEADING)
+                .addComponent(jScrollPaneTmpxSemicolonComment, javax.swing.GroupLayout.Alignment.LEADING)
+                .addComponent(jScrollPaneTmpxAsterixOrigin, javax.swing.GroupLayout.Alignment.LEADING)
+                .addComponent(jScrollPaneTmpxFakeStarting, javax.swing.GroupLayout.Alignment.LEADING)
+                .addComponent(jScrollPaneTmpxDotAddrAddress))))
+          .addGroup(layout.createSequentialGroup()
+            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+              .addComponent(jLabelTmpxMonoCharDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(jLabelTmpxMultiCharDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE))
+            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+              .addComponent(jRadioButtonTmpxMacroBinMonoChar)
+              .addComponent(jRadioButtonTmpxMacroBinMultiChar))
+            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+              .addComponent(jScrollPaneTmpxByteHexMultiSprite1)
+              .addComponent(jScrollPaneTmpxByteHexMonoSprite1)))
+          .addGroup(layout.createSequentialGroup()
+            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+              .addComponent(jLabelTmpxTextDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(jLabelTmpxNumTextDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(jLabelTmpxZeroTextDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(jLabelTmpxHighTextDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(jLabelTmpxShiftTextDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(jLabelTmpxScreenTextDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(jLabelTmpxPetasciiTextDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE))
+            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+              .addComponent(jRadioButtonTmpxDotText)
+              .addComponent(jRadioButtonTmpxPTextNumText)
+              .addComponent(jRadioButtonTmpxDotNullZeroText)
+              .addComponent(jRadioButtonTmpxDotShiftHighText)
+              .addComponent(jRadioButtonTmpxDotShiflShiftText)
+              .addComponent(jRadioButtonTmpxDotScreenText)
+              .addComponent(jRadioButtonTmpxDotPetasciiText))
+            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+              .addComponent(jScrollPaneTmpxDotShiftlShiftText)
+              .addComponent(jScrollPaneTmpxDotShiftHighText)
+              .addComponent(jScrollPaneTmpxDotNullZeroText)
+              .addComponent(jScrollPaneTmpxDotTextNumText)
+              .addComponent(jScrollPaneTmpxDotText)
+              .addComponent(jScrollPaneTmpxDotPetasciiText)
+              .addComponent(jScrollPaneTmpxDotScreenText, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 138, Short.MAX_VALUE))))
         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
           .addComponent(jRadioButtonTmpxDotIfBlockComment)
@@ -867,6 +933,16 @@ public class JTmpxPanel extends javax.swing.JPanel {
           .addComponent(jScrollPaneTmpxMacroBinMultiSprite, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
+          .addComponent(jLabelTmpxMonoCharDeclaration)
+          .addComponent(jRadioButtonTmpxMacroBinMonoChar)
+          .addComponent(jScrollPaneTmpxByteHexMonoSprite1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
+          .addComponent(jLabelTmpxMultiCharDeclaration)
+          .addComponent(jRadioButtonTmpxMacroBinMultiChar)
+          .addComponent(jScrollPaneTmpxByteHexMultiSprite1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
           .addComponent(jLabelTmpxTextDeclaration)
           .addComponent(jRadioButtonTmpxDotText)
           .addComponent(jScrollPaneTmpxDotText, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
@@ -900,7 +976,7 @@ public class JTmpxPanel extends javax.swing.JPanel {
           .addComponent(jLabelTmpxPetasciiTextDeclaration)
           .addComponent(jRadioButtonTmpxDotPetasciiText)
           .addComponent(jScrollPaneTmpxDotPetasciiText, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-        .addContainerGap(41, Short.MAX_VALUE))
+        .addContainerGap(31, Short.MAX_VALUE))
     );
   }// </editor-fold>//GEN-END:initComponents
 
@@ -1008,8 +1084,17 @@ public class JTmpxPanel extends javax.swing.JPanel {
         option.tmpxPetasciiText=Assembler.PetasciiText.DOT_TEXT_PETASCIITEXT;
     }//GEN-LAST:event_jRadioButtonTmpxDotPetasciiTextItemStateChanged
 
+  private void jRadioButtonTmpxMacroBinMonoCharItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_jRadioButtonTmpxMacroBinMonoCharItemStateChanged
+        option.tmpxMonoChar=Assembler.MonoChar.MACRO4_BIN;
+  }//GEN-LAST:event_jRadioButtonTmpxMacroBinMonoCharItemStateChanged
+
+  private void jRadioButtonTmpxMacroBinMultiCharItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_jRadioButtonTmpxMacroBinMultiCharItemStateChanged
+        option.tmpxMultiChar=Assembler.MultiChar.MACRO4_BIN;
+  }//GEN-LAST:event_jRadioButtonTmpxMacroBinMultiCharItemStateChanged
+
 
   // Variables declaration - do not modify//GEN-BEGIN:variables
+  private javax.swing.JTextPane TmpxPaneTmpxByteHexMultiChar;
   private javax.swing.JTextPane TmpxPaneTmpxByteHexMultiSprite;
   private javax.swing.ButtonGroup buttonGroupTmpxAddress;
   private javax.swing.ButtonGroup buttonGroupTmpxBlockComment;
@@ -1018,7 +1103,9 @@ public class JTmpxPanel extends javax.swing.JPanel {
   private javax.swing.ButtonGroup buttonGroupTmpxHighText;
   private javax.swing.ButtonGroup buttonGroupTmpxLabel;
   private javax.swing.ButtonGroup buttonGroupTmpxLong;
+  private javax.swing.ButtonGroup buttonGroupTmpxMonoChar;
   private javax.swing.ButtonGroup buttonGroupTmpxMonoSprite;
+  private javax.swing.ButtonGroup buttonGroupTmpxMultiChar;
   private javax.swing.ButtonGroup buttonGroupTmpxMultiSprite;
   private javax.swing.ButtonGroup buttonGroupTmpxNumText;
   private javax.swing.ButtonGroup buttonGroupTmpxOrigin;
@@ -1039,7 +1126,9 @@ public class JTmpxPanel extends javax.swing.JPanel {
   private javax.swing.JLabel jLabelTmpxHighTextDeclaration;
   private javax.swing.JLabel jLabelTmpxLabelDeclaration;
   private javax.swing.JLabel jLabelTmpxLongDeclaration;
+  private javax.swing.JLabel jLabelTmpxMonoCharDeclaration;
   private javax.swing.JLabel jLabelTmpxMonoSpriteDeclaration;
+  private javax.swing.JLabel jLabelTmpxMultiCharDeclaration;
   private javax.swing.JLabel jLabelTmpxMultiSpriteDeclaration;
   private javax.swing.JLabel jLabelTmpxNumTextDeclaration;
   private javax.swing.JLabel jLabelTmpxOriginDeclaration;
@@ -1071,7 +1160,9 @@ public class JTmpxPanel extends javax.swing.JPanel {
   private javax.swing.JRadioButton jRadioButtonTmpxDotWord;
   private javax.swing.JRadioButton jRadioButtonTmpxFakeStarting;
   private javax.swing.JRadioButton jRadioButtonTmpxLabelName;
+  private javax.swing.JRadioButton jRadioButtonTmpxMacroBinMonoChar;
   private javax.swing.JRadioButton jRadioButtonTmpxMacroBinMonoSprite;
+  private javax.swing.JRadioButton jRadioButtonTmpxMacroBinMultiChar;
   private javax.swing.JRadioButton jRadioButtonTmpxMacroBinMultiSprite;
   private javax.swing.JRadioButton jRadioButtonTmpxMacroHexMonoSprite;
   private javax.swing.JRadioButton jRadioButtonTmpxMacroHexMultiSprite;
@@ -1086,7 +1177,9 @@ public class JTmpxPanel extends javax.swing.JPanel {
   private javax.swing.JScrollPane jScrollPaneTmpxByteBinMonoSprite;
   private javax.swing.JScrollPane jScrollPaneTmpxByteBinMultiSprite;
   private javax.swing.JScrollPane jScrollPaneTmpxByteHexMonoSprite;
+  private javax.swing.JScrollPane jScrollPaneTmpxByteHexMonoSprite1;
   private javax.swing.JScrollPane jScrollPaneTmpxByteHexMultiSprite;
+  private javax.swing.JScrollPane jScrollPaneTmpxByteHexMultiSprite1;
   private javax.swing.JScrollPane jScrollPaneTmpxDotAddrAddress;
   private javax.swing.JScrollPane jScrollPaneTmpxDotIfBlockComment;
   private javax.swing.JScrollPane jScrollPaneTmpxDotNullZeroText;
@@ -1112,6 +1205,7 @@ public class JTmpxPanel extends javax.swing.JPanel {
   private javax.swing.JTextPane jTextPaneTmpxAsterixOrigin;
   private javax.swing.JTextPane jTextPaneTmpxByteBinMonoSprite;
   private javax.swing.JTextPane jTextPaneTmpxByteBinMultiSprite;
+  private javax.swing.JTextPane jTextPaneTmpxByteHexMonoChar;
   private javax.swing.JTextPane jTextPaneTmpxByteHexMonoSprite;
   private javax.swing.JTextPane jTextPaneTmpxDotAddrAddress;
   private javax.swing.JTextPane jTextPaneTmpxDotByte;
@@ -1224,10 +1318,10 @@ public class JTmpxPanel extends javax.swing.JPanel {
       case BYTE_BIN:
         jRadioButtonTmpxByteBinMonoSprite.setSelected(true);
         break;
-      case MACRO_HEX:
+      case MACRO4_HEX:
         jRadioButtonTmpxMacroHexMonoSprite.setSelected(true);
         break;  
-      case MACRO_BIN:
+      case MACRO4_BIN:
         jRadioButtonTmpxMacroBinMonoSprite.setSelected(true);
         break;  
     }
@@ -1246,6 +1340,18 @@ public class JTmpxPanel extends javax.swing.JPanel {
         jRadioButtonTmpxMacroBinMultiSprite.setSelected(true);
         break;  
     }  
+    
+    switch (option.tmpxMonoChar) {
+      case MACRO4_BIN:
+        jRadioButtonTmpxMacroBinMonoChar.setSelected(true);
+        break;  
+    }    
+    
+    switch (option.tmpxMultiChar) {
+      case MACRO4_BIN:
+        jRadioButtonTmpxMacroBinMultiChar.setSelected(true);
+        break;  
+    }      
     
     switch (option.tmpxText) {
       case DOT_TEXT:  
