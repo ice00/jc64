@@ -4551,7 +4551,9 @@
                               <Group type="102" alignment="0" attributes="0">
                                   <EmptySpace max="-2" attributes="0"/>
                                   <Component id="jLabelNoconfig" min="-2" max="-2" attributes="0"/>
-                                  <EmptySpace pref="660" max="32767" attributes="0"/>
+                                  <EmptySpace min="-2" pref="63" max="-2" attributes="0"/>
+                                  <Component id="jButtonTestLMStudioLocal" min="-2" max="-2" attributes="0"/>
+                                  <EmptySpace pref="511" max="32767" attributes="0"/>
                               </Group>
                           </Group>
                         </DimensionLayout>
@@ -4559,8 +4561,11 @@
                           <Group type="103" groupAlignment="0" attributes="0">
                               <Group type="102" alignment="0" attributes="0">
                                   <EmptySpace max="-2" attributes="0"/>
-                                  <Component id="jLabelNoconfig" min="-2" max="-2" attributes="0"/>
-                                  <EmptySpace pref="650" max="32767" attributes="0"/>
+                                  <Group type="103" groupAlignment="3" attributes="0">
+                                      <Component id="jLabelNoconfig" alignment="3" min="-2" max="-2" attributes="0"/>
+                                      <Component id="jButtonTestLMStudioLocal" alignment="3" min="-2" max="-2" attributes="0"/>
+                                  </Group>
+                                  <EmptySpace pref="618" max="32767" attributes="0"/>
                               </Group>
                           </Group>
                         </DimensionLayout>
@@ -4570,6 +4575,15 @@
                           <Properties>
                             <Property name="text" type="java.lang.String" value="No configuration needed."/>
                           </Properties>
+                        </Component>
+                        <Component class="javax.swing.JButton" name="jButtonTestLMStudioLocal">
+                          <Properties>
+                            <Property name="text" type="java.lang.String" value="Test"/>
+                            <Property name="toolTipText" type="java.lang.String" value="Test AI connection"/>
+                          </Properties>
+                          <Events>
+                            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jButtonTestLMStudioLocalActionPerformed"/>
+                          </Events>
                         </Component>
                       </SubComponents>
                     </Container>
@@ -4599,7 +4613,9 @@
                                   <Component id="jLabelPortLM" min="-2" pref="48" max="-2" attributes="0"/>
                                   <EmptySpace max="-2" attributes="0"/>
                                   <Component id="jSpinnerPortLM" min="-2" max="-2" attributes="0"/>
-                                  <EmptySpace pref="354" max="32767" attributes="0"/>
+                                  <EmptySpace max="-2" attributes="0"/>
+                                  <Component id="jButtonTestLMStudioCust" min="-2" max="-2" attributes="0"/>
+                                  <EmptySpace pref="262" max="32767" attributes="0"/>
                               </Group>
                           </Group>
                         </DimensionLayout>
@@ -4612,10 +4628,11 @@
                                           <Component id="jTextFieldHostLM" alignment="3" min="-2" max="-2" attributes="0"/>
                                           <Component id="jLabelPortLM" alignment="3" min="-2" max="-2" attributes="0"/>
                                           <Component id="jSpinnerPortLM" alignment="3" min="-2" max="-2" attributes="0"/>
+                                          <Component id="jButtonTestLMStudioCust" alignment="3" min="-2" max="-2" attributes="0"/>
                                       </Group>
                                       <Component id="jLabelHostLM" alignment="0" min="-2" max="-2" attributes="0"/>
                                   </Group>
-                                  <EmptySpace pref="644" max="32767" attributes="0"/>
+                                  <EmptySpace pref="618" max="32767" attributes="0"/>
                               </Group>
                           </Group>
                         </DimensionLayout>
@@ -4646,6 +4663,15 @@
                             <EventHandler event="stateChanged" listener="javax.swing.event.ChangeListener" parameters="javax.swing.event.ChangeEvent" handler="jSpinnerPortLMStateChanged"/>
                           </Events>
                         </Component>
+                        <Component class="javax.swing.JButton" name="jButtonTestLMStudioCust">
+                          <Properties>
+                            <Property name="text" type="java.lang.String" value="Test"/>
+                            <Property name="toolTipText" type="java.lang.String" value="Test AI connection"/>
+                          </Properties>
+                          <Events>
+                            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jButtonTestLMStudioCustActionPerformed"/>
+                          </Events>
+                        </Component>
                       </SubComponents>
                     </Container>
                     <Container class="javax.swing.JPanel" name="jPanelClaude">
@@ -4670,31 +4696,28 @@
                           <Group type="103" groupAlignment="0" attributes="0">
                               <Group type="102" attributes="0">
                                   <EmptySpace max="-2" attributes="0"/>
-                                  <Group type="103" groupAlignment="0" max="-2" attributes="0">
-                                      <Component id="jLabelUrlClaude" max="32767" attributes="0"/>
-                                      <Component id="jLabelModelClaude" alignment="1" max="32767" attributes="0"/>
-                                      <Component id="jLabelApiClaude" alignment="1" pref="49" max="32767" attributes="0"/>
+                                  <Group type="103" groupAlignment="0" attributes="0">
+                                      <Component id="jLabelUrlClaude" alignment="0" max="32767" attributes="0"/>
+                                      <Component id="jLabelApiClaude" alignment="0" pref="49" max="32767" attributes="0"/>
+                                      <Component id="jLabelModelClaude" alignment="0" pref="49" max="32767" attributes="0"/>
                                   </Group>
                                   <EmptySpace max="-2" attributes="0"/>
                                   <Group type="103" groupAlignment="0" attributes="0">
-                                      <Group type="102" attributes="0">
-                                          <Component id="jLabelEgClaude" min="-2" pref="315" max="-2" attributes="0"/>
-                                          <EmptySpace pref="443" max="32767" attributes="0"/>
-                                      </Group>
-                                      <Group type="102" alignment="1" attributes="0">
-                                          <Group type="103" groupAlignment="1" attributes="0">
-                                              <Component id="jTextFieldModelClaude" alignment="0" max="32767" attributes="0"/>
-                                              <Component id="jPasswordFieldApiClaude" alignment="0" max="32767" attributes="0"/>
-                                              <Component id="jTextFieldUrlClaude" max="32767" attributes="0"/>
+                                      <Component id="jLabelEgClaude" min="-2" pref="315" max="-2" attributes="0"/>
+                                      <Group type="102" alignment="0" attributes="0">
+                                          <Group type="103" groupAlignment="1" max="-2" attributes="0">
+                                              <Component id="jPasswordFieldApiClaude" alignment="0" pref="355" max="32767" attributes="0"/>
+                                              <Component id="jTextFieldUrlClaude" alignment="0" max="32767" attributes="0"/>
+                                              <Component id="jTextFieldModelClaude" max="32767" attributes="0"/>
                                           </Group>
                                           <EmptySpace max="-2" attributes="0"/>
                                           <Group type="103" groupAlignment="0" attributes="0">
                                               <Component id="jButtonClaudeDefault" min="-2" max="-2" attributes="0"/>
                                               <Component id="jButtonTestClaude" min="-2" max="-2" attributes="0"/>
                                           </Group>
-                                          <EmptySpace min="-2" pref="293" max="-2" attributes="0"/>
                                       </Group>
                                   </Group>
+                                  <EmptySpace pref="310" max="32767" attributes="0"/>
                               </Group>
                           </Group>
                         </DimensionLayout>
@@ -4702,25 +4725,25 @@
                           <Group type="103" groupAlignment="0" attributes="0">
                               <Group type="102" alignment="0" attributes="0">
                                   <EmptySpace max="-2" attributes="0"/>
-                                  <Group type="103" groupAlignment="3" attributes="0">
-                                      <Component id="jTextFieldUrlClaude" alignment="3" min="-2" max="-2" attributes="0"/>
-                                      <Component id="jButtonClaudeDefault" alignment="3" min="-2" max="-2" attributes="0"/>
-                                      <Component id="jLabelUrlClaude" alignment="3" min="-2" max="-2" attributes="0"/>
+                                  <Group type="103" groupAlignment="2" attributes="0">
+                                      <Component id="jLabelUrlClaude" alignment="2" min="-2" max="-2" attributes="0"/>
+                                      <Component id="jTextFieldUrlClaude" alignment="2" min="-2" max="-2" attributes="0"/>
+                                      <Component id="jButtonClaudeDefault" alignment="2" min="-2" max="-2" attributes="0"/>
                                   </Group>
                                   <EmptySpace max="-2" attributes="0"/>
-                                  <Group type="103" groupAlignment="3" attributes="0">
-                                      <Component id="jLabelApiClaude" alignment="3" min="-2" max="-2" attributes="0"/>
-                                      <Component id="jPasswordFieldApiClaude" alignment="3" min="-2" max="-2" attributes="0"/>
-                                      <Component id="jButtonTestClaude" alignment="3" min="-2" max="-2" attributes="0"/>
+                                  <Group type="103" groupAlignment="2" attributes="0">
+                                      <Component id="jLabelApiClaude" alignment="2" min="-2" max="-2" attributes="0"/>
+                                      <Component id="jPasswordFieldApiClaude" alignment="2" min="-2" max="-2" attributes="0"/>
+                                      <Component id="jButtonTestClaude" alignment="2" min="-2" max="-2" attributes="0"/>
                                   </Group>
                                   <EmptySpace max="-2" attributes="0"/>
-                                  <Group type="103" groupAlignment="3" attributes="0">
-                                      <Component id="jLabelModelClaude" alignment="3" min="-2" max="-2" attributes="0"/>
-                                      <Component id="jTextFieldModelClaude" alignment="3" min="-2" max="-2" attributes="0"/>
+                                  <Group type="103" groupAlignment="2" attributes="0">
+                                      <Component id="jLabelModelClaude" alignment="2" min="-2" max="-2" attributes="0"/>
+                                      <Component id="jTextFieldModelClaude" alignment="2" min="-2" max="-2" attributes="0"/>
                                   </Group>
                                   <EmptySpace max="-2" attributes="0"/>
                                   <Component id="jLabelEgClaude" min="-2" max="-2" attributes="0"/>
-                                  <EmptySpace pref="560" max="32767" attributes="0"/>
+                                  <EmptySpace pref="534" max="32767" attributes="0"/>
                               </Group>
                           </Group>
                         </DimensionLayout>
@@ -4806,28 +4829,31 @@
                           <Group type="103" groupAlignment="0" attributes="0">
                               <Group type="102" attributes="0">
                                   <EmptySpace max="-2" attributes="0"/>
-                                  <Group type="103" groupAlignment="0" max="-2" attributes="0">
-                                      <Component id="jLabelUrlGemini" max="32767" attributes="0"/>
-                                      <Component id="jLabelModelGemini" alignment="1" max="32767" attributes="0"/>
-                                      <Component id="jLabelApiGemini" alignment="1" pref="49" max="32767" attributes="0"/>
+                                  <Group type="103" groupAlignment="0" attributes="0">
+                                      <Component id="jLabelUrlGemini" alignment="0" max="32767" attributes="0"/>
+                                      <Component id="jLabelApiGemini" alignment="0" pref="49" max="32767" attributes="0"/>
+                                      <Component id="jLabelModelGemini" alignment="0" pref="49" max="32767" attributes="0"/>
                                   </Group>
                                   <EmptySpace max="-2" attributes="0"/>
                                   <Group type="103" groupAlignment="0" attributes="0">
-                                      <Component id="jLabelEgGemini" min="-2" pref="315" max="-2" attributes="0"/>
                                       <Group type="102" attributes="0">
-                                          <Group type="103" groupAlignment="1" max="-2" attributes="0">
-                                              <Component id="jTextFieldModelGemini" pref="402" max="32767" attributes="0"/>
+                                          <Group type="103" groupAlignment="1" attributes="0">
+                                              <Component id="jPasswordFieldApiGemini" alignment="0" pref="355" max="32767" attributes="0"/>
+                                              <Component id="jTextFieldModelGemini" max="32767" attributes="0"/>
                                               <Component id="jTextFieldUrlGemini" alignment="0" max="32767" attributes="0"/>
-                                              <Component id="jPasswordFieldApiGemini" alignment="0" max="32767" attributes="0"/>
                                           </Group>
                                           <EmptySpace max="-2" attributes="0"/>
                                           <Group type="103" groupAlignment="0" attributes="0">
                                               <Component id="jButtonGeminiDefault" min="-2" max="-2" attributes="0"/>
                                               <Component id="jButtonTestGemini" min="-2" max="-2" attributes="0"/>
                                           </Group>
+                                          <EmptySpace min="-2" pref="310" max="-2" attributes="0"/>
+                                      </Group>
+                                      <Group type="102" attributes="0">
+                                          <Component id="jLabelEgGemini" min="-2" pref="315" max="-2" attributes="0"/>
+                                          <EmptySpace min="-2" pref="263" max="-2" attributes="0"/>
                                       </Group>
                                   </Group>
-                                  <EmptySpace pref="277" max="32767" attributes="0"/>
                               </Group>
                           </Group>
                         </DimensionLayout>
@@ -4835,25 +4861,25 @@
                           <Group type="103" groupAlignment="0" attributes="0">
                               <Group type="102" alignment="0" attributes="0">
                                   <EmptySpace max="-2" attributes="0"/>
-                                  <Group type="103" groupAlignment="3" attributes="0">
-                                      <Component id="jTextFieldUrlGemini" alignment="3" min="-2" max="-2" attributes="0"/>
-                                      <Component id="jButtonGeminiDefault" alignment="3" min="-2" max="-2" attributes="0"/>
-                                      <Component id="jLabelUrlGemini" alignment="3" min="-2" max="-2" attributes="0"/>
+                                  <Group type="103" groupAlignment="2" attributes="0">
+                                      <Component id="jLabelUrlGemini" alignment="2" min="-2" max="-2" attributes="0"/>
+                                      <Component id="jTextFieldUrlGemini" alignment="2" min="-2" max="-2" attributes="0"/>
+                                      <Component id="jButtonGeminiDefault" alignment="2" min="-2" max="-2" attributes="0"/>
                                   </Group>
                                   <EmptySpace max="-2" attributes="0"/>
-                                  <Group type="103" groupAlignment="3" attributes="0">
-                                      <Component id="jLabelApiGemini" alignment="3" min="-2" max="-2" attributes="0"/>
-                                      <Component id="jPasswordFieldApiGemini" alignment="3" min="-2" max="-2" attributes="0"/>
-                                      <Component id="jButtonTestGemini" alignment="3" min="-2" max="-2" attributes="0"/>
+                                  <Group type="103" groupAlignment="2" attributes="0">
+                                      <Component id="jLabelApiGemini" alignment="2" min="-2" max="-2" attributes="0"/>
+                                      <Component id="jPasswordFieldApiGemini" alignment="2" min="-2" max="-2" attributes="0"/>
+                                      <Component id="jButtonTestGemini" alignment="2" min="-2" max="-2" attributes="0"/>
                                   </Group>
                                   <EmptySpace max="-2" attributes="0"/>
-                                  <Group type="103" groupAlignment="3" attributes="0">
-                                      <Component id="jLabelModelGemini" alignment="3" min="-2" max="-2" attributes="0"/>
-                                      <Component id="jTextFieldModelGemini" alignment="3" min="-2" max="-2" attributes="0"/>
+                                  <Group type="103" groupAlignment="2" attributes="0">
+                                      <Component id="jLabelModelGemini" alignment="2" min="-2" max="-2" attributes="0"/>
+                                      <Component id="jTextFieldModelGemini" alignment="2" min="-2" max="-2" attributes="0"/>
                                   </Group>
                                   <EmptySpace max="-2" attributes="0"/>
                                   <Component id="jLabelEgGemini" min="-2" max="-2" attributes="0"/>
-                                  <EmptySpace pref="560" max="32767" attributes="0"/>
+                                  <EmptySpace pref="534" max="32767" attributes="0"/>
                               </Group>
                           </Group>
                         </DimensionLayout>
@@ -4939,27 +4965,24 @@
                           <Group type="103" groupAlignment="0" attributes="0">
                               <Group type="102" alignment="0" attributes="0">
                                   <EmptySpace max="-2" attributes="0"/>
-                                  <Group type="103" groupAlignment="1" max="-2" attributes="0">
-                                      <Component id="jLabelUrlOpenAI" max="32767" attributes="0"/>
-                                      <Component id="jLabelModelOpenAI" alignment="1" max="32767" attributes="0"/>
-                                      <Component id="jLabelApiOpenAI" alignment="1" pref="49" max="32767" attributes="0"/>
+                                  <Group type="103" groupAlignment="0" attributes="0">
+                                      <Component id="jLabelUrlOpenAI" alignment="0" max="32767" attributes="0"/>
+                                      <Component id="jLabelApiOpenAI" alignment="0" pref="49" max="32767" attributes="0"/>
+                                      <Component id="jLabelModelOpenAI" alignment="0" pref="49" max="32767" attributes="0"/>
                                   </Group>
                                   <EmptySpace max="-2" attributes="0"/>
-                                  <Group type="103" groupAlignment="0" attributes="0">
-                                      <Group type="102" alignment="0" attributes="0">
-                                          <Component id="jLabelEgOpenAI" min="-2" pref="315" max="-2" attributes="0"/>
-                                          <EmptySpace min="0" pref="99" max="32767" attributes="0"/>
-                                      </Group>
-                                      <Component id="jTextFieldUrlOpenAI" max="32767" attributes="0"/>
-                                      <Component id="jPasswordFieldApiOpenAI" alignment="0" max="32767" attributes="0"/>
-                                      <Component id="jTextFieldModelOpenAI" alignment="0" max="32767" attributes="0"/>
+                                  <Group type="103" groupAlignment="1" max="-2" attributes="0">
+                                      <Component id="jPasswordFieldApiOpenAI" alignment="0" pref="355" max="32767" attributes="0"/>
+                                      <Component id="jLabelEgOpenAI" alignment="0" min="-2" pref="315" max="-2" attributes="0"/>
+                                      <Component id="jTextFieldUrlOpenAI" alignment="0" max="32767" attributes="0"/>
+                                      <Component id="jTextFieldModelOpenAI" max="32767" attributes="0"/>
                                   </Group>
                                   <EmptySpace max="-2" attributes="0"/>
                                   <Group type="103" groupAlignment="0" attributes="0">
                                       <Component id="jButtonOpenAIDefault" min="-2" max="-2" attributes="0"/>
                                       <Component id="jButtonTestOpenAi" min="-2" max="-2" attributes="0"/>
                                   </Group>
-                                  <EmptySpace min="-2" pref="251" max="-2" attributes="0"/>
+                                  <EmptySpace min="0" pref="310" max="32767" attributes="0"/>
                               </Group>
                           </Group>
                         </DimensionLayout>
@@ -4967,21 +4990,21 @@
                           <Group type="103" groupAlignment="0" attributes="0">
                               <Group type="102" alignment="0" attributes="0">
                                   <EmptySpace max="-2" attributes="0"/>
-                                  <Group type="103" groupAlignment="3" attributes="0">
-                                      <Component id="jLabelUrlOpenAI" alignment="3" min="-2" max="-2" attributes="0"/>
-                                      <Component id="jTextFieldUrlOpenAI" alignment="3" min="-2" max="-2" attributes="0"/>
-                                      <Component id="jButtonOpenAIDefault" alignment="3" min="-2" max="-2" attributes="0"/>
+                                  <Group type="103" groupAlignment="2" attributes="0">
+                                      <Component id="jLabelUrlOpenAI" alignment="2" min="-2" max="-2" attributes="0"/>
+                                      <Component id="jTextFieldUrlOpenAI" alignment="2" min="-2" max="-2" attributes="0"/>
+                                      <Component id="jButtonOpenAIDefault" alignment="2" min="-2" max="-2" attributes="0"/>
                                   </Group>
                                   <EmptySpace max="-2" attributes="0"/>
-                                  <Group type="103" groupAlignment="3" attributes="0">
-                                      <Component id="jLabelApiOpenAI" alignment="3" min="-2" max="-2" attributes="0"/>
-                                      <Component id="jPasswordFieldApiOpenAI" alignment="3" min="-2" max="-2" attributes="0"/>
-                                      <Component id="jButtonTestOpenAi" alignment="3" min="-2" max="-2" attributes="0"/>
+                                  <Group type="103" groupAlignment="2" attributes="0">
+                                      <Component id="jLabelApiOpenAI" alignment="2" min="-2" max="-2" attributes="0"/>
+                                      <Component id="jPasswordFieldApiOpenAI" alignment="2" min="-2" max="-2" attributes="0"/>
+                                      <Component id="jButtonTestOpenAi" alignment="2" min="-2" max="-2" attributes="0"/>
                                   </Group>
                                   <EmptySpace max="-2" attributes="0"/>
-                                  <Group type="103" groupAlignment="3" attributes="0">
-                                      <Component id="jLabelModelOpenAI" alignment="3" min="-2" max="-2" attributes="0"/>
-                                      <Component id="jTextFieldModelOpenAI" alignment="3" min="-2" max="-2" attributes="0"/>
+                                  <Group type="103" groupAlignment="2" attributes="0">
+                                      <Component id="jLabelModelOpenAI" alignment="2" min="-2" max="-2" attributes="0"/>
+                                      <Component id="jTextFieldModelOpenAI" alignment="2" min="-2" max="-2" attributes="0"/>
                                   </Group>
                                   <EmptySpace max="-2" attributes="0"/>
                                   <Component id="jLabelEgOpenAI" min="-2" max="-2" attributes="0"/>
@@ -5071,60 +5094,50 @@
                           <Group type="103" groupAlignment="0" attributes="0">
                               <Group type="102" attributes="0">
                                   <EmptySpace max="-2" attributes="0"/>
-                                  <Group type="103" groupAlignment="0" max="-2" attributes="0">
-                                      <Component id="jLabelUrlOpenRouter" max="32767" attributes="0"/>
-                                      <Component id="jLabelModelOpenRouter" alignment="1" max="32767" attributes="0"/>
-                                      <Component id="jLabelApiOpenRouter" alignment="1" pref="49" max="32767" attributes="0"/>
+                                  <Group type="103" groupAlignment="0" attributes="0">
+                                      <Component id="jLabelUrlOpenRouter" alignment="0" max="32767" attributes="0"/>
+                                      <Component id="jLabelApiOpenRouter" alignment="0" pref="49" max="32767" attributes="0"/>
+                                      <Component id="jLabelModelOpenRouter" alignment="0" pref="49" max="32767" attributes="0"/>
                                   </Group>
                                   <EmptySpace max="-2" attributes="0"/>
-                                  <Group type="103" groupAlignment="0" attributes="0">
-                                      <Group type="102" alignment="0" attributes="0">
-                                          <Component id="jLabelEgOpenRouter" min="-2" pref="315" max="-2" attributes="0"/>
-                                          <EmptySpace min="0" pref="81" max="32767" attributes="0"/>
-                                      </Group>
-                                      <Component id="jTextFieldUrlOpenRouter" max="32767" attributes="0"/>
-                                      <Component id="jPasswordFieldApiOpenRouter" alignment="0" max="32767" attributes="0"/>
-                                      <Component id="jTextFieldModelOpenRouter" alignment="0" max="32767" attributes="0"/>
+                                  <Group type="103" groupAlignment="1" max="-2" attributes="0">
+                                      <Component id="jPasswordFieldApiOpenRouter" alignment="0" pref="355" max="32767" attributes="0"/>
+                                      <Component id="jLabelEgOpenRouter" alignment="0" min="-2" pref="315" max="-2" attributes="0"/>
+                                      <Component id="jTextFieldUrlOpenRouter" alignment="0" max="32767" attributes="0"/>
+                                      <Component id="jTextFieldModelOpenRouter" max="32767" attributes="0"/>
                                   </Group>
                                   <EmptySpace max="-2" attributes="0"/>
                                   <Group type="103" groupAlignment="0" attributes="0">
                                       <Component id="jButtonOperRouterDefault" alignment="0" min="-2" max="-2" attributes="0"/>
                                       <Component id="jButtonTestOpenRouter" alignment="0" min="-2" max="-2" attributes="0"/>
                                   </Group>
-                                  <EmptySpace min="-2" pref="283" max="-2" attributes="0"/>
+                                  <EmptySpace min="0" pref="310" max="32767" attributes="0"/>
                               </Group>
                           </Group>
                         </DimensionLayout>
                         <DimensionLayout dim="1">
                           <Group type="103" groupAlignment="0" attributes="0">
-                              <Group type="102" alignment="0" attributes="0">
+                              <Group type="102" attributes="0">
                                   <EmptySpace max="-2" attributes="0"/>
-                                  <Group type="103" groupAlignment="1" attributes="0">
-                                      <Group type="102" attributes="0">
-                                          <Group type="103" groupAlignment="3" attributes="0">
-                                              <Component id="jLabelUrlOpenRouter" alignment="3" min="-2" max="-2" attributes="0"/>
-                                              <Component id="jTextFieldUrlOpenRouter" alignment="3" min="-2" max="-2" attributes="0"/>
-                                          </Group>
-                                          <EmptySpace max="-2" attributes="0"/>
-                                          <Group type="103" groupAlignment="3" attributes="0">
-                                              <Component id="jLabelApiOpenRouter" alignment="3" min="-2" max="-2" attributes="0"/>
-                                              <Component id="jPasswordFieldApiOpenRouter" alignment="3" min="-2" max="-2" attributes="0"/>
-                                          </Group>
-                                      </Group>
-                                      <Group type="102" attributes="0">
-                                          <Component id="jButtonOperRouterDefault" min="-2" max="-2" attributes="0"/>
-                                          <EmptySpace max="-2" attributes="0"/>
-                                          <Component id="jButtonTestOpenRouter" min="-2" max="-2" attributes="0"/>
-                                      </Group>
+                                  <Group type="103" groupAlignment="2" attributes="0">
+                                      <Component id="jLabelUrlOpenRouter" alignment="2" min="-2" max="-2" attributes="0"/>
+                                      <Component id="jTextFieldUrlOpenRouter" alignment="2" min="-2" max="-2" attributes="0"/>
+                                      <Component id="jButtonOperRouterDefault" alignment="2" min="-2" max="-2" attributes="0"/>
                                   </Group>
                                   <EmptySpace max="-2" attributes="0"/>
-                                  <Group type="103" groupAlignment="3" attributes="0">
-                                      <Component id="jLabelModelOpenRouter" alignment="3" min="-2" max="-2" attributes="0"/>
-                                      <Component id="jTextFieldModelOpenRouter" alignment="3" min="-2" max="-2" attributes="0"/>
+                                  <Group type="103" groupAlignment="2" attributes="0">
+                                      <Component id="jLabelApiOpenRouter" alignment="2" min="-2" max="-2" attributes="0"/>
+                                      <Component id="jPasswordFieldApiOpenRouter" alignment="2" min="-2" max="-2" attributes="0"/>
+                                      <Component id="jButtonTestOpenRouter" alignment="2" min="-2" max="-2" attributes="0"/>
+                                  </Group>
+                                  <EmptySpace max="-2" attributes="0"/>
+                                  <Group type="103" groupAlignment="2" attributes="0">
+                                      <Component id="jLabelModelOpenRouter" alignment="2" min="-2" max="-2" attributes="0"/>
+                                      <Component id="jTextFieldModelOpenRouter" alignment="2" min="-2" max="-2" attributes="0"/>
                                   </Group>
                                   <EmptySpace max="-2" attributes="0"/>
                                   <Component id="jLabelEgOpenRouter" min="-2" max="-2" attributes="0"/>
-                                  <EmptySpace pref="560" max="32767" attributes="0"/>
+                                  <EmptySpace pref="534" max="32767" attributes="0"/>
                               </Group>
                           </Group>
                         </DimensionLayout>
@@ -5213,24 +5226,28 @@
                           <Group type="103" groupAlignment="0" attributes="0">
                               <Group type="102" attributes="0">
                                   <EmptySpace max="-2" attributes="0"/>
-                                  <Group type="103" groupAlignment="0" max="-2" attributes="0">
-                                      <Component id="jLabelUrlOpenCode" max="32767" attributes="0"/>
-                                      <Component id="jLabelModelGeminiOpenCode" alignment="1" max="32767" attributes="0"/>
-                                      <Component id="jLabelApiOpenCode" alignment="1" pref="49" max="32767" attributes="0"/>
-                                  </Group>
-                                  <EmptySpace max="-2" attributes="0"/>
-                                  <Group type="103" groupAlignment="0" max="-2" attributes="0">
-                                      <Component id="jLabelEgOpenCode" alignment="0" min="-2" pref="315" max="-2" attributes="0"/>
-                                      <Component id="jTextFieldUrlOpenCode" max="32767" attributes="0"/>
-                                      <Component id="jTextFieldModelOpenCode" alignment="0" max="32767" attributes="0"/>
-                                      <Component id="jPasswordFieldApiOpenCode" pref="372" max="32767" attributes="0"/>
+                                  <Group type="103" groupAlignment="0" attributes="0">
+                                      <Component id="jLabelModelGeminiOpenCode" alignment="0" pref="49" max="32767" attributes="0"/>
+                                      <Component id="jLabelApiOpenCode" alignment="0" pref="49" max="32767" attributes="0"/>
+                                      <Component id="jLabelUrlOpenCode" alignment="0" max="32767" attributes="0"/>
                                   </Group>
                                   <EmptySpace max="-2" attributes="0"/>
                                   <Group type="103" groupAlignment="0" attributes="0">
-                                      <Component id="jButtonOperCodeDefault" alignment="0" min="-2" max="-2" attributes="0"/>
-                                      <Component id="jButtonTestOpenCode" alignment="0" min="-2" max="-2" attributes="0"/>
+                                      <Component id="jLabelEgOpenCode" alignment="0" min="-2" pref="315" max="-2" attributes="0"/>
+                                      <Group type="102" alignment="0" attributes="0">
+                                          <Group type="103" groupAlignment="1" max="-2" attributes="0">
+                                              <Component id="jTextFieldModelOpenCode" alignment="0" max="32767" attributes="0"/>
+                                              <Component id="jPasswordFieldApiOpenCode" alignment="0" pref="355" max="32767" attributes="0"/>
+                                              <Component id="jTextFieldUrlOpenCode" alignment="0" max="32767" attributes="0"/>
+                                          </Group>
+                                          <EmptySpace max="-2" attributes="0"/>
+                                          <Group type="103" groupAlignment="0" attributes="0">
+                                              <Component id="jButtonOperCodeDefault" min="-2" max="-2" attributes="0"/>
+                                              <Component id="jButtonTestOpenCode" alignment="0" min="-2" max="-2" attributes="0"/>
+                                          </Group>
+                                      </Group>
                                   </Group>
-                                  <EmptySpace pref="307" max="32767" attributes="0"/>
+                                  <EmptySpace pref="310" max="32767" attributes="0"/>
                               </Group>
                           </Group>
                         </DimensionLayout>
@@ -5238,23 +5255,16 @@
                           <Group type="103" groupAlignment="0" attributes="0">
                               <Group type="102" alignment="0" attributes="0">
                                   <EmptySpace max="-2" attributes="0"/>
-                                  <Group type="103" groupAlignment="1" attributes="0">
-                                      <Group type="102" attributes="0">
-                                          <Group type="103" groupAlignment="3" attributes="0">
-                                              <Component id="jLabelUrlOpenCode" alignment="3" min="-2" max="-2" attributes="0"/>
-                                              <Component id="jTextFieldUrlOpenCode" alignment="3" min="-2" max="-2" attributes="0"/>
-                                          </Group>
-                                          <EmptySpace max="-2" attributes="0"/>
-                                          <Group type="103" groupAlignment="3" attributes="0">
-                                              <Component id="jLabelApiOpenCode" alignment="3" min="-2" max="-2" attributes="0"/>
-                                              <Component id="jPasswordFieldApiOpenCode" alignment="3" min="-2" max="-2" attributes="0"/>
-                                          </Group>
-                                      </Group>
-                                      <Group type="102" attributes="0">
-                                          <Component id="jButtonOperCodeDefault" min="-2" max="-2" attributes="0"/>
-                                          <EmptySpace max="-2" attributes="0"/>
-                                          <Component id="jButtonTestOpenCode" min="-2" max="-2" attributes="0"/>
-                                      </Group>
+                                  <Group type="103" groupAlignment="3" attributes="0">
+                                      <Component id="jLabelUrlOpenCode" alignment="3" min="-2" max="-2" attributes="0"/>
+                                      <Component id="jTextFieldUrlOpenCode" alignment="3" min="-2" max="-2" attributes="0"/>
+                                      <Component id="jButtonOperCodeDefault" alignment="3" min="-2" max="-2" attributes="0"/>
+                                  </Group>
+                                  <EmptySpace max="-2" attributes="0"/>
+                                  <Group type="103" groupAlignment="3" attributes="0">
+                                      <Component id="jLabelApiOpenCode" alignment="3" min="-2" max="-2" attributes="0"/>
+                                      <Component id="jPasswordFieldApiOpenCode" alignment="3" min="-2" max="-2" attributes="0"/>
+                                      <Component id="jButtonTestOpenCode" alignment="3" min="-2" max="-2" attributes="0"/>
                                   </Group>
                                   <EmptySpace max="-2" attributes="0"/>
                                   <Group type="103" groupAlignment="3" attributes="0">
@@ -5263,7 +5273,7 @@
                                   </Group>
                                   <EmptySpace max="-2" attributes="0"/>
                                   <Component id="jLabelEgOpenCode" min="-2" max="-2" attributes="0"/>
-                                  <EmptySpace pref="560" max="32767" attributes="0"/>
+                                  <EmptySpace pref="534" max="32767" attributes="0"/>
                               </Group>
                           </Group>
                         </DimensionLayout>

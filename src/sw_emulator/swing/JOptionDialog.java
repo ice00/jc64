@@ -501,11 +501,13 @@ public class JOptionDialog extends javax.swing.JDialog {
     jPanelAIParam = new javax.swing.JPanel();
     jPanelLMStudioLocal = new javax.swing.JPanel();
     jLabelNoconfig = new javax.swing.JLabel();
+    jButtonTestLMStudioLocal = new javax.swing.JButton();
     jPanelLMStudioCust = new javax.swing.JPanel();
     jLabelHostLM = new javax.swing.JLabel();
     jTextFieldHostLM = new javax.swing.JTextField();
     jLabelPortLM = new javax.swing.JLabel();
     jSpinnerPortLM = new javax.swing.JSpinner();
+    jButtonTestLMStudioCust = new javax.swing.JButton();
     jPanelClaude = new javax.swing.JPanel();
     jLabelApiClaude = new javax.swing.JLabel();
     jPasswordFieldApiClaude = new javax.swing.JPasswordField();
@@ -3786,6 +3788,14 @@ public class JOptionDialog extends javax.swing.JDialog {
 
     jLabelNoconfig.setText("No configuration needed.");
 
+    jButtonTestLMStudioLocal.setText("Test");
+    jButtonTestLMStudioLocal.setToolTipText("Test AI connection");
+    jButtonTestLMStudioLocal.addActionListener(new java.awt.event.ActionListener() {
+      public void actionPerformed(java.awt.event.ActionEvent evt) {
+        jButtonTestLMStudioLocalActionPerformed(evt);
+      }
+    });
+
     javax.swing.GroupLayout jPanelLMStudioLocalLayout = new javax.swing.GroupLayout(jPanelLMStudioLocal);
     jPanelLMStudioLocal.setLayout(jPanelLMStudioLocalLayout);
     jPanelLMStudioLocalLayout.setHorizontalGroup(
@@ -3793,14 +3803,18 @@ public class JOptionDialog extends javax.swing.JDialog {
       .addGroup(jPanelLMStudioLocalLayout.createSequentialGroup()
         .addContainerGap()
         .addComponent(jLabelNoconfig)
-        .addContainerGap(660, Short.MAX_VALUE))
+        .addGap(63, 63, 63)
+        .addComponent(jButtonTestLMStudioLocal)
+        .addContainerGap(511, Short.MAX_VALUE))
     );
     jPanelLMStudioLocalLayout.setVerticalGroup(
       jPanelLMStudioLocalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
       .addGroup(jPanelLMStudioLocalLayout.createSequentialGroup()
         .addContainerGap()
-        .addComponent(jLabelNoconfig)
-        .addContainerGap(650, Short.MAX_VALUE))
+        .addGroup(jPanelLMStudioLocalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+          .addComponent(jLabelNoconfig)
+          .addComponent(jButtonTestLMStudioLocal))
+        .addContainerGap(618, Short.MAX_VALUE))
     );
 
     jPanelAIParam.add(jPanelLMStudioLocal, "LMStudioLocal");
@@ -3825,6 +3839,14 @@ public class JOptionDialog extends javax.swing.JDialog {
       }
     });
 
+    jButtonTestLMStudioCust.setText("Test");
+    jButtonTestLMStudioCust.setToolTipText("Test AI connection");
+    jButtonTestLMStudioCust.addActionListener(new java.awt.event.ActionListener() {
+      public void actionPerformed(java.awt.event.ActionEvent evt) {
+        jButtonTestLMStudioCustActionPerformed(evt);
+      }
+    });
+
     javax.swing.GroupLayout jPanelLMStudioCustLayout = new javax.swing.GroupLayout(jPanelLMStudioCust);
     jPanelLMStudioCust.setLayout(jPanelLMStudioCustLayout);
     jPanelLMStudioCustLayout.setHorizontalGroup(
@@ -3838,7 +3860,9 @@ public class JOptionDialog extends javax.swing.JDialog {
         .addComponent(jLabelPortLM, javax.swing.GroupLayout.PREFERRED_SIZE, 48, javax.swing.GroupLayout.PREFERRED_SIZE)
         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
         .addComponent(jSpinnerPortLM, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-        .addContainerGap(354, Short.MAX_VALUE))
+        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+        .addComponent(jButtonTestLMStudioCust)
+        .addContainerGap(262, Short.MAX_VALUE))
     );
     jPanelLMStudioCustLayout.setVerticalGroup(
       jPanelLMStudioCustLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -3848,9 +3872,10 @@ public class JOptionDialog extends javax.swing.JDialog {
           .addGroup(jPanelLMStudioCustLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
             .addComponent(jTextFieldHostLM, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
             .addComponent(jLabelPortLM)
-            .addComponent(jSpinnerPortLM, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+            .addComponent(jSpinnerPortLM, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+            .addComponent(jButtonTestLMStudioCust))
           .addComponent(jLabelHostLM))
-        .addContainerGap(644, Short.MAX_VALUE))
+        .addContainerGap(618, Short.MAX_VALUE))
     );
 
     jPanelAIParam.add(jPanelLMStudioCust, "LMStudioCust");
@@ -3907,46 +3932,44 @@ public class JOptionDialog extends javax.swing.JDialog {
       jPanelClaudeLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
       .addGroup(jPanelClaudeLayout.createSequentialGroup()
         .addContainerGap()
-        .addGroup(jPanelClaudeLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+        .addGroup(jPanelClaudeLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
           .addComponent(jLabelUrlClaude, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-          .addComponent(jLabelModelClaude, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-          .addComponent(jLabelApiClaude, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 49, Short.MAX_VALUE))
+          .addComponent(jLabelApiClaude, javax.swing.GroupLayout.DEFAULT_SIZE, 49, Short.MAX_VALUE)
+          .addComponent(jLabelModelClaude, javax.swing.GroupLayout.DEFAULT_SIZE, 49, Short.MAX_VALUE))
         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
         .addGroup(jPanelClaudeLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+          .addComponent(jLabelEgClaude, javax.swing.GroupLayout.PREFERRED_SIZE, 315, javax.swing.GroupLayout.PREFERRED_SIZE)
           .addGroup(jPanelClaudeLayout.createSequentialGroup()
-            .addComponent(jLabelEgClaude, javax.swing.GroupLayout.PREFERRED_SIZE, 315, javax.swing.GroupLayout.PREFERRED_SIZE)
-            .addContainerGap(443, Short.MAX_VALUE))
-          .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanelClaudeLayout.createSequentialGroup()
-            .addGroup(jPanelClaudeLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-              .addComponent(jTextFieldModelClaude, javax.swing.GroupLayout.Alignment.LEADING)
-              .addComponent(jPasswordFieldApiClaude, javax.swing.GroupLayout.Alignment.LEADING)
-              .addComponent(jTextFieldUrlClaude))
+            .addGroup(jPanelClaudeLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+              .addComponent(jPasswordFieldApiClaude, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 355, Short.MAX_VALUE)
+              .addComponent(jTextFieldUrlClaude, javax.swing.GroupLayout.Alignment.LEADING)
+              .addComponent(jTextFieldModelClaude))
             .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
             .addGroup(jPanelClaudeLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
               .addComponent(jButtonClaudeDefault)
-              .addComponent(jButtonTestClaude))
-            .addGap(293, 293, 293))))
+              .addComponent(jButtonTestClaude))))
+        .addContainerGap(310, Short.MAX_VALUE))
     );
     jPanelClaudeLayout.setVerticalGroup(
       jPanelClaudeLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
       .addGroup(jPanelClaudeLayout.createSequentialGroup()
         .addContainerGap()
-        .addGroup(jPanelClaudeLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+        .addGroup(jPanelClaudeLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
+          .addComponent(jLabelUrlClaude)
           .addComponent(jTextFieldUrlClaude, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jButtonClaudeDefault)
-          .addComponent(jLabelUrlClaude))
+          .addComponent(jButtonClaudeDefault))
         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-        .addGroup(jPanelClaudeLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+        .addGroup(jPanelClaudeLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
           .addComponent(jLabelApiClaude)
           .addComponent(jPasswordFieldApiClaude, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
           .addComponent(jButtonTestClaude))
         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-        .addGroup(jPanelClaudeLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+        .addGroup(jPanelClaudeLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
           .addComponent(jLabelModelClaude)
           .addComponent(jTextFieldModelClaude, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
         .addComponent(jLabelEgClaude)
-        .addContainerGap(560, Short.MAX_VALUE))
+        .addContainerGap(534, Short.MAX_VALUE))
     );
 
     jPanelAIParam.add(jPanelClaude, "AntropicClaude");
@@ -4004,44 +4027,46 @@ public class JOptionDialog extends javax.swing.JDialog {
       jPanelGeminiLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
       .addGroup(jPanelGeminiLayout.createSequentialGroup()
         .addContainerGap()
-        .addGroup(jPanelGeminiLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+        .addGroup(jPanelGeminiLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
           .addComponent(jLabelUrlGemini, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-          .addComponent(jLabelModelGemini, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-          .addComponent(jLabelApiGemini, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 49, Short.MAX_VALUE))
+          .addComponent(jLabelApiGemini, javax.swing.GroupLayout.DEFAULT_SIZE, 49, Short.MAX_VALUE)
+          .addComponent(jLabelModelGemini, javax.swing.GroupLayout.DEFAULT_SIZE, 49, Short.MAX_VALUE))
         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
         .addGroup(jPanelGeminiLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-          .addComponent(jLabelEgGemini, javax.swing.GroupLayout.PREFERRED_SIZE, 315, javax.swing.GroupLayout.PREFERRED_SIZE)
           .addGroup(jPanelGeminiLayout.createSequentialGroup()
-            .addGroup(jPanelGeminiLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-              .addComponent(jTextFieldModelGemini, javax.swing.GroupLayout.DEFAULT_SIZE, 402, Short.MAX_VALUE)
-              .addComponent(jTextFieldUrlGemini, javax.swing.GroupLayout.Alignment.LEADING)
-              .addComponent(jPasswordFieldApiGemini, javax.swing.GroupLayout.Alignment.LEADING))
+            .addGroup(jPanelGeminiLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+              .addComponent(jPasswordFieldApiGemini, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 355, Short.MAX_VALUE)
+              .addComponent(jTextFieldModelGemini)
+              .addComponent(jTextFieldUrlGemini, javax.swing.GroupLayout.Alignment.LEADING))
             .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
             .addGroup(jPanelGeminiLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
               .addComponent(jButtonGeminiDefault)
-              .addComponent(jButtonTestGemini))))
-        .addContainerGap(277, Short.MAX_VALUE))
+              .addComponent(jButtonTestGemini))
+            .addGap(310, 310, 310))
+          .addGroup(jPanelGeminiLayout.createSequentialGroup()
+            .addComponent(jLabelEgGemini, javax.swing.GroupLayout.PREFERRED_SIZE, 315, javax.swing.GroupLayout.PREFERRED_SIZE)
+            .addGap(263, 263, 263))))
     );
     jPanelGeminiLayout.setVerticalGroup(
       jPanelGeminiLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
       .addGroup(jPanelGeminiLayout.createSequentialGroup()
         .addContainerGap()
-        .addGroup(jPanelGeminiLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+        .addGroup(jPanelGeminiLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
+          .addComponent(jLabelUrlGemini)
           .addComponent(jTextFieldUrlGemini, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jButtonGeminiDefault)
-          .addComponent(jLabelUrlGemini))
+          .addComponent(jButtonGeminiDefault))
         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-        .addGroup(jPanelGeminiLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+        .addGroup(jPanelGeminiLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
           .addComponent(jLabelApiGemini)
           .addComponent(jPasswordFieldApiGemini, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
           .addComponent(jButtonTestGemini))
         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-        .addGroup(jPanelGeminiLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+        .addGroup(jPanelGeminiLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
           .addComponent(jLabelModelGemini)
           .addComponent(jTextFieldModelGemini, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
         .addComponent(jLabelEgGemini)
-        .addContainerGap(560, Short.MAX_VALUE))
+        .addContainerGap(534, Short.MAX_VALUE))
     );
 
     jPanelAIParam.add(jPanelGemini, "GoogleGemini");
@@ -4098,39 +4123,37 @@ public class JOptionDialog extends javax.swing.JDialog {
       jPanelOpenAILayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
       .addGroup(jPanelOpenAILayout.createSequentialGroup()
         .addContainerGap()
-        .addGroup(jPanelOpenAILayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-          .addComponent(jLabelUrlOpenAI, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-          .addComponent(jLabelModelOpenAI, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-          .addComponent(jLabelApiOpenAI, javax.swing.GroupLayout.DEFAULT_SIZE, 49, Short.MAX_VALUE))
-        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
         .addGroup(jPanelOpenAILayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-          .addGroup(jPanelOpenAILayout.createSequentialGroup()
-            .addComponent(jLabelEgOpenAI, javax.swing.GroupLayout.PREFERRED_SIZE, 315, javax.swing.GroupLayout.PREFERRED_SIZE)
-            .addGap(0, 99, Short.MAX_VALUE))
-          .addComponent(jTextFieldUrlOpenAI)
-          .addComponent(jPasswordFieldApiOpenAI)
+          .addComponent(jLabelUrlOpenAI, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+          .addComponent(jLabelApiOpenAI, javax.swing.GroupLayout.DEFAULT_SIZE, 49, Short.MAX_VALUE)
+          .addComponent(jLabelModelOpenAI, javax.swing.GroupLayout.DEFAULT_SIZE, 49, Short.MAX_VALUE))
+        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+        .addGroup(jPanelOpenAILayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+          .addComponent(jPasswordFieldApiOpenAI, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 355, Short.MAX_VALUE)
+          .addComponent(jLabelEgOpenAI, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 315, javax.swing.GroupLayout.PREFERRED_SIZE)
+          .addComponent(jTextFieldUrlOpenAI, javax.swing.GroupLayout.Alignment.LEADING)
           .addComponent(jTextFieldModelOpenAI))
         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
         .addGroup(jPanelOpenAILayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
           .addComponent(jButtonOpenAIDefault)
           .addComponent(jButtonTestOpenAi))
-        .addGap(251, 251, 251))
+        .addGap(0, 310, Short.MAX_VALUE))
     );
     jPanelOpenAILayout.setVerticalGroup(
       jPanelOpenAILayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
       .addGroup(jPanelOpenAILayout.createSequentialGroup()
         .addContainerGap()
-        .addGroup(jPanelOpenAILayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+        .addGroup(jPanelOpenAILayout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
           .addComponent(jLabelUrlOpenAI)
           .addComponent(jTextFieldUrlOpenAI, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
           .addComponent(jButtonOpenAIDefault))
         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-        .addGroup(jPanelOpenAILayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+        .addGroup(jPanelOpenAILayout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
           .addComponent(jLabelApiOpenAI)
           .addComponent(jPasswordFieldApiOpenAI, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
           .addComponent(jButtonTestOpenAi))
         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-        .addGroup(jPanelOpenAILayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+        .addGroup(jPanelOpenAILayout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
           .addComponent(jLabelModelOpenAI)
           .addComponent(jTextFieldModelOpenAI, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -4192,48 +4215,42 @@ public class JOptionDialog extends javax.swing.JDialog {
       jPanelOpenRouterLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
       .addGroup(jPanelOpenRouterLayout.createSequentialGroup()
         .addContainerGap()
-        .addGroup(jPanelOpenRouterLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-          .addComponent(jLabelUrlOpenRouter, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-          .addComponent(jLabelModelOpenRouter, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-          .addComponent(jLabelApiOpenRouter, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 49, Short.MAX_VALUE))
-        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
         .addGroup(jPanelOpenRouterLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-          .addGroup(jPanelOpenRouterLayout.createSequentialGroup()
-            .addComponent(jLabelEgOpenRouter, javax.swing.GroupLayout.PREFERRED_SIZE, 315, javax.swing.GroupLayout.PREFERRED_SIZE)
-            .addGap(0, 81, Short.MAX_VALUE))
-          .addComponent(jTextFieldUrlOpenRouter)
-          .addComponent(jPasswordFieldApiOpenRouter)
+          .addComponent(jLabelUrlOpenRouter, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+          .addComponent(jLabelApiOpenRouter, javax.swing.GroupLayout.DEFAULT_SIZE, 49, Short.MAX_VALUE)
+          .addComponent(jLabelModelOpenRouter, javax.swing.GroupLayout.DEFAULT_SIZE, 49, Short.MAX_VALUE))
+        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+        .addGroup(jPanelOpenRouterLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+          .addComponent(jPasswordFieldApiOpenRouter, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 355, Short.MAX_VALUE)
+          .addComponent(jLabelEgOpenRouter, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 315, javax.swing.GroupLayout.PREFERRED_SIZE)
+          .addComponent(jTextFieldUrlOpenRouter, javax.swing.GroupLayout.Alignment.LEADING)
           .addComponent(jTextFieldModelOpenRouter))
         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
         .addGroup(jPanelOpenRouterLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
           .addComponent(jButtonOperRouterDefault)
           .addComponent(jButtonTestOpenRouter))
-        .addGap(283, 283, 283))
+        .addGap(0, 310, Short.MAX_VALUE))
     );
     jPanelOpenRouterLayout.setVerticalGroup(
       jPanelOpenRouterLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
       .addGroup(jPanelOpenRouterLayout.createSequentialGroup()
         .addContainerGap()
-        .addGroup(jPanelOpenRouterLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-          .addGroup(jPanelOpenRouterLayout.createSequentialGroup()
-            .addGroup(jPanelOpenRouterLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-              .addComponent(jLabelUrlOpenRouter)
-              .addComponent(jTextFieldUrlOpenRouter, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-            .addGroup(jPanelOpenRouterLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-              .addComponent(jLabelApiOpenRouter)
-              .addComponent(jPasswordFieldApiOpenRouter, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-          .addGroup(jPanelOpenRouterLayout.createSequentialGroup()
-            .addComponent(jButtonOperRouterDefault)
-            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-            .addComponent(jButtonTestOpenRouter)))
+        .addGroup(jPanelOpenRouterLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
+          .addComponent(jLabelUrlOpenRouter)
+          .addComponent(jTextFieldUrlOpenRouter, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+          .addComponent(jButtonOperRouterDefault))
         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-        .addGroup(jPanelOpenRouterLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+        .addGroup(jPanelOpenRouterLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
+          .addComponent(jLabelApiOpenRouter)
+          .addComponent(jPasswordFieldApiOpenRouter, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+          .addComponent(jButtonTestOpenRouter))
+        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+        .addGroup(jPanelOpenRouterLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
           .addComponent(jLabelModelOpenRouter)
           .addComponent(jTextFieldModelOpenRouter, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
         .addComponent(jLabelEgOpenRouter)
-        .addContainerGap(560, Short.MAX_VALUE))
+        .addContainerGap(534, Short.MAX_VALUE))
     );
 
     jPanelAIParam.add(jPanelOpenRouter, "OpenRouter");
@@ -4290,46 +4307,44 @@ public class JOptionDialog extends javax.swing.JDialog {
       jPanelOpenCodeLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
       .addGroup(jPanelOpenCodeLayout.createSequentialGroup()
         .addContainerGap()
-        .addGroup(jPanelOpenCodeLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-          .addComponent(jLabelUrlOpenCode, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-          .addComponent(jLabelModelGeminiOpenCode, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-          .addComponent(jLabelApiOpenCode, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 49, Short.MAX_VALUE))
-        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-        .addGroup(jPanelOpenCodeLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-          .addComponent(jLabelEgOpenCode, javax.swing.GroupLayout.PREFERRED_SIZE, 315, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jTextFieldUrlOpenCode)
-          .addComponent(jTextFieldModelOpenCode)
-          .addComponent(jPasswordFieldApiOpenCode, javax.swing.GroupLayout.DEFAULT_SIZE, 372, Short.MAX_VALUE))
+        .addGroup(jPanelOpenCodeLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+          .addComponent(jLabelModelGeminiOpenCode, javax.swing.GroupLayout.DEFAULT_SIZE, 49, Short.MAX_VALUE)
+          .addComponent(jLabelApiOpenCode, javax.swing.GroupLayout.DEFAULT_SIZE, 49, Short.MAX_VALUE)
+          .addComponent(jLabelUrlOpenCode, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
         .addGroup(jPanelOpenCodeLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-          .addComponent(jButtonOperCodeDefault)
-          .addComponent(jButtonTestOpenCode))
-        .addContainerGap(307, Short.MAX_VALUE))
+          .addComponent(jLabelEgOpenCode, javax.swing.GroupLayout.PREFERRED_SIZE, 315, javax.swing.GroupLayout.PREFERRED_SIZE)
+          .addGroup(jPanelOpenCodeLayout.createSequentialGroup()
+            .addGroup(jPanelOpenCodeLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+              .addComponent(jTextFieldModelOpenCode, javax.swing.GroupLayout.Alignment.LEADING)
+              .addComponent(jPasswordFieldApiOpenCode, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 355, Short.MAX_VALUE)
+              .addComponent(jTextFieldUrlOpenCode, javax.swing.GroupLayout.Alignment.LEADING))
+            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+            .addGroup(jPanelOpenCodeLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+              .addComponent(jButtonOperCodeDefault)
+              .addComponent(jButtonTestOpenCode))))
+        .addContainerGap(310, Short.MAX_VALUE))
     );
     jPanelOpenCodeLayout.setVerticalGroup(
       jPanelOpenCodeLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
       .addGroup(jPanelOpenCodeLayout.createSequentialGroup()
         .addContainerGap()
-        .addGroup(jPanelOpenCodeLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-          .addGroup(jPanelOpenCodeLayout.createSequentialGroup()
-            .addGroup(jPanelOpenCodeLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-              .addComponent(jLabelUrlOpenCode)
-              .addComponent(jTextFieldUrlOpenCode, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-            .addGroup(jPanelOpenCodeLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-              .addComponent(jLabelApiOpenCode)
-              .addComponent(jPasswordFieldApiOpenCode, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-          .addGroup(jPanelOpenCodeLayout.createSequentialGroup()
-            .addComponent(jButtonOperCodeDefault)
-            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-            .addComponent(jButtonTestOpenCode)))
+        .addGroup(jPanelOpenCodeLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+          .addComponent(jLabelUrlOpenCode)
+          .addComponent(jTextFieldUrlOpenCode, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+          .addComponent(jButtonOperCodeDefault))
+        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+        .addGroup(jPanelOpenCodeLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+          .addComponent(jLabelApiOpenCode)
+          .addComponent(jPasswordFieldApiOpenCode, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+          .addComponent(jButtonTestOpenCode))
         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
         .addGroup(jPanelOpenCodeLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
           .addComponent(jLabelModelGeminiOpenCode)
           .addComponent(jTextFieldModelOpenCode, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
         .addComponent(jLabelEgOpenCode)
-        .addContainerGap(560, Short.MAX_VALUE))
+        .addContainerGap(534, Short.MAX_VALUE))
     );
 
     jPanelAIParam.add(jPanelOpenCode, "OpenCode");
@@ -5621,6 +5636,19 @@ public class JOptionDialog extends javax.swing.JDialog {
     testAI(AIBackendConfig.openCode(apiKey, model, url));
   }//GEN-LAST:event_jButtonTestOpenCodeActionPerformed
 
+  private void jButtonTestLMStudioLocalActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonTestLMStudioLocalActionPerformed
+    // Call the test client
+    testAI(AIBackendConfig.lmStudio());
+  }//GEN-LAST:event_jButtonTestLMStudioLocalActionPerformed
+
+  private void jButtonTestLMStudioCustActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonTestLMStudioCustActionPerformed
+    String url = jTextFieldHostLM.getText();
+    int port = (int)jSpinnerPortLM.getValue();
+
+    // Call the test client
+    testAI(AIBackendConfig.lmStudio(url, port));
+  }//GEN-LAST:event_jButtonTestLMStudioCustActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -5690,6 +5718,8 @@ public class JOptionDialog extends javax.swing.JDialog {
   private javax.swing.JButton jButtonSave;
   private javax.swing.JButton jButtonTestClaude;
   private javax.swing.JButton jButtonTestGemini;
+  private javax.swing.JButton jButtonTestLMStudioCust;
+  private javax.swing.JButton jButtonTestLMStudioLocal;
   private javax.swing.JButton jButtonTestOpenAi;
   private javax.swing.JButton jButtonTestOpenCode;
   private javax.swing.JButton jButtonTestOpenRouter;
