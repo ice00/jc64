@@ -132,7 +132,7 @@ public class JConstantDialog extends javax.swing.JDialog {
     jPopupMenuConstant.add(jMenuItemSave);
     jPopupMenuConstant.add(jSeparator1);
 
-    jMenuItemGoto.setText("Goto hex address ");
+    jMenuItemGoto.setText("Go to hex address");
     jMenuItemGoto.addActionListener(new java.awt.event.ActionListener() {
       public void actionPerformed(java.awt.event.ActionEvent evt) {
         jMenuItemGotoActionPerformed(evt);
@@ -141,7 +141,7 @@ public class JConstantDialog extends javax.swing.JDialog {
     jPopupMenuConstant.add(jMenuItemGoto);
     jPopupMenuConstant.add(jSeparator2);
 
-    jMenuItemAdd.setText("Add comment to costant");
+    jMenuItemAdd.setText("Add comment to constant");
     jMenuItemAdd.addActionListener(new java.awt.event.ActionListener() {
       public void actionPerformed(java.awt.event.ActionEvent evt) {
         jMenuItemAddActionPerformed(evt);
@@ -149,7 +149,7 @@ public class JConstantDialog extends javax.swing.JDialog {
     });
     jPopupMenuConstant.add(jMenuItemAdd);
 
-    jMenuItemRemove.setText("Remove comment to constant");
+    jMenuItemRemove.setText("Remove comment from constant");
     jMenuItemRemove.addActionListener(new java.awt.event.ActionListener() {
       public void actionPerformed(java.awt.event.ActionEvent evt) {
         jMenuItemRemoveActionPerformed(evt);
@@ -275,7 +275,7 @@ public class JConstantDialog extends javax.swing.JDialog {
     int col=jTableConstant.getSelectedColumn();
         
     if (row<0 || col<1) {
-        JOptionPane.showMessageDialog(this, "Select a cell for generatin notes names.");
+        JOptionPane.showMessageDialog(this, "Select a cell for generating note names.");
         return;
     }
 

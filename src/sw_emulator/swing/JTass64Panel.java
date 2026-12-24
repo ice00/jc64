@@ -815,7 +815,7 @@ public class JTass64Panel extends javax.swing.JPanel {
     jTextPaneTass64DotTextScreenText.setText("<html>\n  <head>\n\n  </head>\n  <body>\n    <p style=\"margin-top: 0\">\n      <b>.text</b> <font color='red'>\"xxx\"</font><br>\n    </p>\n  </body>\n</html>\n");
     jScrollPaneTass64DotTextScreenText.setViewportView(jTextPaneTass64DotTextScreenText);
 
-    jLabelTass65PetasciiTextDeclaration.setText("Text to petascii code:");
+    jLabelTass65PetasciiTextDeclaration.setText("Text to petscii code:");
 
     buttonGroupTass64PetasciiText.add(jRadioButtonTass64DotTextPetasciiText);
     jRadioButtonTass64DotTextPetasciiText.setSelected(true);

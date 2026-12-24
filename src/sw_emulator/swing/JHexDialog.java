@@ -553,7 +553,7 @@ public class JHexDialog extends javax.swing.JDialog {
         buttonGroupType.add(jRadioButtonUpper);
         jRadioButtonUpper.setSelected(true);
         jRadioButtonUpper.setText("Upper");
-        jRadioButtonUpper.setToolTipText("Select upper c64 text");
+        jRadioButtonUpper.setToolTipText("Select upper C64 text");
         jRadioButtonUpper.addItemListener(new java.awt.event.ItemListener() {
             public void itemStateChanged(java.awt.event.ItemEvent evt) {
                 jRadioButtonUpperItemStateChanged(evt);

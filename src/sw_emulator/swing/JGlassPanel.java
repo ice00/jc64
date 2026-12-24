@@ -639,7 +639,7 @@ public class JGlassPanel extends javax.swing.JPanel {
     jTextPaneDbScreenText.setText("<html>\n  <head>\n\n  </head>\n  <body>\n    <p style=\"margin-top: 0\">\n      <b> db</b> <font color='red'>\"xxx\"</font><br>\n\n    </p>\n  </body>\n</html>\n");
     jScrollPaneTmpxDotScreenText1.setViewportView(jTextPaneDbScreenText);
 
-    jLabelGlassPetasciiTextDeclaration.setText("Text to petascii code:");
+    jLabelGlassPetasciiTextDeclaration.setText("Text to petscii code:");
 
     buttonGroupGlassPetsciiText.add(jRadioButtonGlassDbPetasciiText);
     jRadioButtonGlassDbPetasciiText.setSelected(true);

@@ -165,7 +165,7 @@ public class HeapView extends JComponent {
         // Enable mouse events. This is the equivalent to adding a mouse
         // listener.
         enableEvents(AWTEvent.MOUSE_EVENT_MASK);
-        setToolTipText("Click to force garbace collection");
+        setToolTipText("Click to force garbage collection");
         updateUI();
     }
 
@@ -375,9 +375,9 @@ public class HeapView extends JComponent {
               SwingUtilities.invokeLater(() -> {
                 javax.swing.JOptionPane.showMessageDialog(
                     this,
-                    "Warning: heap memory is almost terminated.\n" +
+                    "Warning: heap memory is almost full.\n" +
                     "Save the project often and maybe restart the application.",
-                    "Heap almost terminated",
+                    "Heap almost full",
                     javax.swing.JOptionPane.WARNING_MESSAGE
                 );
               });

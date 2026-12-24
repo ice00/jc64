@@ -1235,7 +1235,7 @@ public class JDasmPanel extends javax.swing.JPanel {
     jTextPaneDasmDcDotBScreenText.setText("<html>\n  <head>\n\n  </head>\n  <body>\n    <p style=\"margin-top: 0\">\n      <b>dc.b</b> <font color='red'>\"xxx\"</font><br>\n\n    </p>\n  </body>\n</html>\n");
     jScrollPaneDasmDcDotBScreenText.setViewportView(jTextPaneDasmDcDotBScreenText);
 
-    jLabelDasmPetasciiTextDeclaration.setText("Text to petascii code:");
+    jLabelDasmPetasciiTextDeclaration.setText("Text to petscii code:");
 
     buttonGroupDasmPetsciiText.add(jRadioButtonDasmDotBytePetasciiText);
     jRadioButtonDasmDotBytePetasciiText.setSelected(true);

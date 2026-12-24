@@ -1016,7 +1016,7 @@ public class JWizardDialog extends javax.swing.JDialog {
           }
       
           if (label.startsWith("W") && label.length()==5) {
-             JOptionPane.showMessageDialog(this, "Label cannot be like Wxxxx as they are reserverd", "Error", JOptionPane.ERROR_MESSAGE); 
+             JOptionPane.showMessageDialog(this, "Label cannot be like Wxxxx as they are reserved", "Error", JOptionPane.ERROR_MESSAGE); 
              return;
           }                                          
         } else {

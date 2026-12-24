@@ -775,7 +775,7 @@ public class JAcmePanel extends javax.swing.JPanel {
     jTextPaneAcmeMarkRawZeroText.setText("<html>\n  <head>\n\n  </head>\n  <body>\n    <p style=\"margin-top: 0\">\n      <b>!raw</b> <font color='red'>\"xxx\"</font><br>\n\n    </p>\n  </body>\n</html>\n");
     jScrollPaneAcmeMarkRawZeroText.setViewportView(jTextPaneAcmeMarkRawZeroText);
 
-    jLabelAcmeAddressDeclaration.setText("Address");
+    jLabelAcmeAddressDeclaration.setText("Address:");
 
     buttonGroupAcmeAddress.add(jRadioButtonAcmeMarkWordAddress);
     jRadioButtonAcmeMarkWordAddress.setSelected(true);
@@ -940,7 +940,7 @@ public class JAcmePanel extends javax.swing.JPanel {
     jTextPaneAcmeMarkScrScreenText.setText("<html>\n  <head>\n\n  </head>\n  <body>\n    <p style=\"margin-top: 0\">\n      <b> !scr</b> <font color='red'>\"xxx\"</font><br>\n\n    </p>\n  </body>\n</html>\n");
     jScrollPaneAcmeMarkScrScreenText.setViewportView(jTextPaneAcmeMarkScrScreenText);
 
-    jLabelAcmePetasciiTextDeclaration.setText("Text to petascii code:");
+    jLabelAcmePetasciiTextDeclaration.setText("Text to petscii code:");
 
     buttonGroupAcmePetsciiText.add(jRadioButtonAcmeMarkPetPetasciiText);
     jRadioButtonAcmeMarkPetPetasciiText.setSelected(true);

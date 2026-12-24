@@ -1117,7 +1117,7 @@ public class JDisassemblerFrame extends javax.swing.JFrame implements userAction
 
     jMenuBasic.setText("Data as Basic");
 
-    jMenuItemBasicNone.setText("no BASIC");
+    jMenuItemBasicNone.setText("No BASIC");
     jMenuItemBasicNone.addActionListener(new java.awt.event.ActionListener() {
       public void actionPerformed(java.awt.event.ActionEvent evt) {
         jMenuItemBasicNoneActionPerformed(evt);
@@ -1530,7 +1530,7 @@ public class JDisassemblerFrame extends javax.swing.JFrame implements userAction
     jPopupMenuData.add(jSeparatorPopUpMenu1);
 
     jMenuItemSpriteMono.setIcon(new javax.swing.ImageIcon(getClass().getResource("/sw_emulator/swing/icons/mini/O.png"))); // NOI18N
-    jMenuItemSpriteMono.setText("(O) Mark data as Monocromatic Sprite definitions");
+    jMenuItemSpriteMono.setText("(O) Mark data as Monochrome Sprite definitions");
     jMenuItemSpriteMono.addActionListener(new java.awt.event.ActionListener() {
       public void actionPerformed(java.awt.event.ActionEvent evt) {
         jMenuItemSpriteMonoActionPerformed(evt);
@@ -1548,7 +1548,7 @@ public class JDisassemblerFrame extends javax.swing.JFrame implements userAction
     jPopupMenuData.add(jMenuItemSpriteMulti);
 
     jMenuItemCharMono.setIcon(new javax.swing.ImageIcon(getClass().getResource("/sw_emulator/swing/icons/mini/G.png"))); // NOI18N
-    jMenuItemCharMono.setText("(G) Mark data as Monocromatic Char definitions");
+    jMenuItemCharMono.setText("(G) Mark data as Monochrome Char definitions");
     jMenuItemCharMono.addActionListener(new java.awt.event.ActionListener() {
       public void actionPerformed(java.awt.event.ActionEvent evt) {
         jMenuItemCharMonoActionPerformed(evt);
@@ -2033,7 +2033,7 @@ public class JDisassemblerFrame extends javax.swing.JFrame implements userAction
     jMenuDataSel.add(jSeparatorPopUpMenu3);
 
     jMenuItemSpriteMono2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/sw_emulator/swing/icons/mini/O.png"))); // NOI18N
-    jMenuItemSpriteMono2.setText("(O) Mark data as Monocromatic Sprite definitions");
+    jMenuItemSpriteMono2.setText("(O) Mark data as Monochrome Sprite definitions");
     jMenuItemSpriteMono2.setToolTipText("");
     jMenuItemSpriteMono2.addActionListener(new java.awt.event.ActionListener() {
       public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -2053,7 +2053,7 @@ public class JDisassemblerFrame extends javax.swing.JFrame implements userAction
     jMenuDataSel.add(jMenuItemSpriteMulti2);
 
     jMenuItemCharMono2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/sw_emulator/swing/icons/mini/G.png"))); // NOI18N
-    jMenuItemCharMono2.setText("(G) Mark data as Monocromatic Char definitions");
+    jMenuItemCharMono2.setText("(G) Mark data as Monochrome Char definitions");
     jMenuItemCharMono2.setToolTipText("");
     jMenuItemCharMono2.addActionListener(new java.awt.event.ActionListener() {
       public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -2273,7 +2273,7 @@ public class JDisassemblerFrame extends javax.swing.JFrame implements userAction
     jToolBarFile.add(jButtonSaveProjectAs);
 
     jButtonMPR.setIcon(new javax.swing.ImageIcon(getClass().getResource("/sw_emulator/swing/icons/create.png"))); // NOI18N
-    jButtonMPR.setToolTipText("Create a MRP archive");
+    jButtonMPR.setToolTipText("Create a MPR archive");
     jButtonMPR.setFocusable(false);
     jButtonMPR.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
     jButtonMPR.setVerticalTextPosition(javax.swing.SwingConstants.BOTTOM);
@@ -2313,7 +2313,7 @@ public class JDisassemblerFrame extends javax.swing.JFrame implements userAction
     jToolBarMemory.setRollover(true);
 
     jButtonClearDMem.setIcon(new javax.swing.ImageIcon(getClass().getResource("/sw_emulator/swing/icons/eraser.png"))); // NOI18N
-    jButtonClearDMem.setToolTipText("Erase daisassembly automatic comment");
+    jButtonClearDMem.setToolTipText("Erase disassembly automatic comment");
     jButtonClearDMem.setFocusable(false);
     jButtonClearDMem.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
     jButtonClearDMem.setVerticalTextPosition(javax.swing.SwingConstants.BOTTOM);
@@ -2542,7 +2542,7 @@ public class JDisassemblerFrame extends javax.swing.JFrame implements userAction
     jToolBarMemory.add(jButtonMarkBoth);
 
     jButtonMarkHighLow.setIcon(new javax.swing.ImageIcon(getClass().getResource("/sw_emulator/swing/icons/maxmin.png"))); // NOI18N
-    jButtonMarkHighLow.setToolTipText("Assign the 2 selected addresses as #<>");
+    jButtonMarkHighLow.setToolTipText("Assign the 2 selected addresses as #><");
     jButtonMarkHighLow.setFocusable(false);
     jButtonMarkHighLow.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
     jButtonMarkHighLow.setVerticalTextPosition(javax.swing.SwingConstants.BOTTOM);
@@ -2590,7 +2590,7 @@ public class JDisassemblerFrame extends javax.swing.JFrame implements userAction
     jToolBarMemory.add(jButtonJumpBack);
 
     jButtonJumpFollow.setIcon(new javax.swing.ImageIcon(getClass().getResource("/sw_emulator/swing/icons/forward.png"))); // NOI18N
-    jButtonJumpFollow.setToolTipText("Jump follow position");
+    jButtonJumpFollow.setToolTipText("Jump forward position");
     jButtonJumpFollow.setFocusable(false);
     jButtonJumpFollow.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
     jButtonJumpFollow.setVerticalTextPosition(javax.swing.SwingConstants.BOTTOM);
@@ -2618,7 +2618,7 @@ public class JDisassemblerFrame extends javax.swing.JFrame implements userAction
     jToolBarOption.add(jButtonConfigure);
 
     jButtonCostants.setIcon(new javax.swing.ImageIcon(getClass().getResource("/sw_emulator/swing/icons/mem.png"))); // NOI18N
-    jButtonCostants.setToolTipText("Open costants table");
+    jButtonCostants.setToolTipText("Open constants table");
     jButtonCostants.setFocusable(false);
     jButtonCostants.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
     jButtonCostants.setVerticalTextPosition(javax.swing.SwingConstants.BOTTOM);
@@ -3409,7 +3409,7 @@ public class JDisassemblerFrame extends javax.swing.JFrame implements userAction
 
   jMenuBasic1.setText("Data as Basic");
 
-  jMenuItemBasicNone1.setText("no BASIC");
+  jMenuItemBasicNone1.setText("No BASIC");
   jMenuItemBasicNone1.addActionListener(new java.awt.event.ActionListener() {
     public void actionPerformed(java.awt.event.ActionEvent evt) {
       jMenuItemBasicNone1ActionPerformed(evt);
@@ -3845,7 +3845,7 @@ public class JDisassemblerFrame extends javax.swing.JFrame implements userAction
   jMenuItemSpriteMono1.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_O, java.awt.event.InputEvent.ALT_DOWN_MASK | java.awt.event.InputEvent.CTRL_DOWN_MASK));
   jMenuItemSpriteMono1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/sw_emulator/swing/icons/mini/O.png"))); // NOI18N
   jMenuItemSpriteMono1.setMnemonic('o');
-  jMenuItemSpriteMono1.setText("(O) Mark data as Monocromatic Sprite definitions");
+  jMenuItemSpriteMono1.setText("(O) Mark data as Monochrome Sprite definitions");
   jMenuItemSpriteMono1.addActionListener(new java.awt.event.ActionListener() {
     public void actionPerformed(java.awt.event.ActionEvent evt) {
       jMenuItemSpriteMono1ActionPerformed(evt);
@@ -3867,7 +3867,7 @@ public class JDisassemblerFrame extends javax.swing.JFrame implements userAction
   jMenuItemCharMono1.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_G, java.awt.event.InputEvent.ALT_DOWN_MASK | java.awt.event.InputEvent.CTRL_DOWN_MASK));
   jMenuItemCharMono1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/sw_emulator/swing/icons/mini/G.png"))); // NOI18N
   jMenuItemCharMono1.setMnemonic('g');
-  jMenuItemCharMono1.setText("(G) Mark data as Monocromatic Char definitions");
+  jMenuItemCharMono1.setText("(G) Mark data as Monochrome Char definitions");
   jMenuItemCharMono1.addActionListener(new java.awt.event.ActionListener() {
     public void actionPerformed(java.awt.event.ActionEvent evt) {
       jMenuItemCharMono1ActionPerformed(evt);
@@ -4366,7 +4366,7 @@ public class JDisassemblerFrame extends javax.swing.JFrame implements userAction
   jMenuItemDissSaveAs.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_P, java.awt.event.InputEvent.SHIFT_DOWN_MASK | java.awt.event.InputEvent.CTRL_DOWN_MASK));
   jMenuItemDissSaveAs.setIcon(new javax.swing.ImageIcon(getClass().getResource("/sw_emulator/swing/icons/mini/exportas1.png"))); // NOI18N
   jMenuItemDissSaveAs.setMnemonic('p');
-  jMenuItemDissSaveAs.setText("Export As of preview");
+  jMenuItemDissSaveAs.setText("Export preview");
   jMenuItemDissSaveAs.addActionListener(new java.awt.event.ActionListener() {
     public void actionPerformed(java.awt.event.ActionEvent evt) {
       jMenuItemDissSaveAsActionPerformed(evt);
@@ -4388,7 +4388,7 @@ public class JDisassemblerFrame extends javax.swing.JFrame implements userAction
   jMenuItemSourceSaveAs.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_S, java.awt.event.InputEvent.SHIFT_DOWN_MASK | java.awt.event.InputEvent.CTRL_DOWN_MASK));
   jMenuItemSourceSaveAs.setIcon(new javax.swing.ImageIcon(getClass().getResource("/sw_emulator/swing/icons/mini/exportas2.png"))); // NOI18N
   jMenuItemSourceSaveAs.setMnemonic('s');
-  jMenuItemSourceSaveAs.setText("Export As of source");
+  jMenuItemSourceSaveAs.setText("Export source");
   jMenuItemSourceSaveAs.addActionListener(new java.awt.event.ActionListener() {
     public void actionPerformed(java.awt.event.ActionEvent evt) {
       jMenuItemSourceSaveAsActionPerformed(evt);
@@ -4572,7 +4572,7 @@ public class JDisassemblerFrame extends javax.swing.JFrame implements userAction
   jMenuHelpContents.add(jMenuItemRefactorLabels);
 
   jMenuItemAutComment.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_X, java.awt.event.InputEvent.SHIFT_DOWN_MASK | java.awt.event.InputEvent.CTRL_DOWN_MASK));
-  jMenuItemAutComment.setText("Clear automatic  comment");
+  jMenuItemAutComment.setText("Clear automatic comment");
   jMenuItemAutComment.setActionCommand("Clear automatic comment");
   jMenuItemAutComment.addActionListener(new java.awt.event.ActionListener() {
     public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -7542,7 +7542,7 @@ public class JDisassemblerFrame extends javax.swing.JFrame implements userAction
    */
   private void projectView() {
     if (project==null) {
-      JOptionPane.showMessageDialog(this, "No project are actually being used.", "Warning", JOptionPane.WARNING_MESSAGE);   
+      JOptionPane.showMessageDialog(this, "No project is actually being used.", "Warning", JOptionPane.WARNING_MESSAGE);   
     }  else {
          jConstantDialog.setUp(project.constant, project.memory);
          jProjectDialog.setUp(project);
@@ -7558,7 +7558,7 @@ public class JDisassemblerFrame extends javax.swing.JFrame implements userAction
   
   private void projectConstants() {
     if (project==null) {
-      JOptionPane.showMessageDialog(this, "No project are actually being used.", "Warning", JOptionPane.WARNING_MESSAGE);   
+      JOptionPane.showMessageDialog(this, "No project is actually being used.", "Warning", JOptionPane.WARNING_MESSAGE);   
     } else {
        jConstantDialog.setUp(project.constant, project.memory);
        jConstantDialog.setVisible(true); 
@@ -7823,7 +7823,7 @@ public class JDisassemblerFrame extends javax.swing.JFrame implements userAction
         }
         
         if (pos==0)  {
-          JOptionPane.showMessageDialog(this, "This area start with wrong low bit", "Warning", JOptionPane.WARNING_MESSAGE);  
+          JOptionPane.showMessageDialog(this, "This area starts with the wrong low bit", "Warning", JOptionPane.WARNING_MESSAGE);  
         } else {
         
           lastRow=rows[pos-1];  
@@ -8029,13 +8029,13 @@ public class JDisassemblerFrame extends javax.swing.JFrame implements userAction
    */
   private void optionMPR() {
     JOptionPane.showMessageDialog(this,"A MPR is a group of PRG files saved together\n"+
-                                       "Selelect all PRG the files with a multi selection (use CTRL+click) in the next dialog\n"+
-                                       "Then you had to choose the output MPR file name in the last dialog", "Create a multi PRG archive", JOptionPane.INFORMATION_MESSAGE);
+                                       "Select all the PRG files with a multi selection (use CTRL+click) in the next dialog\n"+
+                                       "Then you have to choose the output MPR file name in the last dialog", "Create a multi PRG archive", JOptionPane.INFORMATION_MESSAGE);
       
     optionMPRLoadChooserFile.showOpenDialog(this);
     File[] files = optionMPRLoadChooserFile.getSelectedFiles();  
     if (files.length==0) {
-      JOptionPane.showMessageDialog(this,"Aborting creation due to not files selected", "Warning", JOptionPane.WARNING_MESSAGE);
+      JOptionPane.showMessageDialog(this,"Aborting creation due to no files selected", "Warning", JOptionPane.WARNING_MESSAGE);
       return;
     }
     
@@ -8256,7 +8256,7 @@ public class JDisassemblerFrame extends javax.swing.JFrame implements userAction
 
     // avoid to read over the end
     if (row >= 0xFFFE) {
-      JOptionPane.showMessageDialog(this, "Address locate over $FFFF boundary", "Warning", JOptionPane.WARNING_MESSAGE);
+      JOptionPane.showMessageDialog(this, "Address located over the $FFFF boundary", "Warning", JOptionPane.WARNING_MESSAGE);
       return;
     }
 
@@ -8353,7 +8353,7 @@ public class JDisassemblerFrame extends javax.swing.JFrame implements userAction
             mem = project.memory[(project.memory[row + 2].copy & 0xFF) * 256 + (project.memory[row + 1].copy & 0xFF)];
             break;
           default:
-            JOptionPane.showMessageDialog(this, "Not jet implemented for this combination of bytes. Skip action", "Warning", JOptionPane.WARNING_MESSAGE);
+            JOptionPane.showMessageDialog(this, "Not yet implemented for this combination of bytes. Skip action", "Warning", JOptionPane.WARNING_MESSAGE);
             return;
         }
 
@@ -8636,7 +8636,7 @@ public class JDisassemblerFrame extends javax.swing.JFrame implements userAction
       }
     });
     
-    if (JOptionPane.showConfirmDialog(null, scrollPane, "Add a multi lines block comment", JOptionPane.OK_CANCEL_OPTION)==JOptionPane.OK_OPTION) {
+    if (JOptionPane.showConfirmDialog(null, scrollPane, "Add a multi-line block comment", JOptionPane.OK_CANCEL_OPTION)==JOptionPane.OK_OPTION) {
       mem.userBlockComment=area.getText();
       if ("".equals(mem.userBlockComment)) mem.userBlockComment=null;
       dataTableModelMemory.fireTableDataChanged();  
@@ -8785,7 +8785,7 @@ public class JDisassemblerFrame extends javax.swing.JFrame implements userAction
             project.memory[row].type==TYPE_PLUS_MINOR || 
             project.memory[row].type==TYPE_MINUS_MAJOR || 
             project.memory[row].type==TYPE_MINUS_MINOR) {
-          if (JOptionPane.showConfirmDialog(this, "Did you want to delete the current address association?", "No selection were done, so:", JOptionPane.YES_NO_OPTION)==JOptionPane.YES_OPTION) {
+          if (JOptionPane.showConfirmDialog(this, "Did you want to delete the current address association?", "No selection was made, so:", JOptionPane.YES_NO_OPTION)==JOptionPane.YES_OPTION) {
             // + and <, or - ans < ?
               switch (project.memory[row].type) { 
                 case TYPE_PLUS_MAJOR:
@@ -9056,7 +9056,7 @@ public class JDisassemblerFrame extends javax.swing.JFrame implements userAction
              project.memory[row].type==TYPE_PLUS_MINOR || 
              project.memory[row].type==TYPE_MINUS_MAJOR || 
              project.memory[row].type==TYPE_MINUS_MINOR) {
-            if (JOptionPane.showConfirmDialog(this, "Did you want to delete the current address association?", "No selection were done, so:", JOptionPane.YES_NO_OPTION)==JOptionPane.YES_OPTION) {
+            if (JOptionPane.showConfirmDialog(this, "Did you want to delete the current address association?", "No selection was made, so:", JOptionPane.YES_NO_OPTION)==JOptionPane.YES_OPTION) {
               // + and <, or - ans < ?
               switch (project.memory[row].type) { 
                 case TYPE_PLUS_MAJOR:
@@ -9119,7 +9119,7 @@ public class JDisassemblerFrame extends javax.swing.JFrame implements userAction
    * Find a sequences of hex number from current position
    */
   private void findSeqHex() { 
-    String addr=JOptionPane.showInputDialog(this, "Search for a sequences of hex number (it starts from the next selected position)", lastSearch);  
+    String addr=JOptionPane.showInputDialog(this, "Search for a sequence of hex numbers (it starts from the next selected position)", lastSearch);  
     if (addr==null) return;
     
     addr=addr.replaceAll("0x", "");
@@ -9134,7 +9134,7 @@ public class JDisassemblerFrame extends javax.swing.JFrame implements userAction
     
     char[] data=addr.toCharArray();
     if ((data.length % 2)!=0) {        
-      JOptionPane.showMessageDialog(this, "Invalid sequences of bytes. Bytes must be hex with 2 chars, like: 0x01 $02 03 ", "Warning", JOptionPane.WARNING_MESSAGE);
+      JOptionPane.showMessageDialog(this, "Invalid sequence of bytes. Bytes must be hex with 2 chars, like: 0x01 $02 03 ", "Warning", JOptionPane.WARNING_MESSAGE);
       return;
     }
     
@@ -9153,7 +9153,7 @@ public class JDisassemblerFrame extends javax.swing.JFrame implements userAction
         list.add((byte)((Integer.parseInt(val, 16)) &0xFF));
       }
     } catch (Exception e) {
-        JOptionPane.showMessageDialog(this, "Invalid sequences of bytes. Bytes must be hex with 2 chars, like: 0x01 $02 03 ", "Warning", JOptionPane.WARNING_MESSAGE);
+        JOptionPane.showMessageDialog(this, "Invalid sequence of bytes. Bytes must be hex with 2 chars, like: 0x01 $02 03 ", "Warning", JOptionPane.WARNING_MESSAGE);
         return;
       }  
     
@@ -9196,7 +9196,7 @@ public class JDisassemblerFrame extends javax.swing.JFrame implements userAction
       }
     }
     
-    JOptionPane.showMessageDialog(this, "Sequences not fount");
+    JOptionPane.showMessageDialog(this, "Sequences not found");
   }
 
   /**
@@ -9252,7 +9252,7 @@ public class JDisassemblerFrame extends javax.swing.JFrame implements userAction
         if (project.memory[firstRow].type==TYPE_PLUS || 
             project.memory[firstRow].type==TYPE_PLUS_MAJOR || 
             project.memory[firstRow].type==TYPE_PLUS_MINOR) {
-          if (JOptionPane.showConfirmDialog(this, "Did you want to delete the current address association?", "No selection were done, so:", JOptionPane.YES_NO_OPTION)==JOptionPane.YES_OPTION) {
+          if (JOptionPane.showConfirmDialog(this, "Did you want to delete the current address association?", "No selection was made, so:", JOptionPane.YES_NO_OPTION)==JOptionPane.YES_OPTION) {
               // + and < ?
             for (int row : selectedRows) {
               switch (project.memory[row].type) {
@@ -9325,17 +9325,17 @@ public class JDisassemblerFrame extends javax.swing.JFrame implements userAction
                    
        // test that the projects are of the same
        if ((Arrays.hashCode(mergeProject.inB) != Arrays.hashCode(project.inB))) {
-         JOptionPane.showMessageDialog(this, "Byte data of the projects are different: they are not of the same source", "Error", JOptionPane.ERROR_MESSAGE);
+         JOptionPane.showMessageDialog(this, "Byte data of the projects are different: they are not from the same source", "Error", JOptionPane.ERROR_MESSAGE);
          return;            
        }
        
        if (project.fileType==FileType.CRT && project.chip != mergeProject.chip) {
-         JOptionPane.showMessageDialog(this, "You are disassembe different chip inside a CRT image", "Error", JOptionPane.ERROR_MESSAGE);
+         JOptionPane.showMessageDialog(this, "You are disassembling different chips inside a CRT image", "Error", JOptionPane.ERROR_MESSAGE);
          return;    
        }       
        
        if (MPR.hashCode(mergeProject.mpr) != MPR.hashCode(project.mpr)) {
-         JOptionPane.showMessageDialog(this, "Byte data of MPR in projects are different: they are not of the same source", "Error", JOptionPane.ERROR_MESSAGE);  
+         JOptionPane.showMessageDialog(this, "Byte data of MPR in projects are different: they are not from the same source", "Error", JOptionPane.ERROR_MESSAGE);  
          return;  
        }
        
@@ -9450,7 +9450,7 @@ public class JDisassemblerFrame extends javax.swing.JFrame implements userAction
       int rowS=table.getSelectedRow();
       if (rowS<0) {
         if (project.memory[row].type==TYPE_MINUS) {
-          if (JOptionPane.showConfirmDialog(this, "Did you want to delete the current address association?", "No selection were done, so:", JOptionPane.YES_NO_OPTION)==JOptionPane.YES_OPTION) {
+          if (JOptionPane.showConfirmDialog(this, "Did you want to delete the current address association?", "No selection was made, so:", JOptionPane.YES_NO_OPTION)==JOptionPane.YES_OPTION) {
             // - and <,> ?
             switch (project.memory[row].type) {
                   case TYPE_MINUS_MAJOR:
@@ -9545,7 +9545,7 @@ public class JDisassemblerFrame extends javax.swing.JFrame implements userAction
     textArea.setText(res);
     textArea.setEditable(false);
     JScrollPane scrollPane = new JScrollPane(textArea);
-    JOptionPane.showMessageDialog(this, scrollPane, "Result of "+option.assembler.getName()+" compilatation", JOptionPane.INFORMATION_MESSAGE);
+    JOptionPane.showMessageDialog(this, scrollPane, "Result of "+option.assembler.getName()+" compilation", JOptionPane.INFORMATION_MESSAGE);
   }
 
   /**
@@ -9624,7 +9624,7 @@ public class JDisassemblerFrame extends javax.swing.JFrame implements userAction
       return;
     }
     
-    String newPrefix=JOptionPane.showInputDialog(this, "Insert the prefix of labels to have:");           
+    String newPrefix=JOptionPane.showInputDialog(this, "Insert the new prefix for the labels:");           
     if (newPrefix==null || "".equals(newPrefix)) {
       JOptionPane.showMessageDialog(this, "No prefix: abort operation");
       return;
@@ -9777,7 +9777,7 @@ public class JDisassemblerFrame extends javax.swing.JFrame implements userAction
            
        br.close();
        
-       JOptionPane.showMessageDialog(this, "Created "+done+" lables, out of "+processed+" entries");
+       JOptionPane.showMessageDialog(this, "Created "+done+" labels, out of "+processed+" entries");
        
      } catch (Exception e) {
          System.err.println(e);
@@ -10004,7 +10004,7 @@ public class JDisassemblerFrame extends javax.swing.JFrame implements userAction
     serial.memory=project.memory;
     
     if (serial.selected==null) {
-      JOptionPane.showMessageDialog(this, "No memory addresses to copy are selected. Abort copy.");
+      JOptionPane.showMessageDialog(this, "No memory addresses to copy are selected. Copy aborted.");
       return;   
     }
     
@@ -10016,7 +10016,7 @@ public class JDisassemblerFrame extends javax.swing.JFrame implements userAction
           result= Base64.getEncoder().encodeToString(bos.toByteArray());
           os.close();      
       } catch (IOException ex) {
-          JOptionPane.showMessageDialog(this, "Error in copy objects in memory!");
+          JOptionPane.showMessageDialog(this, "Error copying objects in memory!");
           return;
       }
       
@@ -10053,19 +10053,19 @@ public class JDisassemblerFrame extends javax.swing.JFrame implements userAction
     }
     
     if (serial.selected==null) {
-      JOptionPane.showMessageDialog(this, "There was no rows copied to paste.");
+      JOptionPane.showMessageDialog(this, "There were no rows copied to paste.");
       return;    
     }
     
     int row=jTableMemory.getSelectedRow();
       
     if (serial.uuid.equals(Shared.uuid)) {
-      JOptionPane.showMessageDialog(this, "Can not paste from same instance.");
+      JOptionPane.showMessageDialog(this, "Cannot paste from the same instance.");
       return;    
     }
     
     if (row==-1) {
-      JOptionPane.showMessageDialog(this, "Select the row where to copy.");
+      JOptionPane.showMessageDialog(this, "Select the row to paste into.");
       return;      
     }
     

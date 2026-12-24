@@ -741,7 +741,7 @@ public class JASPanel extends javax.swing.JPanel {
     jTextPaneDbScreenText.setText("<html>\n  <head>\n\n  </head>\n  <body>\n    <p style=\"margin-top: 0\">\n      <b> db</b> <font color='red'>\"xxx\"</font><br>\n\n    </p>\n  </body>\n</html>\n");
     jScrollPaneASDotScreenText.setViewportView(jTextPaneDbScreenText);
 
-    jLabelASPetasciiTextDeclaration.setText("Text to petascii code:");
+    jLabelASPetasciiTextDeclaration.setText("Text to petscii code:");
 
     jRadioButtonASDbPetasciiText.setSelected(true);
     jRadioButtonASDbPetasciiText.addItemListener(new java.awt.event.ItemListener() {

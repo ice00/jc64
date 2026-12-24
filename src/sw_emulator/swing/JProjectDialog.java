@@ -425,7 +425,7 @@ public class JProjectDialog extends javax.swing.JDialog {
     jLabelSidLd.setText("SIDLD memory flag: ");
 
     jButtonClear.setText("Clear");
-    jButtonClear.setToolTipText("Clear the memory flag as of all undefined");
+    jButtonClear.setToolTipText("Clear the memory flags to undefined");
     jButtonClear.addActionListener(new java.awt.event.ActionListener() {
       public void actionPerformed(java.awt.event.ActionEvent evt) {
         jButtonClearActionPerformed(evt);
@@ -441,7 +441,7 @@ public class JProjectDialog extends javax.swing.JDialog {
     });
 
     jButtonInit.setText("Init");
-    jButtonInit.setToolTipText("Init the memory flag as all of executable code");
+    jButtonInit.setToolTipText("Init the memory flags to all executable code");
     jButtonInit.addActionListener(new java.awt.event.ActionListener() {
       public void actionPerformed(java.awt.event.ActionEvent evt) {
         jButtonInitActionPerformed(evt);
@@ -498,7 +498,7 @@ public class JProjectDialog extends javax.swing.JDialog {
 
     buttonGroupFileType.add(jRadioButtonCRT);
     jRadioButtonCRT.setText("CRT");
-    jRadioButtonCRT.setToolTipText("Cartridge emulation format for Commodore (need chip selection)");
+    jRadioButtonCRT.setToolTipText("Cartridge emulation format for Commodore (needs chip selection)");
     jRadioButtonCRT.setEnabled(false);
 
     jSpinnerCRT.setModel(new javax.swing.SpinnerNumberModel(0, 0, 255, 1));
@@ -629,7 +629,7 @@ public class JProjectDialog extends javax.swing.JDialog {
 
     buttonGroupFileType.add(jRadioButtonBIN);
     jRadioButtonBIN.setText("BIN");
-    jRadioButtonBIN.setToolTipText("Cartridge emulation format for Commodore (need chip selection)");
+    jRadioButtonBIN.setToolTipText("Cartridge emulation format for Commodore (needs chip selection)");
     jRadioButtonBIN.setEnabled(false);
 
     jSpinnerAddr.setModel(new javax.swing.SpinnerNumberModel(0, 0, 65535, 1));
@@ -642,7 +642,7 @@ public class JProjectDialog extends javax.swing.JDialog {
     });
 
     jButtonAddVice.setText("Add Vice mem map");
-    jButtonAddVice.setToolTipText("Add next Vice memmapshow log to memory flag");
+    jButtonAddVice.setToolTipText("Add next Vice memmap log to memory flag");
     jButtonAddVice.addActionListener(new java.awt.event.ActionListener() {
       public void actionPerformed(java.awt.event.ActionEvent evt) {
         jButtonAddViceActionPerformed(evt);
@@ -916,7 +916,7 @@ public class JProjectDialog extends javax.swing.JDialog {
       project.name = jTextFieldProjectName.getText();
 
       if (project.file == null || "".equals(project.file)) {
-        if (JOptionPane.showConfirmDialog(this, "No file inserted. Closing will erase all in project. Do you want to close anywere?", "Warning", JOptionPane.WARNING_MESSAGE) == JOptionPane.OK_OPTION) {
+        if (JOptionPane.showConfirmDialog(this, "No file inserted. Closing will erase everything in the project. Do you want to close anyway?", "Warning", JOptionPane.WARNING_MESSAGE) == JOptionPane.OK_OPTION) {
           setVisible(false);
         } else {
           return;
@@ -930,7 +930,7 @@ public class JProjectDialog extends javax.swing.JDialog {
       project.name = jTextFieldProjectName.getText();
 
       if (project.file == null || "".equals(project.file)) {
-        if (JOptionPane.showConfirmDialog(this, "No file inserted. Closing will erase all in project. Do you want to close anywere?", "Warning", JOptionPane.WARNING_MESSAGE) == JOptionPane.OK_OPTION) {
+        if (JOptionPane.showConfirmDialog(this, "No file inserted. Closing will erase everything in the project. Do you want to close anyway?", "Warning", JOptionPane.WARNING_MESSAGE) == JOptionPane.OK_OPTION) {
           setVisible(false);
         } else {
           return;
@@ -945,7 +945,7 @@ public class JProjectDialog extends javax.swing.JDialog {
         return;
       }
 
-      if (JOptionPane.showConfirmDialog(this, "Empty the memory location of removed area?", "Information", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE) == JOptionPane.OK_OPTION) {
+      if (JOptionPane.showConfirmDialog(this, "Empty the memory locations of the removed area?", "Information", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE) == JOptionPane.OK_OPTION) {
         Relocate relocate = project.relocates[project.relocates.length - 1];
 
         for (int i = relocate.toStart; i <= relocate.toEnd; i++) {
@@ -980,7 +980,7 @@ public class JProjectDialog extends javax.swing.JDialog {
         if (retValue == JFileChooser.APPROVE_OPTION) {
           file = exportFileChooser.getSelectedFile();
           if (FileManager.instance.writeFile(file, project.inB)) {
-            JOptionPane.showMessageDialog(this, "Saving of file done");
+            JOptionPane.showMessageDialog(this, "File saved");
           } else {
             JOptionPane.showMessageDialog(this, "Error", "Error in saving file", JOptionPane.ERROR_MESSAGE);
           }
@@ -1378,9 +1378,9 @@ public class JProjectDialog extends javax.swing.JDialog {
    */
   private void optionSIDLD() {
     if (project == null) {
-      JOptionPane.showMessageDialog(this, "No project are actually being used.", "Warning", JOptionPane.WARNING_MESSAGE);
+      JOptionPane.showMessageDialog(this, "No project is currently in use.", "Warning", JOptionPane.WARNING_MESSAGE);
     } else {
-      int res = JOptionPane.showConfirmDialog(this, "Confirm to apply SIDLD memory flags to code/data in table?", "Information", JOptionPane.YES_NO_OPTION);
+      int res = JOptionPane.showConfirmDialog(this, "Apply SIDLD memory flags to code/data in the table?", "Information", JOptionPane.YES_NO_OPTION);
       if (res == JFileChooser.APPROVE_OPTION) {
 
         for (int i = 0; i < project.memoryFlags.length; i++) {

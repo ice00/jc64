@@ -148,7 +148,7 @@ public class JFreezeFrame extends javax.swing.JFrame {
 
             },
             new String [] {
-                "Freezed source name"
+                "Frozen source name"
             }
         ) {
             Class[] types = new Class [] {
@@ -180,7 +180,7 @@ public class JFreezeFrame extends javax.swing.JFrame {
         jPanelFreeze.add(jScrollPaneFreeze, java.awt.BorderLayout.CENTER);
 
         jButton1.setText("Freeze");
-        jButton1.setToolTipText("Add a new freezed txt image");
+        jButton1.setToolTipText("Add a new frozen txt image");
         jButton1.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 jButton1ActionPerformed(evt);
@@ -189,7 +189,7 @@ public class JFreezeFrame extends javax.swing.JFrame {
         jPanelDn.add(jButton1);
 
         jButtonFreezeWith.setText("Freeze with");
-        jButtonFreezeWith.setToolTipText("Freeze with a new compilation of selected compiler");
+        jButtonFreezeWith.setToolTipText("Freeze with a new compilation of the selected compiler");
         jButtonFreezeWith.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 jButtonFreezeWithActionPerformed(evt);
@@ -198,7 +198,7 @@ public class JFreezeFrame extends javax.swing.JFrame {
         jPanelDn.add(jButtonFreezeWith);
 
         jButtonDelete.setText("Delete");
-        jButtonDelete.setToolTipText("Delete the selected frrezed image");
+        jButtonDelete.setToolTipText("Delete the selected frozen image");
         jButtonDelete.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 jButtonDeleteActionPerformed(evt);
@@ -377,7 +377,7 @@ public class JFreezeFrame extends javax.swing.JFrame {
      * @param with use custom compilation with selected compiler
      */
     private void addNew(boolean with) {
-      String name=JOptionPane.showInputDialog("Gives the name of this new freeze");
+      String name=JOptionPane.showInputDialog("Enter the name of this new freeze");
       
       if (name==null || "".equals(name)) return;
             
@@ -540,7 +540,7 @@ public class JFreezeFrame extends javax.swing.JFrame {
       textArea.setText(res);
       textArea.setEditable(false);
       JScrollPane scrollPane = new JScrollPane(textArea);
-      JOptionPane.showMessageDialog(this, scrollPane, "Result of "+option.assembler.getName()+" compilatation", JOptionPane.INFORMATION_MESSAGE);
+      JOptionPane.showMessageDialog(this, scrollPane, "Result of "+option.assembler.getName()+" compilation", JOptionPane.INFORMATION_MESSAGE);
             
       option.assembler=actual;
     }

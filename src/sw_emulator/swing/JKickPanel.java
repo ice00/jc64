@@ -753,7 +753,7 @@ public class JKickPanel extends javax.swing.JPanel {
 
     jLabelKickScreenTextDeclaration.setText("Text to screen code:");
 
-    jLabelKickPetasciiTextDeclaration.setText("Text to petascii code:");
+    jLabelKickPetasciiTextDeclaration.setText("Text to petscii code:");
 
     buttonGroupKickScreenText.add(jRadioButtonKickDotTextScreenText);
     jRadioButtonKickDotTextScreenText.setSelected(true);
