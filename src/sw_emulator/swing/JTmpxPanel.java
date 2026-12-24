@@ -690,7 +690,7 @@ public class JTmpxPanel extends javax.swing.JPanel {
 
     jTextPaneTmpxByteHexMonoChar.setEditable(false);
     jTextPaneTmpxByteHexMonoChar.setContentType("text/html"); // NOI18N
-    jTextPaneTmpxByteHexMonoChar.setText("<html>\n  <head>\n\n  </head>\n  <body>\n    <p style=\"margin-top: 0\">\n      <b> [byte]</b> <font color='red'>$xx..</font><br>\n\n    </p>\n  </body>\n</html>\n");
+    jTextPaneTmpxByteHexMonoChar.setText("<html>\n  <head>\n\n  </head>\n  <body>\n    <p style=\"margin-top: 0\">\n      <b> [.mac]</b> <font color='red'>$xx..</font><br>\n\n    </p>\n  </body>\n</html>\n");
     jScrollPaneTmpxByteHexMonoSprite1.setViewportView(jTextPaneTmpxByteHexMonoChar);
 
     buttonGroupTmpxMultiChar.add(jRadioButtonTmpxMacroBinMultiChar);
@@ -706,7 +706,7 @@ public class JTmpxPanel extends javax.swing.JPanel {
 
     TmpxPaneTmpxByteHexMultiChar.setEditable(false);
     TmpxPaneTmpxByteHexMultiChar.setContentType("text/html"); // NOI18N
-    TmpxPaneTmpxByteHexMultiChar.setText("<html>\n  <head>\n\n  </head>\n  <body>\n    <p style=\"margin-top: 0\">\n      <b> [byte]</b> <font color='red'>$xx..</font><br>\n\n    </p>\n  </body>\n</html>\n");
+    TmpxPaneTmpxByteHexMultiChar.setText("<html>\n  <head>\n\n  </head>\n  <body>\n    <p style=\"margin-top: 0\">\n      <b> [.mac]</b> <font color='red'>$xx..</font><br>\n\n    </p>\n  </body>\n</html>\n");
     jScrollPaneTmpxByteHexMultiSprite1.setViewportView(TmpxPaneTmpxByteHexMultiChar);
 
     javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
@@ -976,7 +976,7 @@ public class JTmpxPanel extends javax.swing.JPanel {
           .addComponent(jLabelTmpxPetasciiTextDeclaration)
           .addComponent(jRadioButtonTmpxDotPetasciiText)
           .addComponent(jScrollPaneTmpxDotPetasciiText, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-        .addContainerGap(31, Short.MAX_VALUE))
+        .addContainerGap(37, Short.MAX_VALUE))
     );
   }// </editor-fold>//GEN-END:initComponents
 

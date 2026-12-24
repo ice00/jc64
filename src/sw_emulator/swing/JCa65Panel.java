@@ -81,6 +81,8 @@ public class JCa65Panel extends javax.swing.JPanel {
     buttonGroupCa65ScreenText = new javax.swing.ButtonGroup();
     buttonGroupCa65ShiftText = new javax.swing.ButtonGroup();
     buttonGroupCa65PetsciiText = new javax.swing.ButtonGroup();
+    buttonGroupCa65MonoChar = new javax.swing.ButtonGroup();
+    buttonGroupCa65MultiChar = new javax.swing.ButtonGroup();
     jLabelCa65LabelDeclaration = new javax.swing.JLabel();
     jRadioButtonCa65LabelNameColon = new javax.swing.JRadioButton();
     jScrollPaneCa65LabelName = new javax.swing.JScrollPane();
@@ -210,6 +212,14 @@ public class JCa65Panel extends javax.swing.JPanel {
     jRadioButtonCa65DotBytPetasciiText = new javax.swing.JRadioButton();
     jScrollPaneCa65DotBytPetasciiText = new javax.swing.JScrollPane();
     jTextPaneCa65DotBytPetasciiText = new javax.swing.JTextPane();
+    jLabelCa65MultiCharDeclaration = new javax.swing.JLabel();
+    jLabelCa65MonoCharDeclaration = new javax.swing.JLabel();
+    jRadioButtonCa65MacroBinMonoChar = new javax.swing.JRadioButton();
+    jRadioButtonCa65MacroBinMultiChar = new javax.swing.JRadioButton();
+    jScrollPaneCa65ByteHexMultiSprite1 = new javax.swing.JScrollPane();
+    jTextPaneCa65MacroBinMultiChar = new javax.swing.JTextPane();
+    jScrollPaneCa65ByteHexMonoSprite1 = new javax.swing.JScrollPane();
+    jTextPaneCa65MacroBinMonoChar = new javax.swing.JTextPane();
 
     jLabelCa65LabelDeclaration.setText("Label:");
 
@@ -387,7 +397,6 @@ public class JCa65Panel extends javax.swing.JPanel {
     jLabelCa65MultiSpriteDeclaration.setText("Multicolor sprite:");
 
     buttonGroupCa65MonoSprite.add(jRadioButtonCa65ByteHexMonoSprite);
-    jRadioButtonCa65ByteHexMonoSprite.setSelected(true);
     jRadioButtonCa65ByteHexMonoSprite.addItemListener(new java.awt.event.ItemListener() {
       public void itemStateChanged(java.awt.event.ItemEvent evt) {
         jRadioButtonCa65ByteHexMonoSpriteItemStateChanged(evt);
@@ -395,7 +404,6 @@ public class JCa65Panel extends javax.swing.JPanel {
     });
 
     buttonGroupCa65MultiSprite.add(jRadioButtonCa65ByteHexMultiSprite);
-    jRadioButtonCa65ByteHexMultiSprite.setSelected(true);
     jRadioButtonCa65ByteHexMultiSprite.addItemListener(new java.awt.event.ItemListener() {
       public void itemStateChanged(java.awt.event.ItemEvent evt) {
         jRadioButtonCa65ByteHexMultiSpriteItemStateChanged(evt);
@@ -809,6 +817,42 @@ public class JCa65Panel extends javax.swing.JPanel {
     jTextPaneCa65DotBytPetasciiText.setText("<html>\n  <head>\n\n  </head>\n  <body>\n    <p style=\"margin-top: 0\">\n      <b>.byt</b> <font color='red'>\"xxx\"</font><br>\n\n    </p>\n  </body>\n</html>\n");
     jScrollPaneCa65DotBytPetasciiText.setViewportView(jTextPaneCa65DotBytPetasciiText);
 
+    jLabelCa65MultiCharDeclaration.setText("Multicolor char:");
+
+    jLabelCa65MonoCharDeclaration.setText("Monocolor char:");
+
+    buttonGroupCa65MonoChar.add(jRadioButtonCa65MacroBinMonoChar);
+    jRadioButtonCa65MacroBinMonoChar.setSelected(true);
+    jRadioButtonCa65MacroBinMonoChar.addItemListener(new java.awt.event.ItemListener() {
+      public void itemStateChanged(java.awt.event.ItemEvent evt) {
+        jRadioButtonCa65MacroBinMonoCharItemStateChanged(evt);
+      }
+    });
+
+    buttonGroupCa65MonoSprite.add(jRadioButtonCa65MacroBinMultiChar);
+    jRadioButtonCa65MacroBinMultiChar.setSelected(true);
+    jRadioButtonCa65MacroBinMultiChar.addItemListener(new java.awt.event.ItemListener() {
+      public void itemStateChanged(java.awt.event.ItemEvent evt) {
+        jRadioButtonCa65MacroBinMultiCharItemStateChanged(evt);
+      }
+    });
+
+    jScrollPaneCa65ByteHexMultiSprite1.setHorizontalScrollBarPolicy(javax.swing.ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
+    jScrollPaneCa65ByteHexMultiSprite1.setVerticalScrollBarPolicy(javax.swing.ScrollPaneConstants.VERTICAL_SCROLLBAR_NEVER);
+
+    jTextPaneCa65MacroBinMultiChar.setEditable(false);
+    jTextPaneCa65MacroBinMultiChar.setContentType("text/html"); // NOI18N
+    jTextPaneCa65MacroBinMultiChar.setText("<html>\n  <head>\n\n  </head>\n  <body>\n    <p style=\"margin-top: 0\">\n      <b> [.mac]</b> <font color='red'>$xx..</font><br>\n\n    </p>\n  </body>\n</html>\n");
+    jScrollPaneCa65ByteHexMultiSprite1.setViewportView(jTextPaneCa65MacroBinMultiChar);
+
+    jScrollPaneCa65ByteHexMonoSprite1.setHorizontalScrollBarPolicy(javax.swing.ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
+    jScrollPaneCa65ByteHexMonoSprite1.setVerticalScrollBarPolicy(javax.swing.ScrollPaneConstants.VERTICAL_SCROLLBAR_NEVER);
+
+    jTextPaneCa65MacroBinMonoChar.setEditable(false);
+    jTextPaneCa65MacroBinMonoChar.setContentType("text/html"); // NOI18N
+    jTextPaneCa65MacroBinMonoChar.setText("<html>\n  <head>\n\n  </head>\n  <body>\n    <p style=\"margin-top: 0\">\n      <b> [.mac]</b> <font color='red'>$xx..</font><br>\n\n    </p>\n  </body>\n</html>\n");
+    jScrollPaneCa65ByteHexMonoSprite1.setViewportView(jTextPaneCa65MacroBinMonoChar);
+
     javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
     this.setLayout(layout);
     layout.setHorizontalGroup(
@@ -816,115 +860,129 @@ public class JCa65Panel extends javax.swing.JPanel {
       .addGroup(layout.createSequentialGroup()
         .addContainerGap()
         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-          .addComponent(jLabeCa65StartingDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jLabelCa65OriginDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jLabelCa65CommentDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jLabelCa65BlockCommentDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jLabelCa65LabelDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jLabelC65ByteDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jLabelC65WordDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jLabelCa65WordSwappedDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jLabelCa65TribyteDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jLabelC65LongDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jLabelC65AddressDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jLabelCa65StackWordDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jLabelCa65MonoSpriteDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 137, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jLabelCa65MultiSpriteDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jLabelCa65TextDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 137, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jLabelCa65NumTextDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 137, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jLabelCa65ZeroTextDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 137, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jLabelCa65HighTextDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jLabelCa65ShiftTextDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jLabelCa65ScreenTextDeclaration)
-          .addComponent(jLabelCa65PetasciiTextDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE))
-        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-          .addComponent(jRadioButtonCa65DotP02Starting)
-          .addComponent(jRadioButtonCa65DotOrigin)
-          .addComponent(jRadioButtonCa65SemicolonComment)
-          .addComponent(jRadioButtonCa65SemicolonBlockComment)
-          .addComponent(jRadioButtonCa65LabelNameColon)
-          .addComponent(jRadioButtonCa65DotByte)
-          .addComponent(jRadioButtonCa65DotWord)
-          .addComponent(jRadioButtonCa65DotDbytWordSwapped)
-          .addComponent(jRadioButtonCa65MacroTribyte)
-          .addComponent(jRadioButtonCa65DotLong)
-          .addComponent(jRadioButtonCa65DotAddrAddress)
-          .addComponent(jRadioButtonCa65MacroStackWord)
-          .addComponent(jRadioButtonCa65ByteHexMonoSprite)
-          .addComponent(jRadioButtonCa65ByteHexMultiSprite)
-          .addComponent(jRadioButtonCa65DotByteText)
-          .addComponent(jRadioButtonCa65DotByteNumText)
-          .addComponent(jRadioButtonCa65DotAsciizZeroText)
-          .addComponent(jRadioButtonCa65DotByteHighText)
-          .addComponent(jRadioButtonCa65DotByteShiftText)
-          .addComponent(jRadioButtonCa65DotByteScreenText)
-          .addComponent(jRadioButtonCa65DotBytePetasciiText))
-        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-          .addComponent(jScrollPaneDasmLabelName17, javax.swing.GroupLayout.PREFERRED_SIZE, 146, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jScrollPaneCa65DotOrigin, javax.swing.GroupLayout.PREFERRED_SIZE, 146, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jScrollPaneCa65SemicolonComment, javax.swing.GroupLayout.PREFERRED_SIZE, 146, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jScrollPaneCa65Comment, javax.swing.GroupLayout.PREFERRED_SIZE, 146, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jScrollPaneCa65LabelName, javax.swing.GroupLayout.PREFERRED_SIZE, 146, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jScrollPaneC65DotByte, javax.swing.GroupLayout.PREFERRED_SIZE, 146, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jScrollPaneCa65DotWord, javax.swing.GroupLayout.PREFERRED_SIZE, 146, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jScrollPaneCa65DotDbytWordSwapped, javax.swing.GroupLayout.PREFERRED_SIZE, 146, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jScrollPaneCa65MacroTribyte, javax.swing.GroupLayout.PREFERRED_SIZE, 146, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jScrollPaneCa65DotDWordLong, javax.swing.GroupLayout.PREFERRED_SIZE, 146, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jScrollPaneCa65DotAddrAddress, javax.swing.GroupLayout.PREFERRED_SIZE, 146, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jScrollPaneCa65MacroStackWord, javax.swing.GroupLayout.PREFERRED_SIZE, 146, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jScrollPaneCa65ByteHexMonoSprite, javax.swing.GroupLayout.PREFERRED_SIZE, 146, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jScrollPaneCa65ByteHexMultiSprite, javax.swing.GroupLayout.PREFERRED_SIZE, 146, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jScrollPaneCa65DotByteText, javax.swing.GroupLayout.PREFERRED_SIZE, 146, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jScrollPaneCa65DotByteNumText, javax.swing.GroupLayout.PREFERRED_SIZE, 146, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jScrollPaneCa65DotAsciizZeroText, javax.swing.GroupLayout.PREFERRED_SIZE, 146, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jScrollPaneCa65DotByteHighText, javax.swing.GroupLayout.PREFERRED_SIZE, 146, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jScrollPaneCa65DotByteShiftText, javax.swing.GroupLayout.PREFERRED_SIZE, 146, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jScrollPaneCa65DotByteScreenText, javax.swing.GroupLayout.PREFERRED_SIZE, 146, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jScrollPaneCa65DotBytePetasciiText, javax.swing.GroupLayout.PREFERRED_SIZE, 146, javax.swing.GroupLayout.PREFERRED_SIZE))
-        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-          .addComponent(jRadioButtonCa65DotSetcpuStarting)
-          .addComponent(jRadioButtonCa65DotBytByte)
-          .addComponent(jRadioButtonCa65DotDByteWord)
-          .addComponent(jRadioButtonCa65ByteBinMonoSprite)
-          .addComponent(jRadioButtonCa65ByteBinMultiSprite)
-          .addComponent(jRadioButtonCa65DotBytText)
-          .addComponent(jRadioButtonCa65DotBytNumText)
-          .addComponent(jRadioButtonCa65DotBytHighText)
-          .addComponent(jRadioButtonCa65DotBytShiftText)
-          .addComponent(jRadioButtonCa65DotBytScreenText)
-          .addComponent(jRadioButtonCa65DotBytPetasciiText))
-        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-          .addComponent(jScrollPaneDasmLabelName18, javax.swing.GroupLayout.PREFERRED_SIZE, 126, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jScrollPaneCa65DotBytByte, javax.swing.GroupLayout.PREFERRED_SIZE, 126, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jScrollPaneC65DotDByteWord, javax.swing.GroupLayout.PREFERRED_SIZE, 126, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jScrollPaneCa65ByteBinMonoSprite, javax.swing.GroupLayout.PREFERRED_SIZE, 126, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jScrollPaneDasmByteBinMultiSprite1, javax.swing.GroupLayout.PREFERRED_SIZE, 126, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jScrollPaneCa65DotBytText, javax.swing.GroupLayout.PREFERRED_SIZE, 126, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jScrollPaneCa65DotBytNumText, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jScrollPaneCa65DotBytHighText, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jScrollPaneCa65DotBytShiftText, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jScrollPaneCa65DotBytShiftText1, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jScrollPaneCa65DotBytPetasciiText, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE))
-        .addGap(7, 7, 7)
-        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-          .addComponent(jRadioButtonCa65MacroHexMonoSprite)
-          .addComponent(jRadioButtonCa65MacroHexMultiSprite))
-        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-          .addComponent(jScrollPaneCa65MacroHexMonoSprite, javax.swing.GroupLayout.PREFERRED_SIZE, 111, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jScrollPaneCa65MacroHexMultiSprite))
-        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-          .addComponent(jRadioButtonCa65MacroBinMonoSprite)
-          .addComponent(jRadioButtonCa65MacroBinMultiSprite))
-        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-          .addComponent(jScrollPaneCa65MacroBinMonoSprite, javax.swing.GroupLayout.PREFERRED_SIZE, 101, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jScrollPaneCa65MacroBinMultiSprite))
+          .addGroup(layout.createSequentialGroup()
+            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+              .addComponent(jLabeCa65StartingDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(jLabelCa65OriginDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(jLabelCa65CommentDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(jLabelCa65BlockCommentDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(jLabelCa65LabelDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(jLabelC65ByteDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(jLabelC65WordDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(jLabelCa65WordSwappedDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(jLabelCa65TribyteDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(jLabelC65LongDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(jLabelC65AddressDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(jLabelCa65StackWordDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(jLabelCa65MonoSpriteDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 137, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(jLabelCa65MultiSpriteDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(jLabelCa65TextDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 137, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(jLabelCa65NumTextDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 137, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(jLabelCa65ZeroTextDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 137, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(jLabelCa65HighTextDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(jLabelCa65ShiftTextDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(jLabelCa65ScreenTextDeclaration)
+              .addComponent(jLabelCa65PetasciiTextDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE))
+            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+              .addComponent(jRadioButtonCa65DotP02Starting)
+              .addComponent(jRadioButtonCa65DotOrigin)
+              .addComponent(jRadioButtonCa65SemicolonComment)
+              .addComponent(jRadioButtonCa65SemicolonBlockComment)
+              .addComponent(jRadioButtonCa65LabelNameColon)
+              .addComponent(jRadioButtonCa65DotByte)
+              .addComponent(jRadioButtonCa65DotWord)
+              .addComponent(jRadioButtonCa65DotDbytWordSwapped)
+              .addComponent(jRadioButtonCa65MacroTribyte)
+              .addComponent(jRadioButtonCa65DotLong)
+              .addComponent(jRadioButtonCa65DotAddrAddress)
+              .addComponent(jRadioButtonCa65MacroStackWord)
+              .addComponent(jRadioButtonCa65ByteHexMonoSprite)
+              .addComponent(jRadioButtonCa65ByteHexMultiSprite)
+              .addComponent(jRadioButtonCa65DotByteText)
+              .addComponent(jRadioButtonCa65DotByteNumText)
+              .addComponent(jRadioButtonCa65DotAsciizZeroText)
+              .addComponent(jRadioButtonCa65DotByteHighText)
+              .addComponent(jRadioButtonCa65DotByteShiftText)
+              .addComponent(jRadioButtonCa65DotByteScreenText)
+              .addComponent(jRadioButtonCa65DotBytePetasciiText))
+            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+              .addComponent(jScrollPaneDasmLabelName17, javax.swing.GroupLayout.PREFERRED_SIZE, 146, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(jScrollPaneCa65DotOrigin, javax.swing.GroupLayout.PREFERRED_SIZE, 146, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(jScrollPaneCa65SemicolonComment, javax.swing.GroupLayout.PREFERRED_SIZE, 146, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(jScrollPaneCa65Comment, javax.swing.GroupLayout.PREFERRED_SIZE, 146, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(jScrollPaneCa65LabelName, javax.swing.GroupLayout.PREFERRED_SIZE, 146, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(jScrollPaneC65DotByte, javax.swing.GroupLayout.PREFERRED_SIZE, 146, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(jScrollPaneCa65DotWord, javax.swing.GroupLayout.PREFERRED_SIZE, 146, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(jScrollPaneCa65DotDbytWordSwapped, javax.swing.GroupLayout.PREFERRED_SIZE, 146, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(jScrollPaneCa65MacroTribyte, javax.swing.GroupLayout.PREFERRED_SIZE, 146, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(jScrollPaneCa65DotDWordLong, javax.swing.GroupLayout.PREFERRED_SIZE, 146, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(jScrollPaneCa65DotAddrAddress, javax.swing.GroupLayout.PREFERRED_SIZE, 146, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(jScrollPaneCa65MacroStackWord, javax.swing.GroupLayout.PREFERRED_SIZE, 146, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(jScrollPaneCa65ByteHexMonoSprite, javax.swing.GroupLayout.PREFERRED_SIZE, 146, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(jScrollPaneCa65ByteHexMultiSprite, javax.swing.GroupLayout.PREFERRED_SIZE, 146, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(jScrollPaneCa65DotByteText, javax.swing.GroupLayout.PREFERRED_SIZE, 146, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(jScrollPaneCa65DotByteNumText, javax.swing.GroupLayout.PREFERRED_SIZE, 146, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(jScrollPaneCa65DotAsciizZeroText, javax.swing.GroupLayout.PREFERRED_SIZE, 146, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(jScrollPaneCa65DotByteHighText, javax.swing.GroupLayout.PREFERRED_SIZE, 146, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(jScrollPaneCa65DotByteShiftText, javax.swing.GroupLayout.PREFERRED_SIZE, 146, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(jScrollPaneCa65DotByteScreenText, javax.swing.GroupLayout.PREFERRED_SIZE, 146, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(jScrollPaneCa65DotBytePetasciiText, javax.swing.GroupLayout.PREFERRED_SIZE, 146, javax.swing.GroupLayout.PREFERRED_SIZE))
+            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+              .addComponent(jRadioButtonCa65DotSetcpuStarting)
+              .addComponent(jRadioButtonCa65DotBytByte)
+              .addComponent(jRadioButtonCa65DotDByteWord)
+              .addComponent(jRadioButtonCa65ByteBinMonoSprite)
+              .addComponent(jRadioButtonCa65ByteBinMultiSprite)
+              .addComponent(jRadioButtonCa65DotBytText)
+              .addComponent(jRadioButtonCa65DotBytNumText)
+              .addComponent(jRadioButtonCa65DotBytHighText)
+              .addComponent(jRadioButtonCa65DotBytShiftText)
+              .addComponent(jRadioButtonCa65DotBytScreenText)
+              .addComponent(jRadioButtonCa65DotBytPetasciiText))
+            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+              .addComponent(jScrollPaneDasmLabelName18, javax.swing.GroupLayout.PREFERRED_SIZE, 126, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(jScrollPaneCa65DotBytByte, javax.swing.GroupLayout.PREFERRED_SIZE, 126, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(jScrollPaneC65DotDByteWord, javax.swing.GroupLayout.PREFERRED_SIZE, 126, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(jScrollPaneCa65ByteBinMonoSprite, javax.swing.GroupLayout.PREFERRED_SIZE, 126, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(jScrollPaneDasmByteBinMultiSprite1, javax.swing.GroupLayout.PREFERRED_SIZE, 126, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(jScrollPaneCa65DotBytText, javax.swing.GroupLayout.PREFERRED_SIZE, 126, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(jScrollPaneCa65DotBytNumText, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(jScrollPaneCa65DotBytHighText, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(jScrollPaneCa65DotBytShiftText, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(jScrollPaneCa65DotBytShiftText1, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(jScrollPaneCa65DotBytPetasciiText, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE))
+            .addGap(7, 7, 7)
+            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+              .addComponent(jRadioButtonCa65MacroHexMonoSprite)
+              .addComponent(jRadioButtonCa65MacroHexMultiSprite))
+            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+              .addComponent(jScrollPaneCa65MacroHexMonoSprite, javax.swing.GroupLayout.PREFERRED_SIZE, 111, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(jScrollPaneCa65MacroHexMultiSprite))
+            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+              .addComponent(jRadioButtonCa65MacroBinMonoSprite)
+              .addComponent(jRadioButtonCa65MacroBinMultiSprite))
+            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+              .addComponent(jScrollPaneCa65MacroBinMonoSprite, javax.swing.GroupLayout.PREFERRED_SIZE, 101, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(jScrollPaneCa65MacroBinMultiSprite)))
+          .addGroup(layout.createSequentialGroup()
+            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+              .addComponent(jLabelCa65MonoCharDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 137, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(jLabelCa65MultiCharDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE))
+            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+              .addComponent(jRadioButtonCa65MacroBinMonoChar)
+              .addComponent(jRadioButtonCa65MacroBinMultiChar))
+            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+              .addComponent(jScrollPaneCa65ByteHexMonoSprite1, javax.swing.GroupLayout.PREFERRED_SIZE, 146, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(jScrollPaneCa65ByteHexMultiSprite1, javax.swing.GroupLayout.PREFERRED_SIZE, 146, javax.swing.GroupLayout.PREFERRED_SIZE))))
         .addContainerGap(21, Short.MAX_VALUE))
     );
 
@@ -1028,12 +1086,30 @@ public class JCa65Panel extends javax.swing.JPanel {
           .addComponent(jScrollPaneCa65MacroBinMonoSprite, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+          .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
+            .addComponent(jLabelCa65MultiSpriteDeclaration)
+            .addComponent(jRadioButtonCa65ByteHexMultiSprite)
+            .addComponent(jScrollPaneCa65ByteHexMultiSprite, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+          .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
+            .addComponent(jRadioButtonCa65ByteBinMultiSprite)
+            .addComponent(jScrollPaneDasmByteBinMultiSprite1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+            .addComponent(jRadioButtonCa65MacroHexMultiSprite)
+            .addComponent(jScrollPaneCa65MacroHexMultiSprite, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+            .addComponent(jRadioButtonCa65MacroBinMultiSprite)
+            .addComponent(jScrollPaneCa65MacroBinMultiSprite, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
+          .addComponent(jLabelCa65MonoCharDeclaration)
+          .addComponent(jRadioButtonCa65MacroBinMonoChar)
+          .addComponent(jScrollPaneCa65ByteHexMonoSprite1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
+          .addComponent(jLabelCa65MultiCharDeclaration)
+          .addComponent(jRadioButtonCa65MacroBinMultiChar)
+          .addComponent(jScrollPaneCa65ByteHexMultiSprite1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
           .addGroup(layout.createSequentialGroup()
-            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
-              .addComponent(jLabelCa65MultiSpriteDeclaration)
-              .addComponent(jRadioButtonCa65ByteHexMultiSprite)
-              .addComponent(jScrollPaneCa65ByteHexMultiSprite, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
             .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
               .addComponent(jLabelCa65TextDeclaration)
               .addComponent(jRadioButtonCa65DotByteText)
@@ -1070,14 +1146,6 @@ public class JCa65Panel extends javax.swing.JPanel {
               .addComponent(jScrollPaneCa65DotBytePetasciiText, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
           .addGroup(layout.createSequentialGroup()
             .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
-              .addComponent(jRadioButtonCa65ByteBinMultiSprite)
-              .addComponent(jScrollPaneDasmByteBinMultiSprite1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-              .addComponent(jRadioButtonCa65MacroHexMultiSprite)
-              .addComponent(jScrollPaneCa65MacroHexMultiSprite, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-              .addComponent(jRadioButtonCa65MacroBinMultiSprite)
-              .addComponent(jScrollPaneCa65MacroBinMultiSprite, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
               .addComponent(jRadioButtonCa65DotBytText)
               .addComponent(jScrollPaneCa65DotBytText, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
             .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -1100,7 +1168,7 @@ public class JCa65Panel extends javax.swing.JPanel {
             .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
               .addComponent(jRadioButtonCa65DotBytPetasciiText)
               .addComponent(jScrollPaneCa65DotBytPetasciiText, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))))
-        .addContainerGap(28, Short.MAX_VALUE))
+        .addContainerGap(34, Short.MAX_VALUE))
     );
   }// </editor-fold>//GEN-END:initComponents
 
@@ -1244,6 +1312,14 @@ public class JCa65Panel extends javax.swing.JPanel {
         option.ca65PetasciiText=Assembler.PetasciiText.DOT_BYT_PETASCIITEXT;
     }//GEN-LAST:event_jRadioButtonCa65DotBytPetasciiTextItemStateChanged
 
+  private void jRadioButtonCa65MacroBinMonoCharItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_jRadioButtonCa65MacroBinMonoCharItemStateChanged
+        option.ca65MonoChar=Assembler.MonoChar.MACRO3_BIN;
+  }//GEN-LAST:event_jRadioButtonCa65MacroBinMonoCharItemStateChanged
+
+  private void jRadioButtonCa65MacroBinMultiCharItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_jRadioButtonCa65MacroBinMultiCharItemStateChanged
+        option.ca65MultiChar=Assembler.MultiChar.MACRO3_BIN;
+  }//GEN-LAST:event_jRadioButtonCa65MacroBinMultiCharItemStateChanged
+
 
   // Variables declaration - do not modify//GEN-BEGIN:variables
   private javax.swing.ButtonGroup buttonGroupCa65Address;
@@ -1253,7 +1329,9 @@ public class JCa65Panel extends javax.swing.JPanel {
   private javax.swing.ButtonGroup buttonGroupCa65HighText;
   private javax.swing.ButtonGroup buttonGroupCa65Label;
   private javax.swing.ButtonGroup buttonGroupCa65Long;
+  private javax.swing.ButtonGroup buttonGroupCa65MonoChar;
   private javax.swing.ButtonGroup buttonGroupCa65MonoSprite;
+  private javax.swing.ButtonGroup buttonGroupCa65MultiChar;
   private javax.swing.ButtonGroup buttonGroupCa65MultiSprite;
   private javax.swing.ButtonGroup buttonGroupCa65NumText;
   private javax.swing.ButtonGroup buttonGroupCa65Origin;
@@ -1276,7 +1354,9 @@ public class JCa65Panel extends javax.swing.JPanel {
   private javax.swing.JLabel jLabelCa65CommentDeclaration;
   private javax.swing.JLabel jLabelCa65HighTextDeclaration;
   private javax.swing.JLabel jLabelCa65LabelDeclaration;
+  private javax.swing.JLabel jLabelCa65MonoCharDeclaration;
   private javax.swing.JLabel jLabelCa65MonoSpriteDeclaration;
+  private javax.swing.JLabel jLabelCa65MultiCharDeclaration;
   private javax.swing.JLabel jLabelCa65MultiSpriteDeclaration;
   private javax.swing.JLabel jLabelCa65NumTextDeclaration;
   private javax.swing.JLabel jLabelCa65OriginDeclaration;
@@ -1316,7 +1396,9 @@ public class JCa65Panel extends javax.swing.JPanel {
   private javax.swing.JRadioButton jRadioButtonCa65DotSetcpuStarting;
   private javax.swing.JRadioButton jRadioButtonCa65DotWord;
   private javax.swing.JRadioButton jRadioButtonCa65LabelNameColon;
+  private javax.swing.JRadioButton jRadioButtonCa65MacroBinMonoChar;
   private javax.swing.JRadioButton jRadioButtonCa65MacroBinMonoSprite;
+  private javax.swing.JRadioButton jRadioButtonCa65MacroBinMultiChar;
   private javax.swing.JRadioButton jRadioButtonCa65MacroBinMultiSprite;
   private javax.swing.JRadioButton jRadioButtonCa65MacroHexMonoSprite;
   private javax.swing.JRadioButton jRadioButtonCa65MacroHexMultiSprite;
@@ -1328,7 +1410,9 @@ public class JCa65Panel extends javax.swing.JPanel {
   private javax.swing.JScrollPane jScrollPaneC65DotDByteWord;
   private javax.swing.JScrollPane jScrollPaneCa65ByteBinMonoSprite;
   private javax.swing.JScrollPane jScrollPaneCa65ByteHexMonoSprite;
+  private javax.swing.JScrollPane jScrollPaneCa65ByteHexMonoSprite1;
   private javax.swing.JScrollPane jScrollPaneCa65ByteHexMultiSprite;
+  private javax.swing.JScrollPane jScrollPaneCa65ByteHexMultiSprite1;
   private javax.swing.JScrollPane jScrollPaneCa65Comment;
   private javax.swing.JScrollPane jScrollPaneCa65DotAddrAddress;
   private javax.swing.JScrollPane jScrollPaneCa65DotAsciizZeroText;
@@ -1389,7 +1473,9 @@ public class JCa65Panel extends javax.swing.JPanel {
   private javax.swing.JTextPane jTextPaneCa65DotDwordLong;
   private javax.swing.JTextPane jTextPaneCa65DotWord;
   private javax.swing.JTextPane jTextPaneCa65LabelNameColon;
+  private javax.swing.JTextPane jTextPaneCa65MacroBinMonoChar;
   private javax.swing.JTextPane jTextPaneCa65MacroBinMonoSprite;
+  private javax.swing.JTextPane jTextPaneCa65MacroBinMultiChar;
   private javax.swing.JTextPane jTextPaneCa65MacroBinMultiSprite;
   private javax.swing.JTextPane jTextPaneCa65MacroHexMonoSprite;
   private javax.swing.JTextPane jTextPaneCa65MacroHexMultiSprite;
@@ -1490,10 +1576,10 @@ public class JCa65Panel extends javax.swing.JPanel {
       case BYTE_BIN:
         jRadioButtonCa65ByteBinMonoSprite.setSelected(true);
         break;
-      case MACRO_HEX:
+      case MACRO3_HEX:
         jRadioButtonCa65MacroHexMonoSprite.setSelected(true);
         break;  
-      case MACRO_BIN:
+      case MACRO3_BIN:
         jRadioButtonCa65MacroBinMonoSprite.setSelected(true);
         break;  
     }
@@ -1512,6 +1598,18 @@ public class JCa65Panel extends javax.swing.JPanel {
         jRadioButtonCa65MacroBinMultiSprite.setSelected(true);
         break;  
     }
+    
+    switch (option.ca65MonoChar) {
+      case MACRO3_BIN:
+        jRadioButtonCa65MacroBinMonoChar.setSelected(true);
+        break;  
+    }    
+    
+    switch (option.ca65MultiChar) {
+       case MACRO3_BIN:
+        jRadioButtonCa65MacroBinMultiChar.setSelected(true);
+        break;  
+    }    
     
     switch (option.ca65Text) {
       case DOT_BYTE_TEXT:
