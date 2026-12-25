@@ -44,6 +44,10 @@
     </Component>
     <Component class="javax.swing.ButtonGroup" name="buttonGroupAcmeScreenText">
     </Component>
+    <Component class="javax.swing.ButtonGroup" name="buttonGroupAcmeMultiChar">
+    </Component>
+    <Component class="javax.swing.ButtonGroup" name="buttonGroupAcmeMonoChar">
+    </Component>
   </NonVisualComponents>
   <AuxValues>
     <AuxValue name="FormSettings_autoResourcing" type="java.lang.Integer" value="0"/>
@@ -63,141 +67,187 @@
           <Group type="102" attributes="0">
               <EmptySpace max="-2" attributes="0"/>
               <Group type="103" groupAlignment="0" attributes="0">
-                  <Component id="jLabelAcmeWordSwappedDeclaration" linkSize="1" alignment="0" min="-2" pref="166" max="-2" attributes="0"/>
-                  <Group type="103" alignment="0" groupAlignment="1" max="-2" attributes="0">
-                      <Component id="jLabelAcmeStartingDeclaration" linkSize="1" alignment="0" max="32767" attributes="0"/>
-                      <Component id="jLabelScmeOriginDeclaration" linkSize="1" alignment="0" max="32767" attributes="0"/>
-                      <Component id="jLabelAcmeBlockCommentDeclaration" linkSize="1" alignment="0" pref="167" max="32767" attributes="0"/>
-                      <Component id="jLabelAcmeLabelDeclaration" linkSize="1" alignment="0" max="32767" attributes="0"/>
-                      <Component id="jLabelAcmeByteDeclaration" linkSize="1" alignment="0" max="32767" attributes="0"/>
-                      <Component id="jLabelAcmeTribyteDeclaration" linkSize="1" alignment="0" max="32767" attributes="0"/>
-                      <Component id="jLabelAcmeLongDeclaration" linkSize="1" alignment="0" max="32767" attributes="0"/>
-                      <Component id="jLabelAcmeAddressDeclaration" linkSize="1" alignment="0" max="32767" attributes="0"/>
-                      <Component id="jLabelAcmeStackWordDeclaration" linkSize="1" alignment="0" max="32767" attributes="0"/>
-                      <Component id="jLabelAcmeMonoSpriteDeclaration" linkSize="1" alignment="0" max="32767" attributes="0"/>
-                      <Component id="jLabelAcmeMultiSpriteDeclaration" linkSize="1" alignment="0" max="32767" attributes="0"/>
-                      <Component id="jLabelAcmeTextDeclaration" linkSize="1" alignment="0" max="32767" attributes="0"/>
-                      <Component id="jLabelAcmeNumTextDeclaration" linkSize="1" alignment="0" max="32767" attributes="0"/>
-                      <Component id="jLabelAcmeZeroTextDeclaration" linkSize="1" alignment="0" max="32767" attributes="0"/>
-                      <Component id="jLabelAcmeShiftTextDeclaration" linkSize="1" alignment="0" max="32767" attributes="0"/>
-                      <Component id="jLabelAcmeScreenTextDeclaration" linkSize="1" alignment="0" max="32767" attributes="0"/>
-                      <Component id="jLabelAcmePetasciiTextDeclaration" linkSize="1" alignment="0" pref="167" max="32767" attributes="0"/>
-                      <Component id="jLabelAcmeHighTextDeclaration" linkSize="1" alignment="0" max="32767" attributes="0"/>
-                      <Component id="jLabelAcmeWordDeclaration" linkSize="1" alignment="0" max="32767" attributes="0"/>
-                      <Component id="jLabelAcmeCommentDeclaration1" linkSize="1" max="32767" attributes="0"/>
+                  <Group type="102" alignment="0" attributes="0">
+                      <Group type="103" groupAlignment="1" max="-2" attributes="0">
+                          <Component id="jLabelAcmeTextDeclaration" linkSize="1" alignment="0" max="32767" attributes="0"/>
+                          <Component id="jLabelAcmeNumTextDeclaration" linkSize="1" alignment="0" max="32767" attributes="0"/>
+                          <Component id="jLabelAcmeZeroTextDeclaration" linkSize="1" alignment="0" max="32767" attributes="0"/>
+                          <Component id="jLabelAcmeShiftTextDeclaration" linkSize="1" alignment="0" max="32767" attributes="0"/>
+                          <Component id="jLabelAcmeScreenTextDeclaration" linkSize="1" alignment="0" max="32767" attributes="0"/>
+                          <Component id="jLabelAcmePetasciiTextDeclaration" linkSize="1" alignment="0" pref="167" max="32767" attributes="0"/>
+                          <Component id="jLabelAcmeHighTextDeclaration" linkSize="1" alignment="0" max="32767" attributes="0"/>
+                      </Group>
+                      <EmptySpace max="-2" attributes="0"/>
+                      <Group type="103" groupAlignment="0" attributes="0">
+                          <Component id="jRadioButtonAcmeMarkText" alignment="0" min="-2" max="-2" attributes="0"/>
+                          <Component id="jRadioButtonAcmeMarkNumText" alignment="0" min="-2" max="-2" attributes="0"/>
+                          <Component id="jRadioButtonAcmeMarkZeroText" alignment="0" min="-2" max="-2" attributes="0"/>
+                          <Component id="jRadioButtonAcmeMarkHighText" alignment="0" min="-2" max="-2" attributes="0"/>
+                          <Component id="jRadioButtonAcmeMarkShiftText" alignment="0" min="-2" max="-2" attributes="0"/>
+                          <Component id="jRadioButtonAcmeMarkScrScreenText" alignment="0" min="-2" max="-2" attributes="0"/>
+                          <Component id="jRadioButtonAcmeMarkPetPetasciiText" alignment="0" min="-2" max="-2" attributes="0"/>
+                      </Group>
+                      <EmptySpace max="-2" attributes="0"/>
+                      <Group type="103" groupAlignment="0" attributes="0">
+                          <Component id="jScrollPaneAcmeMarkScrScreenText" linkSize="2" alignment="0" min="-2" pref="130" max="-2" attributes="0"/>
+                          <Component id="jScrollPaneAcmeMarkShiftText" linkSize="2" alignment="0" min="-2" pref="130" max="-2" attributes="0"/>
+                          <Component id="jScrollPaneAcmeMarkHighText" linkSize="2" alignment="0" min="-2" pref="130" max="-2" attributes="0"/>
+                          <Component id="jScrollPaneAcmeMarkZeroText" linkSize="2" alignment="0" min="-2" pref="130" max="-2" attributes="0"/>
+                          <Component id="jScrollPaneAcmeMarkNumText" linkSize="2" alignment="0" min="-2" pref="130" max="-2" attributes="0"/>
+                          <Component id="jScrollPaneAcmeMarkText" linkSize="2" alignment="0" min="-2" pref="130" max="-2" attributes="0"/>
+                          <Component id="jScrollPaneAcmeMarkPetPetasciiText" linkSize="2" alignment="0" min="-2" pref="130" max="-2" attributes="0"/>
+                      </Group>
+                      <EmptySpace min="-2" pref="8" max="-2" attributes="0"/>
+                      <Group type="103" groupAlignment="0" attributes="0">
+                          <Component id="jRadioButtonAcmeMarkTxText" alignment="0" min="-2" max="-2" attributes="0"/>
+                          <Component id="jRadioButtonAcmeMarkTxNumText" alignment="0" min="-2" max="-2" attributes="0"/>
+                          <Component id="jRadioButtonAcmeMarkTxZeroText" alignment="0" min="-2" max="-2" attributes="0"/>
+                          <Component id="jRadioButtonAcmeMarkTxHighText" alignment="0" min="-2" max="-2" attributes="0"/>
+                          <Component id="jRadioButtonAcmeMarkTxShiftText" alignment="0" min="-2" max="-2" attributes="0"/>
+                      </Group>
+                      <EmptySpace min="-2" max="-2" attributes="0"/>
+                      <Group type="103" groupAlignment="0" attributes="0">
+                          <Component id="jScrollPaneAcmeMarkTxText" linkSize="3" alignment="0" min="-2" pref="100" max="-2" attributes="0"/>
+                          <Component id="jScrollPaneAcmeMarkTxNumText" linkSize="3" alignment="0" min="-2" pref="100" max="-2" attributes="0"/>
+                          <Component id="jScrollPaneAcmeMarkTxZeroText" linkSize="3" alignment="0" min="-2" pref="100" max="-2" attributes="0"/>
+                          <Component id="jScrollPaneAcmeMarkTxHighText" linkSize="3" alignment="0" min="-2" pref="100" max="-2" attributes="0"/>
+                          <Component id="jScrollPaneAcmeMarkTxShiftText" linkSize="3" alignment="0" min="-2" pref="100" max="-2" attributes="0"/>
+                      </Group>
+                      <EmptySpace min="-2" pref="8" max="-2" attributes="0"/>
+                      <Group type="103" groupAlignment="0" attributes="0">
+                          <Component id="jRadioButtonAcmeMarkRawText" alignment="0" min="-2" max="-2" attributes="0"/>
+                          <Component id="jRadioButtonAcmeMarkRawNumText" alignment="0" min="-2" max="-2" attributes="0"/>
+                          <Component id="jRadioButtonAcmeMarkRawZeroText" alignment="0" min="-2" max="-2" attributes="0"/>
+                          <Component id="jRadioButtonAcmeMarkRawHighText" alignment="0" min="-2" max="-2" attributes="0"/>
+                          <Component id="jRadioButtonAcmeMarkRawShiftText" alignment="0" min="-2" max="-2" attributes="0"/>
+                      </Group>
+                      <EmptySpace min="-2" pref="2" max="-2" attributes="0"/>
+                      <Group type="103" groupAlignment="0" attributes="0">
+                          <Component id="jScrollPaneAcmeMarkRawText" linkSize="4" alignment="0" min="-2" pref="100" max="-2" attributes="0"/>
+                          <Component id="jScrollPaneAcmeMarkRawNumText" linkSize="4" alignment="0" min="-2" pref="100" max="-2" attributes="0"/>
+                          <Component id="jScrollPaneAcmeMarkRawZeroText" linkSize="4" alignment="0" min="-2" pref="100" max="-2" attributes="0"/>
+                          <Component id="jScrollPaneAcmeMarkRawHighText" linkSize="4" alignment="0" min="-2" pref="100" max="-2" attributes="0"/>
+                          <Component id="jScrollPaneAcmeMarkRawShiftText" linkSize="4" alignment="0" min="-2" pref="100" max="-2" attributes="0"/>
+                      </Group>
                   </Group>
-              </Group>
-              <EmptySpace max="-2" attributes="0"/>
-              <Group type="103" groupAlignment="0" attributes="0">
-                  <Component id="jRadioButtonAcmeMarkCpuStarting" alignment="0" min="-2" max="-2" attributes="0"/>
-                  <Component id="jRadioButtonAcmeAsterixOrigin" alignment="0" min="-2" max="-2" attributes="0"/>
-                  <Component id="jRadioButtonAcmeSemicolonComment" alignment="0" min="-2" max="-2" attributes="0"/>
-                  <Component id="jRadioButtonAcmeSemicolonBlockComment" alignment="0" min="-2" max="-2" attributes="0"/>
-                  <Component id="jRadioButtonAcmeLabelName" alignment="0" min="-2" max="-2" attributes="0"/>
-                  <Component id="jRadioButtonAcmeMarkByte" alignment="0" min="-2" max="-2" attributes="0"/>
-                  <Component id="jRadioButtonAcmeMarkWord" alignment="0" min="-2" max="-2" attributes="0"/>
-                  <Component id="jRadioButtonAcmeMacroWordSwapped" alignment="0" min="-2" max="-2" attributes="0"/>
-                  <Component id="jRadioButtonAcmeMarkTwentyfourTribyte" alignment="0" min="-2" max="-2" attributes="0"/>
-                  <Component id="jRadioButtonAcmeMarkThirtytwoLong" alignment="0" min="-2" max="-2" attributes="0"/>
-                  <Component id="jRadioButtonAcmeMarkWordAddress" alignment="0" min="-2" max="-2" attributes="0"/>
-                  <Component id="jRadioButtonAcmeMacroStackWord" alignment="0" min="-2" max="-2" attributes="0"/>
-                  <Component id="jRadioButtonAcme24HexMonoSprite" alignment="0" min="-2" max="-2" attributes="0"/>
-                  <Component id="jRadioButtonAcme24HexMultiSprite" alignment="0" min="-2" max="-2" attributes="0"/>
-                  <Component id="jRadioButtonAcmeMarkText" alignment="0" min="-2" max="-2" attributes="0"/>
-                  <Component id="jRadioButtonAcmeMarkNumText" alignment="0" min="-2" max="-2" attributes="0"/>
-                  <Component id="jRadioButtonAcmeMarkZeroText" alignment="0" min="-2" max="-2" attributes="0"/>
-                  <Component id="jRadioButtonAcmeMarkHighText" alignment="0" min="-2" max="-2" attributes="0"/>
-                  <Component id="jRadioButtonAcmeMarkShiftText" alignment="0" min="-2" max="-2" attributes="0"/>
-                  <Component id="jRadioButtonAcmeMarkScrScreenText" alignment="0" min="-2" max="-2" attributes="0"/>
-                  <Component id="jRadioButtonAcmeMarkPetPetasciiText" alignment="0" min="-2" max="-2" attributes="0"/>
-              </Group>
-              <EmptySpace max="-2" attributes="0"/>
-              <Group type="103" groupAlignment="0" attributes="0">
-                  <Component id="jScrollPaneAcmeMarkScrScreenText" linkSize="2" alignment="0" min="-2" pref="130" max="-2" attributes="0"/>
-                  <Component id="jScrollPaneAcmeMarkShiftText" linkSize="2" alignment="0" min="-2" pref="130" max="-2" attributes="0"/>
-                  <Component id="jScrollPaneAcmeMarkHighText" linkSize="2" alignment="0" min="-2" pref="130" max="-2" attributes="0"/>
-                  <Component id="jScrollPaneAcmeMarkZeroText" linkSize="2" alignment="0" min="-2" pref="130" max="-2" attributes="0"/>
-                  <Component id="jScrollPaneAcmeMarkNumText" linkSize="2" alignment="0" min="-2" pref="130" max="-2" attributes="0"/>
-                  <Component id="jScrollPaneAcmeMarkText" linkSize="2" alignment="0" min="-2" pref="130" max="-2" attributes="0"/>
-                  <Component id="jScrollPaneAcmeByteHexMultiSprite" linkSize="2" alignment="0" min="-2" pref="130" max="-2" attributes="0"/>
-                  <Component id="jScrollPaneAcme24HexMonoSprite" linkSize="2" alignment="0" min="-2" pref="130" max="-2" attributes="0"/>
-                  <Component id="jScrollPaneAcmeMacroStackWord" linkSize="2" alignment="0" min="-2" pref="130" max="-2" attributes="0"/>
-                  <Component id="jScrollPaneAcmeMarkWordAddress" linkSize="2" alignment="0" min="-2" pref="130" max="-2" attributes="0"/>
-                  <Component id="jScrollPaneAcmeMarkThirtytwoLong" linkSize="2" alignment="0" min="-2" pref="130" max="-2" attributes="0"/>
-                  <Component id="jScrollPaneAcmeTwentyfourTribyte" linkSize="2" alignment="0" min="-2" pref="130" max="-2" attributes="0"/>
-                  <Component id="jScrollPaneAcmeMacroWordSwapped" linkSize="2" alignment="0" min="-2" pref="130" max="-2" attributes="0"/>
-                  <Component id="jScrollPaneAcmeMarkWord" linkSize="2" alignment="0" min="-2" pref="130" max="-2" attributes="0"/>
-                  <Component id="jScrollPaneAcmeMarkByte" linkSize="2" alignment="0" min="-2" pref="130" max="-2" attributes="0"/>
-                  <Component id="jScrollPaneAcmeLabelName" linkSize="2" alignment="0" min="-2" pref="130" max="-2" attributes="0"/>
-                  <Component id="jScrollPaneAcmeSemicolonBlockComment" linkSize="2" alignment="0" min="-2" pref="130" max="-2" attributes="0"/>
-                  <Component id="jScrollPaneAcmeSemicolonComment" linkSize="2" alignment="0" min="-2" pref="130" max="-2" attributes="0"/>
-                  <Component id="jScrollPaneDasmLabelAsterixOrigin" linkSize="2" alignment="0" min="-2" pref="130" max="-2" attributes="0"/>
-                  <Component id="jScrollPaneAcmeLabelMarkCpuStarting" linkSize="2" alignment="0" min="-2" pref="130" max="-2" attributes="0"/>
-                  <Component id="jScrollPaneAcmeMarkPetPetasciiText" linkSize="2" alignment="0" min="-2" pref="130" max="-2" attributes="0"/>
-              </Group>
-              <EmptySpace min="-2" pref="8" max="-2" attributes="0"/>
-              <Group type="103" groupAlignment="0" attributes="0">
-                  <Component id="jRadioButtonAcmeMarkIfBlockComment" alignment="0" min="-2" max="-2" attributes="0"/>
-                  <Component id="jRadioButtonAcmeLabelNameColon" alignment="0" min="-2" max="-2" attributes="0"/>
-                  <Component id="jRadioButtonAcmeMark8Byte" alignment="0" min="-2" max="-2" attributes="0"/>
-                  <Component id="jRadioButtonAcmeMark16Word" alignment="0" min="-2" max="-2" attributes="0"/>
-                  <Component id="jRadioButtonAcmeMark16WordAddress" alignment="0" min="-2" max="-2" attributes="0"/>
-                  <Component id="jRadioButtonAcme24BinMonoSprite" alignment="0" min="-2" max="-2" attributes="0"/>
-                  <Component id="jRadioButtonAcme24BinMultiSprite" alignment="0" min="-2" max="-2" attributes="0"/>
-                  <Component id="jRadioButtonAcmeMarkTxText" alignment="0" min="-2" max="-2" attributes="0"/>
-                  <Component id="jRadioButtonAcmeMarkTxNumText" alignment="0" min="-2" max="-2" attributes="0"/>
-                  <Component id="jRadioButtonAcmeMarkTxZeroText" alignment="0" min="-2" max="-2" attributes="0"/>
-                  <Component id="jRadioButtonAcmeMarkTxHighText" alignment="0" min="-2" max="-2" attributes="0"/>
-                  <Component id="jRadioButtonAcmeMarkTxShiftText" alignment="0" min="-2" max="-2" attributes="0"/>
-              </Group>
-              <EmptySpace min="-2" max="-2" attributes="0"/>
-              <Group type="103" groupAlignment="0" attributes="0">
-                  <Component id="jScrollPaneAcmeMarkIfBlockComment" linkSize="3" alignment="0" min="-2" pref="100" max="-2" attributes="0"/>
-                  <Component id="jScrollPaneAcmeLabelNameColon" linkSize="3" alignment="0" min="-2" pref="100" max="-2" attributes="0"/>
-                  <Component id="jScrollPaneAcmeMark8Byte" linkSize="3" alignment="0" min="-2" pref="100" max="-2" attributes="0"/>
-                  <Component id="jScrollPaneAcmeMark16Word" linkSize="3" alignment="0" min="-2" pref="100" max="-2" attributes="0"/>
-                  <Component id="jScrollPaneAcmeMark16WordAddress" linkSize="3" alignment="0" min="-2" pref="100" max="-2" attributes="0"/>
-                  <Component id="jScrollPaneAcme24BinMonoSprite" linkSize="3" alignment="0" min="-2" pref="100" max="-2" attributes="0"/>
-                  <Component id="jScrollPaneAcme24BinMultiSprite" linkSize="3" alignment="0" min="-2" pref="100" max="-2" attributes="0"/>
-                  <Component id="jScrollPaneAcmeMarkTxText" linkSize="3" alignment="0" min="-2" pref="100" max="-2" attributes="0"/>
-                  <Component id="jScrollPaneAcmeMarkTxNumText" linkSize="3" alignment="0" min="-2" pref="100" max="-2" attributes="0"/>
-                  <Component id="jScrollPaneAcmeMarkTxZeroText" linkSize="3" alignment="0" min="-2" pref="100" max="-2" attributes="0"/>
-                  <Component id="jScrollPaneAcmeMarkTxHighText" linkSize="3" alignment="0" min="-2" pref="100" max="-2" attributes="0"/>
-                  <Component id="jScrollPaneAcmeMarkTxShiftText" linkSize="3" alignment="0" min="-2" pref="100" max="-2" attributes="0"/>
-              </Group>
-              <EmptySpace min="-2" pref="8" max="-2" attributes="0"/>
-              <Group type="103" groupAlignment="0" attributes="0">
-                  <Component id="jRadioButtonAcmeMark08Byte" alignment="0" min="-2" max="-2" attributes="0"/>
-                  <Component id="jRadioButtonAcmeMacroHexMonoSprite" alignment="0" min="-2" max="-2" attributes="0"/>
-                  <Component id="jRadioButtonAcmeMacroHexMultiSprite" alignment="0" min="-2" max="-2" attributes="0"/>
-                  <Component id="jRadioButtonAcmeMarkRawText" alignment="0" min="-2" max="-2" attributes="0"/>
-                  <Component id="jRadioButtonAcmeMarkRawNumText" alignment="0" min="-2" max="-2" attributes="0"/>
-                  <Component id="jRadioButtonAcmeMarkRawZeroText" alignment="0" min="-2" max="-2" attributes="0"/>
-                  <Component id="jRadioButtonAcmeMarkRawHighText" alignment="0" min="-2" max="-2" attributes="0"/>
-                  <Component id="jRadioButtonAcmeMarkRawShiftText" alignment="0" min="-2" max="-2" attributes="0"/>
-              </Group>
-              <EmptySpace min="-2" pref="2" max="-2" attributes="0"/>
-              <Group type="103" groupAlignment="0" attributes="0">
-                  <Component id="jScrollPaneAcmeMark08Byte" linkSize="4" alignment="0" min="-2" pref="98" max="-2" attributes="0"/>
-                  <Component id="jScrollPaneAcmeMacroHexMonoSprite" linkSize="4" alignment="0" min="-2" pref="100" max="-2" attributes="0"/>
-                  <Component id="jScrollPaneAcmeMacroHexMultiSprite" linkSize="4" alignment="0" min="-2" pref="100" max="-2" attributes="0"/>
-                  <Component id="jScrollPaneAcmeMarkRawText" linkSize="4" alignment="0" min="-2" pref="100" max="-2" attributes="0"/>
-                  <Component id="jScrollPaneAcmeMarkRawNumText" linkSize="4" alignment="0" min="-2" pref="100" max="-2" attributes="0"/>
-                  <Component id="jScrollPaneAcmeMarkRawZeroText" linkSize="4" alignment="0" min="-2" pref="100" max="-2" attributes="0"/>
-                  <Component id="jScrollPaneAcmeMarkRawHighText" linkSize="4" alignment="0" min="-2" pref="100" max="-2" attributes="0"/>
-                  <Component id="jScrollPaneAcmeMarkRawShiftText" linkSize="4" alignment="0" min="-2" pref="100" max="-2" attributes="0"/>
-              </Group>
-              <EmptySpace min="-2" pref="8" max="-2" attributes="0"/>
-              <Group type="103" groupAlignment="0" attributes="0">
-                  <Component id="jRadioButtonAcmeMarkByByte" alignment="0" min="-2" max="-2" attributes="0"/>
-                  <Component id="jRadioButtonAcmeMacroBinMonoSprite" alignment="0" min="-2" max="-2" attributes="0"/>
-                  <Component id="jRadioButtonAcmeMacroBinMultiSprite" alignment="0" min="-2" max="-2" attributes="0"/>
-              </Group>
-              <EmptySpace max="-2" attributes="0"/>
-              <Group type="103" groupAlignment="0" attributes="0">
-                  <Component id="jScrollPaneAcmeMarkByByte" linkSize="5" alignment="0" min="-2" pref="103" max="-2" attributes="0"/>
-                  <Component id="jScrollPaneAcmeMacroBinMonoSprite" linkSize="5" alignment="0" min="-2" pref="108" max="-2" attributes="0"/>
-                  <Component id="jScrollPaneAcmeMacroBinMultiSprite" linkSize="5" alignment="0" min="-2" pref="108" max="-2" attributes="0"/>
+                  <Group type="102" alignment="0" attributes="0">
+                      <Group type="103" groupAlignment="1" max="-2" attributes="0">
+                          <Group type="102" attributes="0">
+                              <Group type="103" groupAlignment="0" attributes="0">
+                                  <Component id="jLabelAcmeMonoCharDeclaration" max="32767" attributes="0"/>
+                                  <Component id="jLabelAcmeMultiCharDeclaration" max="32767" attributes="0"/>
+                              </Group>
+                              <EmptySpace max="-2" attributes="0"/>
+                              <Group type="103" groupAlignment="0" attributes="0">
+                                  <Component id="jRadioButtonAcmeMacroBinMonoChar" alignment="0" min="-2" max="-2" attributes="0"/>
+                                  <Component id="jRadioButtonAcmeMacroBinMultiChar" alignment="0" min="-2" max="-2" attributes="0"/>
+                              </Group>
+                              <EmptySpace max="-2" attributes="0"/>
+                              <Group type="103" groupAlignment="0" attributes="0">
+                                  <Component id="jScrollPaneAcmeByteHexMultiSprite1" alignment="0" min="-2" pref="130" max="-2" attributes="0"/>
+                                  <Component id="jScrollPaneAcme24HexMonoSprite1" alignment="0" min="-2" pref="130" max="-2" attributes="0"/>
+                              </Group>
+                          </Group>
+                          <Group type="102" attributes="0">
+                              <Group type="103" groupAlignment="0" attributes="0">
+                                  <Component id="jLabelAcmeWordSwappedDeclaration" linkSize="1" alignment="0" min="-2" pref="166" max="-2" attributes="0"/>
+                                  <Group type="103" alignment="0" groupAlignment="1" max="-2" attributes="0">
+                                      <Component id="jLabelAcmeStartingDeclaration" linkSize="1" alignment="0" max="32767" attributes="0"/>
+                                      <Component id="jLabelScmeOriginDeclaration" linkSize="1" alignment="0" max="32767" attributes="0"/>
+                                      <Component id="jLabelAcmeBlockCommentDeclaration" linkSize="1" alignment="0" pref="167" max="32767" attributes="0"/>
+                                      <Component id="jLabelAcmeLabelDeclaration" linkSize="1" alignment="0" max="32767" attributes="0"/>
+                                      <Component id="jLabelAcmeByteDeclaration" linkSize="1" alignment="0" max="32767" attributes="0"/>
+                                      <Component id="jLabelAcmeTribyteDeclaration" linkSize="1" alignment="0" max="32767" attributes="0"/>
+                                      <Component id="jLabelAcmeLongDeclaration" linkSize="1" alignment="0" max="32767" attributes="0"/>
+                                      <Component id="jLabelAcmeAddressDeclaration" linkSize="1" alignment="0" max="32767" attributes="0"/>
+                                      <Component id="jLabelAcmeStackWordDeclaration" linkSize="1" alignment="0" max="32767" attributes="0"/>
+                                      <Component id="jLabelAcmeMonoSpriteDeclaration" linkSize="1" alignment="0" max="32767" attributes="0"/>
+                                      <Component id="jLabelAcmeMultiSpriteDeclaration" linkSize="1" alignment="0" max="32767" attributes="0"/>
+                                      <Component id="jLabelAcmeWordDeclaration" linkSize="1" alignment="0" max="32767" attributes="0"/>
+                                      <Component id="jLabelAcmeCommentDeclaration1" linkSize="1" max="32767" attributes="0"/>
+                                  </Group>
+                              </Group>
+                              <EmptySpace max="-2" attributes="0"/>
+                              <Group type="103" groupAlignment="0" attributes="0">
+                                  <Component id="jRadioButtonAcmeMarkCpuStarting" alignment="0" min="-2" max="-2" attributes="0"/>
+                                  <Component id="jRadioButtonAcmeAsterixOrigin" alignment="0" min="-2" max="-2" attributes="0"/>
+                                  <Component id="jRadioButtonAcmeSemicolonComment" alignment="0" min="-2" max="-2" attributes="0"/>
+                                  <Component id="jRadioButtonAcmeSemicolonBlockComment" alignment="0" min="-2" max="-2" attributes="0"/>
+                                  <Component id="jRadioButtonAcmeLabelName" alignment="0" min="-2" max="-2" attributes="0"/>
+                                  <Component id="jRadioButtonAcmeMarkByte" alignment="0" min="-2" max="-2" attributes="0"/>
+                                  <Component id="jRadioButtonAcmeMarkWord" alignment="0" min="-2" max="-2" attributes="0"/>
+                                  <Component id="jRadioButtonAcmeMacroWordSwapped" alignment="0" min="-2" max="-2" attributes="0"/>
+                                  <Component id="jRadioButtonAcmeMarkTwentyfourTribyte" alignment="0" min="-2" max="-2" attributes="0"/>
+                                  <Component id="jRadioButtonAcmeMarkThirtytwoLong" alignment="0" min="-2" max="-2" attributes="0"/>
+                                  <Component id="jRadioButtonAcmeMarkWordAddress" alignment="0" min="-2" max="-2" attributes="0"/>
+                                  <Component id="jRadioButtonAcmeMacroStackWord" alignment="0" min="-2" max="-2" attributes="0"/>
+                                  <Component id="jRadioButtonAcme24HexMonoSprite" alignment="0" min="-2" max="-2" attributes="0"/>
+                                  <Component id="jRadioButtonAcme24HexMultiSprite" alignment="0" min="-2" max="-2" attributes="0"/>
+                              </Group>
+                              <EmptySpace max="-2" attributes="0"/>
+                              <Group type="103" groupAlignment="0" attributes="0">
+                                  <Component id="jScrollPaneAcmeByteHexMultiSprite" linkSize="2" alignment="0" min="-2" pref="130" max="-2" attributes="0"/>
+                                  <Component id="jScrollPaneAcme24HexMonoSprite" linkSize="2" alignment="0" min="-2" pref="130" max="-2" attributes="0"/>
+                                  <Component id="jScrollPaneAcmeMacroStackWord" linkSize="2" alignment="0" min="-2" pref="130" max="-2" attributes="0"/>
+                                  <Component id="jScrollPaneAcmeMarkWordAddress" linkSize="2" alignment="0" min="-2" pref="130" max="-2" attributes="0"/>
+                                  <Component id="jScrollPaneAcmeMarkThirtytwoLong" linkSize="2" alignment="0" min="-2" pref="130" max="-2" attributes="0"/>
+                                  <Component id="jScrollPaneAcmeTwentyfourTribyte" linkSize="2" alignment="0" min="-2" pref="130" max="-2" attributes="0"/>
+                                  <Component id="jScrollPaneAcmeMacroWordSwapped" linkSize="2" alignment="0" min="-2" pref="130" max="-2" attributes="0"/>
+                                  <Component id="jScrollPaneAcmeMarkWord" linkSize="2" alignment="0" min="-2" pref="130" max="-2" attributes="0"/>
+                                  <Component id="jScrollPaneAcmeMarkByte" linkSize="2" alignment="0" min="-2" pref="130" max="-2" attributes="0"/>
+                                  <Component id="jScrollPaneAcmeLabelName" linkSize="2" alignment="0" min="-2" pref="130" max="-2" attributes="0"/>
+                                  <Component id="jScrollPaneAcmeSemicolonBlockComment" linkSize="2" alignment="0" min="-2" pref="130" max="-2" attributes="0"/>
+                                  <Component id="jScrollPaneAcmeSemicolonComment" linkSize="2" alignment="0" min="-2" pref="130" max="-2" attributes="0"/>
+                                  <Component id="jScrollPaneDasmLabelAsterixOrigin" linkSize="2" alignment="0" min="-2" pref="130" max="-2" attributes="0"/>
+                                  <Component id="jScrollPaneAcmeLabelMarkCpuStarting" linkSize="2" alignment="0" min="-2" pref="130" max="-2" attributes="0"/>
+                              </Group>
+                          </Group>
+                      </Group>
+                      <EmptySpace min="-2" pref="8" max="-2" attributes="0"/>
+                      <Group type="103" groupAlignment="0" attributes="0">
+                          <Component id="jRadioButtonAcmeMarkIfBlockComment" alignment="0" min="-2" max="-2" attributes="0"/>
+                          <Component id="jRadioButtonAcmeLabelNameColon" alignment="0" min="-2" max="-2" attributes="0"/>
+                          <Component id="jRadioButtonAcmeMark8Byte" alignment="0" min="-2" max="-2" attributes="0"/>
+                          <Component id="jRadioButtonAcmeMark16Word" alignment="0" min="-2" max="-2" attributes="0"/>
+                          <Component id="jRadioButtonAcmeMark16WordAddress" alignment="0" min="-2" max="-2" attributes="0"/>
+                          <Component id="jRadioButtonAcme24BinMonoSprite" alignment="0" min="-2" max="-2" attributes="0"/>
+                          <Component id="jRadioButtonAcme24BinMultiSprite" alignment="0" min="-2" max="-2" attributes="0"/>
+                      </Group>
+                      <EmptySpace min="-2" max="-2" attributes="0"/>
+                      <Group type="103" groupAlignment="0" attributes="0">
+                          <Component id="jScrollPaneAcmeMarkIfBlockComment" linkSize="3" alignment="0" min="-2" pref="100" max="-2" attributes="0"/>
+                          <Component id="jScrollPaneAcmeLabelNameColon" linkSize="3" alignment="0" min="-2" pref="100" max="-2" attributes="0"/>
+                          <Component id="jScrollPaneAcmeMark8Byte" linkSize="3" alignment="0" min="-2" pref="100" max="-2" attributes="0"/>
+                          <Component id="jScrollPaneAcmeMark16Word" linkSize="3" alignment="0" min="-2" pref="100" max="-2" attributes="0"/>
+                          <Component id="jScrollPaneAcmeMark16WordAddress" linkSize="3" alignment="0" min="-2" pref="100" max="-2" attributes="0"/>
+                          <Component id="jScrollPaneAcme24BinMonoSprite" linkSize="3" alignment="0" min="-2" pref="100" max="-2" attributes="0"/>
+                          <Component id="jScrollPaneAcme24BinMultiSprite" linkSize="3" alignment="0" min="-2" pref="100" max="-2" attributes="0"/>
+                      </Group>
+                      <EmptySpace min="-2" pref="8" max="-2" attributes="0"/>
+                      <Group type="103" groupAlignment="0" attributes="0">
+                          <Component id="jRadioButtonAcmeMark08Byte" alignment="0" min="-2" max="-2" attributes="0"/>
+                          <Component id="jRadioButtonAcmeMacroHexMonoSprite" alignment="0" min="-2" max="-2" attributes="0"/>
+                          <Component id="jRadioButtonAcmeMacroHexMultiSprite" alignment="0" min="-2" max="-2" attributes="0"/>
+                      </Group>
+                      <EmptySpace min="-2" pref="2" max="-2" attributes="0"/>
+                      <Group type="103" groupAlignment="0" attributes="0">
+                          <Component id="jScrollPaneAcmeMark08Byte" linkSize="4" alignment="0" min="-2" pref="98" max="-2" attributes="0"/>
+                          <Component id="jScrollPaneAcmeMacroHexMonoSprite" linkSize="4" alignment="0" min="-2" pref="100" max="-2" attributes="0"/>
+                          <Component id="jScrollPaneAcmeMacroHexMultiSprite" linkSize="4" alignment="0" min="-2" pref="100" max="-2" attributes="0"/>
+                      </Group>
+                      <EmptySpace min="-2" pref="8" max="-2" attributes="0"/>
+                      <Group type="103" groupAlignment="0" attributes="0">
+                          <Component id="jRadioButtonAcmeMarkByByte" alignment="0" min="-2" max="-2" attributes="0"/>
+                          <Component id="jRadioButtonAcmeMacroBinMonoSprite" alignment="0" min="-2" max="-2" attributes="0"/>
+                          <Component id="jRadioButtonAcmeMacroBinMultiSprite" alignment="0" min="-2" max="-2" attributes="0"/>
+                      </Group>
+                      <EmptySpace max="-2" attributes="0"/>
+                      <Group type="103" groupAlignment="0" attributes="0">
+                          <Component id="jScrollPaneAcmeMarkByByte" linkSize="5" alignment="0" min="-2" pref="103" max="-2" attributes="0"/>
+                          <Component id="jScrollPaneAcmeMacroBinMonoSprite" linkSize="5" alignment="0" min="-2" pref="108" max="-2" attributes="0"/>
+                          <Component id="jScrollPaneAcmeMacroBinMultiSprite" linkSize="5" alignment="0" min="-2" pref="108" max="-2" attributes="0"/>
+                      </Group>
+                  </Group>
               </Group>
               <EmptySpace pref="36" max="32767" attributes="0"/>
           </Group>
@@ -205,7 +255,7 @@
     </DimensionLayout>
     <DimensionLayout dim="1">
       <Group type="103" groupAlignment="0" attributes="0">
-          <Group type="102" alignment="0" attributes="0">
+          <Group type="102" attributes="0">
               <EmptySpace min="-2" pref="15" max="-2" attributes="0"/>
               <Group type="103" groupAlignment="2" attributes="0">
                   <Component id="jLabelAcmeStartingDeclaration" alignment="2" min="-2" max="-2" attributes="0"/>
@@ -325,6 +375,24 @@
               </Group>
               <EmptySpace max="-2" attributes="0"/>
               <Group type="103" groupAlignment="2" attributes="0">
+                  <Group type="102" alignment="2" attributes="0">
+                      <Component id="jLabelAcmeMonoCharDeclaration" min="-2" max="-2" attributes="0"/>
+                      <EmptySpace min="12" pref="12" max="12" attributes="0"/>
+                      <Component id="jLabelAcmeMultiCharDeclaration" min="-2" max="-2" attributes="0"/>
+                  </Group>
+                  <Group type="102" alignment="2" attributes="0">
+                      <Component id="jRadioButtonAcmeMacroBinMonoChar" min="-2" max="-2" attributes="0"/>
+                      <EmptySpace min="11" pref="11" max="11" attributes="0"/>
+                      <Component id="jRadioButtonAcmeMacroBinMultiChar" min="-2" max="-2" attributes="0"/>
+                  </Group>
+                  <Group type="102" alignment="2" attributes="0">
+                      <Component id="jScrollPaneAcme24HexMonoSprite1" min="-2" max="-2" attributes="0"/>
+                      <EmptySpace min="6" pref="6" max="6" attributes="0"/>
+                      <Component id="jScrollPaneAcmeByteHexMultiSprite1" min="-2" max="-2" attributes="0"/>
+                  </Group>
+              </Group>
+              <EmptySpace max="-2" attributes="0"/>
+              <Group type="103" groupAlignment="2" attributes="0">
                   <Component id="jLabelAcmeTextDeclaration" alignment="2" min="-2" max="-2" attributes="0"/>
                   <Component id="jRadioButtonAcmeMarkText" alignment="2" min="-2" max="-2" attributes="0"/>
                   <Component id="jScrollPaneAcmeMarkText" alignment="2" min="-2" max="-2" attributes="0"/>
@@ -385,7 +453,7 @@
                   <Component id="jRadioButtonAcmeMarkPetPetasciiText" alignment="2" min="-2" max="-2" attributes="0"/>
                   <Component id="jLabelAcmePetasciiTextDeclaration" alignment="2" min="-2" max="-2" attributes="0"/>
               </Group>
-              <EmptySpace pref="33" max="32767" attributes="0"/>
+              <EmptySpace pref="44" max="32767" attributes="0"/>
           </Group>
       </Group>
     </DimensionLayout>
@@ -1833,6 +1901,78 @@
             <Property name="editable" type="boolean" value="false"/>
             <Property name="contentType" type="java.lang.String" value="text/html" noResource="true"/>
             <Property name="text" type="java.lang.String" value="&lt;html&gt;&#xa;  &lt;head&gt;&#xa;&#xa;  &lt;/head&gt;&#xa;  &lt;body&gt;&#xa;    &lt;p style=&quot;margin-top: 0&quot;&gt;&#xa;      &lt;b&gt; !pet&lt;/b&gt; &lt;font color=&apos;red&apos;&gt;&quot;xxx&quot;&lt;/font&gt;&lt;br&gt;&#xa;&#xa;    &lt;/p&gt;&#xa;  &lt;/body&gt;&#xa;&lt;/html&gt;&#xa;"/>
+          </Properties>
+        </Component>
+      </SubComponents>
+    </Container>
+    <Component class="javax.swing.JLabel" name="jLabelAcmeMonoCharDeclaration">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Monocolor char:"/>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JLabel" name="jLabelAcmeMultiCharDeclaration">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Multicolor char:"/>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JRadioButton" name="jRadioButtonAcmeMacroBinMultiChar">
+      <Properties>
+        <Property name="buttonGroup" type="javax.swing.ButtonGroup" editor="org.netbeans.modules.form.RADComponent$ButtonGroupPropertyEditor">
+          <ComponentRef name="buttonGroupAcmeMultiChar"/>
+        </Property>
+        <Property name="selected" type="boolean" value="true"/>
+      </Properties>
+      <Events>
+        <EventHandler event="itemStateChanged" listener="java.awt.event.ItemListener" parameters="java.awt.event.ItemEvent" handler="jRadioButtonAcmeMacroBinMultiCharItemStateChanged"/>
+      </Events>
+    </Component>
+    <Component class="javax.swing.JRadioButton" name="jRadioButtonAcmeMacroBinMonoChar">
+      <Properties>
+        <Property name="buttonGroup" type="javax.swing.ButtonGroup" editor="org.netbeans.modules.form.RADComponent$ButtonGroupPropertyEditor">
+          <ComponentRef name="buttonGroupAcmeMonoChar"/>
+        </Property>
+        <Property name="selected" type="boolean" value="true"/>
+      </Properties>
+      <Events>
+        <EventHandler event="itemStateChanged" listener="java.awt.event.ItemListener" parameters="java.awt.event.ItemEvent" handler="jRadioButtonAcmeMacroBinMonoCharItemStateChanged"/>
+      </Events>
+    </Component>
+    <Container class="javax.swing.JScrollPane" name="jScrollPaneAcme24HexMonoSprite1">
+      <Properties>
+        <Property name="horizontalScrollBarPolicy" type="int" value="31"/>
+        <Property name="verticalScrollBarPolicy" type="int" value="21"/>
+      </Properties>
+      <AuxValues>
+        <AuxValue name="autoScrollPane" type="java.lang.Boolean" value="true"/>
+      </AuxValues>
+
+      <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
+      <SubComponents>
+        <Component class="javax.swing.JTextPane" name="jTextPaneAcmeMacroBinMonoChar">
+          <Properties>
+            <Property name="editable" type="boolean" value="false"/>
+            <Property name="contentType" type="java.lang.String" value="text/html" noResource="true"/>
+            <Property name="text" type="java.lang.String" value="&lt;html&gt;   &lt;head&gt;    &lt;/head&gt;   &lt;body&gt;     &lt;p style=&quot;margin-top: 0&quot;&gt;       &lt;b&gt;[.mac] &lt;/b&gt; &lt;font color=&apos;red&apos;&gt;%b..&lt;/font&gt;&lt;br&gt;      &lt;/p&gt;   &lt;/body&gt; &lt;/html&gt; "/>
+          </Properties>
+        </Component>
+      </SubComponents>
+    </Container>
+    <Container class="javax.swing.JScrollPane" name="jScrollPaneAcmeByteHexMultiSprite1">
+      <Properties>
+        <Property name="horizontalScrollBarPolicy" type="int" value="31"/>
+        <Property name="verticalScrollBarPolicy" type="int" value="21"/>
+      </Properties>
+      <AuxValues>
+        <AuxValue name="autoScrollPane" type="java.lang.Boolean" value="true"/>
+      </AuxValues>
+
+      <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
+      <SubComponents>
+        <Component class="javax.swing.JTextPane" name="jTextPaneAcmeMacroBinMultiChar">
+          <Properties>
+            <Property name="editable" type="boolean" value="false"/>
+            <Property name="contentType" type="java.lang.String" value="text/html" noResource="true"/>
+            <Property name="text" type="java.lang.String" value="&lt;html&gt;   &lt;head&gt;    &lt;/head&gt;   &lt;body&gt;     &lt;p style=&quot;margin-top: 0&quot;&gt;       &lt;b&gt;[.mac] &lt;/b&gt; &lt;font color=&apos;red&apos;&gt;%b..&lt;/font&gt;&lt;br&gt;      &lt;/p&gt;   &lt;/body&gt; &lt;/html&gt; "/>
           </Properties>
         </Component>
       </SubComponents>

@@ -3629,7 +3629,10 @@ public class Assembler {
      BYTE_HEX, BYTE_BIN, TWENTYFOUR_HEX, TWENTYFOUR_BIN,
      MACRO_HEX, 
      MACRO_BIN,     // [.mac] %b..    (Dasm) 
-     MACRO1_HEX, MACRO1_BIN, MACRO2_HEX, MACRO2_BIN,
+     MACRO1_HEX, 
+     MACRO1_BIN, 
+     MACRO2_HEX, 
+     MACRO2_BIN,    // [.macro] %b..  (Acme) 
      MACRO3_HEX, 
      MACRO3_BIN,    // [.macro] %b..  (CA65)
      MACRO4_HEX, 
@@ -3741,13 +3744,18 @@ public class Assembler {
      BYTE_HEX, BYTE_BIN, TWENTYFOUR_HEX, TWENTYFOUR_BIN,
      MACRO_HEX, 
      MACRO_BIN,     // [.mac] %b..    (Dasm)
-     MACRO1_HEX, MACRO1_BIN, MACRO2_HEX, MACRO2_BIN,
+     MACRO1_HEX, 
+     MACRO1_BIN, 
+     MACRO2_HEX, 
+     MACRO2_BIN,    // [.macro] %b..  (Acme) 
      MACRO3_HEX, 
      MACRO3_BIN,    // [.macro] %b..  (CA65)
      MACRO4_HEX, 
      MACRO4_BIN,    // [.macro] %b..  (TMPx) 
-     MACRO5_HEX, MACRO5_BIN,
-     MACRO6_HEX, MACRO6_BIN;
+     MACRO5_HEX, 
+     MACRO5_BIN,
+     MACRO6_HEX, 
+     MACRO6_BIN;
      @Override
      public void flush(StringBuilder str) {
         if (list.isEmpty()) return;
@@ -7165,6 +7173,8 @@ public class Assembler {
     * @param aStackWord the stack word type to use
     * @param aMonoSprite the mono sprite type to use
     * @param aMultiSprite the multi sprite type to use
+    * @param aMonoChar the mono char type to use
+    * @param aMultiChar the multi char type to use
     * @param aText the text type to use
     * @param aNumText the text with number of char before
     * @param aZeroText the text with 0 terminated char
