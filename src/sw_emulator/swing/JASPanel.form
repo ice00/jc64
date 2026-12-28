@@ -1,6 +1,54 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 
 <Form version="1.3" maxVersion="1.9" type="org.netbeans.modules.form.forminfo.JPanelFormInfo">
+  <NonVisualComponents>
+    <Component class="javax.swing.ButtonGroup" name="buttonGroupASTribyte">
+    </Component>
+    <Component class="javax.swing.ButtonGroup" name="buttonGroupASComment">
+    </Component>
+    <Component class="javax.swing.ButtonGroup" name="buttonGroupASOrigin">
+    </Component>
+    <Component class="javax.swing.ButtonGroup" name="buttonGroupASLabel">
+    </Component>
+    <Component class="javax.swing.ButtonGroup" name="buttonGroupASLong">
+    </Component>
+    <Component class="javax.swing.ButtonGroup" name="buttonGroupASStarting">
+    </Component>
+    <Component class="javax.swing.ButtonGroup" name="buttonGroupASWordSwapped">
+    </Component>
+    <Component class="javax.swing.ButtonGroup" name="buttonGroupASMultiSprite">
+    </Component>
+    <Component class="javax.swing.ButtonGroup" name="buttonGroupASByte">
+    </Component>
+    <Component class="javax.swing.ButtonGroup" name="buttonGroupASText">
+    </Component>
+    <Component class="javax.swing.ButtonGroup" name="buttonGroupASBlockComment">
+    </Component>
+    <Component class="javax.swing.ButtonGroup" name="buttonGroupASWord">
+    </Component>
+    <Component class="javax.swing.ButtonGroup" name="buttonGroupASMonoSprite">
+    </Component>
+    <Component class="javax.swing.ButtonGroup" name="buttonGroupASNumText">
+    </Component>
+    <Component class="javax.swing.ButtonGroup" name="buttonGroupASZeroText">
+    </Component>
+    <Component class="javax.swing.ButtonGroup" name="buttonGroupASAddress">
+    </Component>
+    <Component class="javax.swing.ButtonGroup" name="buttonGroupASStackWord">
+    </Component>
+    <Component class="javax.swing.ButtonGroup" name="buttonGroupASShiftText">
+    </Component>
+    <Component class="javax.swing.ButtonGroup" name="buttonGroupASScreenText">
+    </Component>
+    <Component class="javax.swing.ButtonGroup" name="buttonGroupASPetasciiText">
+    </Component>
+    <Component class="javax.swing.ButtonGroup" name="buttonGroupASHighText">
+    </Component>
+    <Component class="javax.swing.ButtonGroup" name="buttonGroupASMultiChar">
+    </Component>
+    <Component class="javax.swing.ButtonGroup" name="buttonGroupASMonoChar">
+    </Component>
+  </NonVisualComponents>
   <AuxValues>
     <AuxValue name="FormSettings_autoResourcing" type="java.lang.Integer" value="0"/>
     <AuxValue name="FormSettings_autoSetComponentName" type="java.lang.Boolean" value="false"/>
@@ -19,27 +67,29 @@
           <Group type="102" attributes="0">
               <EmptySpace min="-2" pref="12" max="-2" attributes="0"/>
               <Group type="103" groupAlignment="0" attributes="0">
-                  <Component id="jLabelASPetasciiTextDeclaration" linkSize="1" alignment="0" min="-2" pref="127" max="-2" attributes="0"/>
-                  <Component id="jLabelASScreenTextDeclaration" linkSize="1" alignment="0" min="-2" pref="127" max="-2" attributes="0"/>
-                  <Component id="jLabelASShiftTextDeclaration" linkSize="1" alignment="0" min="-2" pref="127" max="-2" attributes="0"/>
-                  <Component id="jLabelASHighTextDeclaration" linkSize="1" alignment="0" min="-2" pref="127" max="-2" attributes="0"/>
-                  <Component id="jLabelASZeroTextDeclaration" linkSize="1" alignment="0" min="-2" pref="127" max="-2" attributes="0"/>
-                  <Component id="jLabelASNumTextDeclaration" linkSize="1" alignment="0" min="-2" pref="127" max="-2" attributes="0"/>
-                  <Component id="jLabelASTextDeclaration" linkSize="1" alignment="0" min="-2" pref="127" max="-2" attributes="0"/>
-                  <Component id="jLabelASMultiSpriteDeclaration" linkSize="1" alignment="0" min="-2" pref="127" max="-2" attributes="0"/>
-                  <Component id="jLabelASMonoSpriteDeclaration" linkSize="1" alignment="0" min="-2" pref="127" max="-2" attributes="0"/>
-                  <Component id="jLabelTmpxASStackWordDeclaration" linkSize="1" alignment="0" min="-2" pref="127" max="-2" attributes="0"/>
-                  <Component id="jLabelASAddressDeclaration" linkSize="1" alignment="0" min="-2" pref="127" max="-2" attributes="0"/>
-                  <Component id="jLabelASLongDeclaration" linkSize="1" alignment="0" min="-2" pref="127" max="-2" attributes="0"/>
-                  <Component id="jLabelASTribyteDeclaration" linkSize="1" alignment="0" min="-2" pref="127" max="-2" attributes="0"/>
-                  <Component id="jLabelASWordSwappedDeclaration" linkSize="1" alignment="0" min="-2" pref="127" max="-2" attributes="0"/>
-                  <Component id="jLabelASWordDeclaration" linkSize="1" alignment="0" min="-2" pref="127" max="-2" attributes="0"/>
-                  <Component id="jLabelASByteDeclaration" linkSize="1" alignment="0" min="-2" pref="127" max="-2" attributes="0"/>
-                  <Component id="jLabelASLabelDeclaration" linkSize="1" alignment="0" min="-2" pref="127" max="-2" attributes="0"/>
-                  <Component id="jLabelASBlockCommentDeclaration" linkSize="1" alignment="0" min="-2" pref="127" max="-2" attributes="0"/>
-                  <Component id="jLabelASCommentDeclaration" linkSize="1" alignment="0" min="-2" pref="127" max="-2" attributes="0"/>
-                  <Component id="jLabelASOriginDeclaration" linkSize="1" alignment="0" min="-2" pref="127" max="-2" attributes="0"/>
                   <Component id="jLabelASStartingDeclaration" linkSize="1" alignment="0" min="-2" pref="127" max="-2" attributes="0"/>
+                  <Component id="jLabelASOriginDeclaration" linkSize="1" alignment="0" min="-2" pref="127" max="-2" attributes="0"/>
+                  <Component id="jLabelASCommentDeclaration" linkSize="1" alignment="0" min="-2" pref="127" max="-2" attributes="0"/>
+                  <Component id="jLabelASBlockCommentDeclaration" linkSize="1" alignment="0" min="-2" pref="127" max="-2" attributes="0"/>
+                  <Component id="jLabelASLabelDeclaration" linkSize="1" alignment="0" min="-2" pref="127" max="-2" attributes="0"/>
+                  <Component id="jLabelASByteDeclaration" linkSize="1" alignment="0" min="-2" pref="127" max="-2" attributes="0"/>
+                  <Component id="jLabelASWordDeclaration" linkSize="1" alignment="0" min="-2" pref="127" max="-2" attributes="0"/>
+                  <Component id="jLabelASWordSwappedDeclaration" linkSize="1" alignment="0" min="-2" pref="127" max="-2" attributes="0"/>
+                  <Component id="jLabelASTribyteDeclaration" linkSize="1" alignment="0" min="-2" pref="127" max="-2" attributes="0"/>
+                  <Component id="jLabelASLongDeclaration" linkSize="1" alignment="0" min="-2" pref="127" max="-2" attributes="0"/>
+                  <Component id="jLabelASAddressDeclaration" linkSize="1" alignment="0" min="-2" pref="127" max="-2" attributes="0"/>
+                  <Component id="jLabelTmpxASStackWordDeclaration" linkSize="1" alignment="0" min="-2" pref="127" max="-2" attributes="0"/>
+                  <Component id="jLabelASMonoSpriteDeclaration" linkSize="1" alignment="0" min="-2" pref="127" max="-2" attributes="0"/>
+                  <Component id="jLabelASMultiSpriteDeclaration" linkSize="1" alignment="0" min="-2" pref="127" max="-2" attributes="0"/>
+                  <Component id="jLabelASMonoCharDeclaration" alignment="0" min="-2" pref="127" max="-2" attributes="0"/>
+                  <Component id="jLabelASMultiCharDeclaration" alignment="0" min="-2" pref="127" max="-2" attributes="0"/>
+                  <Component id="jLabelASTextDeclaration" linkSize="1" alignment="0" min="-2" pref="127" max="-2" attributes="0"/>
+                  <Component id="jLabelASNumTextDeclaration" linkSize="1" alignment="0" min="-2" pref="127" max="-2" attributes="0"/>
+                  <Component id="jLabelASZeroTextDeclaration" linkSize="1" alignment="0" min="-2" pref="127" max="-2" attributes="0"/>
+                  <Component id="jLabelASHighTextDeclaration" linkSize="1" alignment="0" min="-2" pref="127" max="-2" attributes="0"/>
+                  <Component id="jLabelASShiftTextDeclaration" linkSize="1" alignment="0" min="-2" pref="127" max="-2" attributes="0"/>
+                  <Component id="jLabelASScreenTextDeclaration" linkSize="1" alignment="0" min="-2" pref="127" max="-2" attributes="0"/>
+                  <Component id="jLabelASPetasciiTextDeclaration" linkSize="1" alignment="0" min="-2" pref="127" max="-2" attributes="0"/>
               </Group>
               <EmptySpace max="-2" attributes="0"/>
               <Group type="103" groupAlignment="0" attributes="0">
@@ -57,6 +107,8 @@
                   <Component id="jRadioButtonASMacroStackWord" alignment="0" min="-2" max="-2" attributes="0"/>
                   <Component id="jRadioButtonASByteHexMonoSprite" alignment="0" min="-2" max="-2" attributes="0"/>
                   <Component id="jRadioButtonASByteHexMultiSprite" alignment="0" min="-2" max="-2" attributes="0"/>
+                  <Component id="jRadioButtonASMacroBinMonoChar" alignment="0" min="-2" max="-2" attributes="0"/>
+                  <Component id="jRadioButtonASMacroBinMultiChar" alignment="0" min="-2" max="-2" attributes="0"/>
                   <Component id="jRadioButtonASDbText" alignment="0" min="-2" max="-2" attributes="0"/>
                   <Component id="jRadioButtonASDbNumText" alignment="0" min="-2" max="-2" attributes="0"/>
                   <Component id="jRadioButtonASDbZeroText" alignment="0" min="-2" max="-2" attributes="0"/>
@@ -65,67 +117,65 @@
                   <Component id="jRadioButtonASDbScreenText" alignment="0" min="-2" max="-2" attributes="0"/>
                   <Component id="jRadioButtonASDbPetasciiText" alignment="0" min="-2" max="-2" attributes="0"/>
               </Group>
-              <EmptySpace min="-2" max="-2" attributes="0"/>
-              <Group type="103" groupAlignment="0" attributes="0">
-                  <Component id="jScrollPaneASStarting" linkSize="2" alignment="0" min="-2" pref="185" max="-2" attributes="0"/>
-                  <Component id="jScrollPaneASAsterixOrigin1" linkSize="2" alignment="0" min="-2" pref="185" max="-2" attributes="0"/>
-                  <Component id="jScrollPaneASSemicolonComment" linkSize="2" alignment="0" min="-2" pref="185" max="-2" attributes="0"/>
-                  <Component id="jScrollPaneASSemicolonBlockComment1" linkSize="2" alignment="0" min="-2" pref="185" max="-2" attributes="0"/>
-                  <Component id="jScrollPaneASDotText" linkSize="2" alignment="0" min="-2" pref="185" max="-2" attributes="0"/>
-                  <Component id="jScrollPaneASDotTextNumText" linkSize="2" alignment="0" min="-2" pref="185" max="-2" attributes="0"/>
-                  <Component id="jScrollPaneASDotNullZeroText" linkSize="2" alignment="0" min="-2" pref="185" max="-2" attributes="0"/>
-                  <Component id="jScrollPaneASDotShiftHighText" linkSize="2" alignment="0" min="-2" pref="185" max="-2" attributes="0"/>
-                  <Component id="jScrollPaneASDotShiftlShiftText" linkSize="2" alignment="0" min="-2" pref="185" max="-2" attributes="0"/>
-                  <Component id="jScrollPaneASDotScreenText" linkSize="2" alignment="0" min="-2" pref="185" max="-2" attributes="0"/>
-                  <Component id="jScrollPaneASDotPetasciiText" linkSize="2" alignment="0" min="-2" pref="185" max="-2" attributes="0"/>
-                  <Group type="102" attributes="0">
-                      <Group type="103" groupAlignment="0" attributes="0">
-                          <Component id="jScrollPaneASByte" linkSize="2" alignment="0" min="-2" pref="185" max="-2" attributes="0"/>
-                          <Component id="jScrollPaneASWord" linkSize="2" alignment="0" min="-2" pref="185" max="-2" attributes="0"/>
-                          <Component id="jScrollPaneASDotWord" linkSize="2" alignment="0" min="-2" pref="185" max="-2" attributes="0"/>
-                          <Component id="jScrollPaneASMacroWordSwapped" linkSize="2" alignment="0" min="-2" max="-2" attributes="0"/>
-                          <Component id="jScrollPaneASMacroTribyte" linkSize="2" alignment="0" min="-2" pref="185" max="-2" attributes="0"/>
-                          <Component id="jScrollPaneASMacroLong" linkSize="2" alignment="0" min="-2" pref="185" max="-2" attributes="0"/>
-                          <Component id="jScrollPaneASDotAddrAddress" linkSize="2" alignment="0" min="-2" pref="185" max="-2" attributes="0"/>
-                          <Component id="jScrollPaneASDotRtaStackWord" linkSize="2" alignment="0" min="-2" max="-2" attributes="0"/>
-                          <Component id="jScrollPaneASByteHexMonoSprite" linkSize="2" alignment="0" min="-2" pref="185" max="-2" attributes="0"/>
-                          <Component id="jScrollPaneASByteHexMultiSprite" linkSize="2" alignment="0" min="-2" pref="185" max="-2" attributes="0"/>
-                      </Group>
-                      <EmptySpace max="-2" attributes="0"/>
-                      <Group type="103" groupAlignment="0" attributes="0">
-                          <Component id="jRadioButtonASLabelNameColon" alignment="0" min="-2" max="-2" attributes="0"/>
-                          <Component id="jRadioButtonASByteBinMonoSprite" alignment="0" min="-2" max="-2" attributes="0"/>
-                          <Component id="jRadioButtonASByteBinMultiSprite" alignment="0" min="-2" max="-2" attributes="0"/>
-                      </Group>
-                      <EmptySpace min="-2" pref="6" max="-2" attributes="0"/>
-                      <Group type="103" groupAlignment="0" attributes="0">
-                          <Component id="jScrollPaneASByteBinMultiSprite" linkSize="3" alignment="0" pref="102" max="32767" attributes="0"/>
-                          <Component id="jScrollPaneASByteBinMonoSprite" linkSize="3" alignment="0" pref="102" max="32767" attributes="0"/>
-                          <Component id="jScrollPaneASLabelNameColon" linkSize="3" alignment="0" max="32767" attributes="0"/>
-                      </Group>
-                      <EmptySpace max="-2" attributes="0"/>
-                      <Group type="103" groupAlignment="0" attributes="0">
-                          <Component id="jRadioButtonASMacroHexMonoSprite" alignment="0" min="-2" max="-2" attributes="0"/>
-                          <Component id="jRadioButtonASMacroHexMultiSprite" alignment="0" min="-2" max="-2" attributes="0"/>
-                      </Group>
-                      <EmptySpace max="-2" attributes="0"/>
-                      <Group type="103" groupAlignment="0" attributes="0">
-                          <Component id="jScrollPaneASMacroHexMonoSprite" linkSize="4" min="-2" pref="102" max="-2" attributes="0"/>
-                          <Component id="jScrollPaneASMacroHexMultiSprite" linkSize="4" alignment="0" min="-2" pref="102" max="-2" attributes="0"/>
-                      </Group>
-                      <EmptySpace type="unrelated" max="-2" attributes="0"/>
-                      <Group type="103" groupAlignment="0" attributes="0">
-                          <Component id="jRadioButtonASMacroBinMultiSprite" alignment="0" min="-2" max="-2" attributes="0"/>
-                          <Component id="jRadioButtonASMacroBinMonoSprite" alignment="0" min="-2" max="-2" attributes="0"/>
-                      </Group>
-                      <EmptySpace max="-2" attributes="0"/>
-                      <Group type="103" groupAlignment="0" attributes="0">
-                          <Component id="jScrollPaneASMacroBinMultiSprite" linkSize="5" alignment="0" min="-2" pref="107" max="-2" attributes="0"/>
-                          <Component id="jScrollPaneASMacroBinMonoSprite" linkSize="5" alignment="0" min="-2" pref="107" max="-2" attributes="0"/>
-                      </Group>
-                  </Group>
+              <EmptySpace max="-2" attributes="0"/>
+              <Group type="103" groupAlignment="0" max="-2" attributes="0">
+                  <Component id="jScrollPaneASStarting" linkSize="2" alignment="0" pref="185" max="32767" attributes="0"/>
+                  <Component id="jScrollPaneASAsterixOrigin1" linkSize="2" alignment="0" pref="185" max="32767" attributes="0"/>
+                  <Component id="jScrollPaneASSemicolonComment" linkSize="2" alignment="0" pref="185" max="32767" attributes="0"/>
+                  <Component id="jScrollPaneASSemicolonBlockComment1" linkSize="2" alignment="0" pref="185" max="32767" attributes="0"/>
+                  <Component id="jScrollPaneASByte" linkSize="2" alignment="0" pref="185" max="32767" attributes="0"/>
+                  <Component id="jScrollPaneASWord" linkSize="2" alignment="0" pref="185" max="32767" attributes="0"/>
+                  <Component id="jScrollPaneASDotWord" linkSize="2" alignment="0" pref="185" max="32767" attributes="0"/>
+                  <Component id="jScrollPaneASMacroWordSwapped" linkSize="2" alignment="0" max="32767" attributes="0"/>
+                  <Component id="jScrollPaneASMacroTribyte" linkSize="2" alignment="0" pref="185" max="32767" attributes="0"/>
+                  <Component id="jScrollPaneASMacroLong" linkSize="2" alignment="0" pref="185" max="32767" attributes="0"/>
+                  <Component id="jScrollPaneASDotAddrAddress" linkSize="2" alignment="0" pref="185" max="32767" attributes="0"/>
+                  <Component id="jScrollPaneASDotRtaStackWord" linkSize="2" alignment="0" max="32767" attributes="0"/>
+                  <Component id="jScrollPaneASByteHexMonoSprite" linkSize="2" alignment="0" pref="185" max="32767" attributes="0"/>
+                  <Component id="jScrollPaneASByteHexMultiSprite" linkSize="2" alignment="0" pref="185" max="32767" attributes="0"/>
+                  <Component id="jScrollPaneASDotText" linkSize="2" alignment="0" pref="185" max="32767" attributes="0"/>
+                  <Component id="jScrollPaneASDotTextNumText" linkSize="2" alignment="0" pref="185" max="32767" attributes="0"/>
+                  <Component id="jScrollPaneASDotNullZeroText" linkSize="2" alignment="0" pref="185" max="32767" attributes="0"/>
+                  <Component id="jScrollPaneASDotShiftHighText" linkSize="2" alignment="0" pref="185" max="32767" attributes="0"/>
+                  <Component id="jScrollPaneASDotShiftlShiftText" linkSize="2" alignment="0" pref="185" max="32767" attributes="0"/>
+                  <Component id="jScrollPaneASDotScreenText" linkSize="2" alignment="0" pref="185" max="32767" attributes="0"/>
+                  <Component id="jScrollPaneASDotPetasciiText" linkSize="2" alignment="0" pref="185" max="32767" attributes="0"/>
+                  <Component id="jScrollPaneASByteHexMonoSprite1" alignment="0" max="32767" attributes="0"/>
+                  <Component id="jScrollPaneASByteHexMultiSprite1" alignment="0" max="32767" attributes="0"/>
               </Group>
-              <EmptySpace pref="42" max="32767" attributes="0"/>
+              <EmptySpace max="-2" attributes="0"/>
+              <Group type="103" groupAlignment="0" attributes="0">
+                  <Component id="jRadioButtonASLabelNameColon" alignment="0" min="-2" max="-2" attributes="0"/>
+                  <Component id="jRadioButtonASByteBinMonoSprite" alignment="0" min="-2" max="-2" attributes="0"/>
+                  <Component id="jRadioButtonASByteBinMultiSprite" alignment="0" min="-2" max="-2" attributes="0"/>
+              </Group>
+              <EmptySpace min="-2" pref="6" max="-2" attributes="0"/>
+              <Group type="103" groupAlignment="0" attributes="0">
+                  <Component id="jScrollPaneASByteBinMultiSprite" linkSize="3" alignment="0" pref="102" max="32767" attributes="0"/>
+                  <Component id="jScrollPaneASByteBinMonoSprite" linkSize="3" alignment="0" pref="102" max="32767" attributes="0"/>
+                  <Component id="jScrollPaneASLabelNameColon" linkSize="3" alignment="0" max="32767" attributes="0"/>
+              </Group>
+              <EmptySpace max="-2" attributes="0"/>
+              <Group type="103" groupAlignment="0" attributes="0">
+                  <Component id="jRadioButtonASMacroHexMonoSprite" alignment="0" min="-2" max="-2" attributes="0"/>
+                  <Component id="jRadioButtonASMacroHexMultiSprite" alignment="0" min="-2" max="-2" attributes="0"/>
+              </Group>
+              <EmptySpace max="-2" attributes="0"/>
+              <Group type="103" groupAlignment="0" attributes="0">
+                  <Component id="jScrollPaneASMacroHexMonoSprite" linkSize="4" min="-2" pref="102" max="-2" attributes="0"/>
+                  <Component id="jScrollPaneASMacroHexMultiSprite" linkSize="4" alignment="0" min="-2" pref="102" max="-2" attributes="0"/>
+              </Group>
+              <EmptySpace type="unrelated" max="-2" attributes="0"/>
+              <Group type="103" groupAlignment="0" attributes="0">
+                  <Component id="jRadioButtonASMacroBinMultiSprite" alignment="0" min="-2" max="-2" attributes="0"/>
+                  <Component id="jRadioButtonASMacroBinMonoSprite" alignment="0" min="-2" max="-2" attributes="0"/>
+              </Group>
+              <EmptySpace max="-2" attributes="0"/>
+              <Group type="103" groupAlignment="0" attributes="0">
+                  <Component id="jScrollPaneASMacroBinMultiSprite" linkSize="5" alignment="0" min="-2" pref="107" max="-2" attributes="0"/>
+                  <Component id="jScrollPaneASMacroBinMonoSprite" linkSize="5" alignment="0" min="-2" pref="107" max="-2" attributes="0"/>
+              </Group>
+              <EmptySpace max="32767" attributes="0"/>
           </Group>
       </Group>
     </DimensionLayout>
@@ -238,6 +288,18 @@
               </Group>
               <EmptySpace max="-2" attributes="0"/>
               <Group type="103" groupAlignment="2" attributes="0">
+                  <Component id="jLabelASMonoCharDeclaration" alignment="2" min="-2" max="-2" attributes="0"/>
+                  <Component id="jRadioButtonASMacroBinMonoChar" alignment="2" min="-2" max="-2" attributes="0"/>
+                  <Component id="jScrollPaneASByteHexMonoSprite1" alignment="2" min="-2" max="-2" attributes="0"/>
+              </Group>
+              <EmptySpace max="-2" attributes="0"/>
+              <Group type="103" groupAlignment="2" attributes="0">
+                  <Component id="jLabelASMultiCharDeclaration" alignment="2" min="-2" max="-2" attributes="0"/>
+                  <Component id="jRadioButtonASMacroBinMultiChar" alignment="2" min="-2" max="-2" attributes="0"/>
+                  <Component id="jScrollPaneASByteHexMultiSprite1" alignment="2" min="-2" max="-2" attributes="0"/>
+              </Group>
+              <EmptySpace max="-2" attributes="0"/>
+              <Group type="103" groupAlignment="2" attributes="0">
                   <Component id="jLabelASTextDeclaration" alignment="2" min="-2" max="-2" attributes="0"/>
                   <Component id="jRadioButtonASDbText" alignment="2" min="-2" max="-2" attributes="0"/>
                   <Component id="jScrollPaneASDotText" alignment="2" min="-2" max="-2" attributes="0"/>
@@ -278,7 +340,7 @@
                   <Component id="jRadioButtonASDbPetasciiText" alignment="2" min="-2" max="-2" attributes="0"/>
                   <Component id="jScrollPaneASDotPetasciiText" alignment="2" min="-2" max="-2" attributes="0"/>
               </Group>
-              <EmptySpace pref="39" max="32767" attributes="0"/>
+              <EmptySpace pref="14" max="32767" attributes="0"/>
           </Group>
       </Group>
     </DimensionLayout>
@@ -290,6 +352,11 @@
       </Properties>
     </Component>
     <Component class="javax.swing.JRadioButton" name="jRadioButtonASLabelName">
+      <Properties>
+        <Property name="buttonGroup" type="javax.swing.ButtonGroup" editor="org.netbeans.modules.form.RADComponent$ButtonGroupPropertyEditor">
+          <ComponentRef name="buttonGroupASLabel"/>
+        </Property>
+      </Properties>
       <Events>
         <EventHandler event="itemStateChanged" listener="java.awt.event.ItemListener" parameters="java.awt.event.ItemEvent" handler="jRadioButtonASLabelNameItemStateChanged"/>
       </Events>
@@ -321,6 +388,9 @@
     </Component>
     <Component class="javax.swing.JRadioButton" name="jRadioButtonASDbByte">
       <Properties>
+        <Property name="buttonGroup" type="javax.swing.ButtonGroup" editor="org.netbeans.modules.form.RADComponent$ButtonGroupPropertyEditor">
+          <ComponentRef name="buttonGroupASByte"/>
+        </Property>
         <Property name="selected" type="boolean" value="true"/>
       </Properties>
       <Events>
@@ -354,6 +424,9 @@
     </Component>
     <Component class="javax.swing.JRadioButton" name="jRadioButtonASDwWord">
       <Properties>
+        <Property name="buttonGroup" type="javax.swing.ButtonGroup" editor="org.netbeans.modules.form.RADComponent$ButtonGroupPropertyEditor">
+          <ComponentRef name="buttonGroupASWord"/>
+        </Property>
         <Property name="selected" type="boolean" value="true"/>
       </Properties>
       <Events>
@@ -387,6 +460,9 @@
     </Component>
     <Component class="javax.swing.JRadioButton" name="jRadioButtonASSemicolonComment">
       <Properties>
+        <Property name="buttonGroup" type="javax.swing.ButtonGroup" editor="org.netbeans.modules.form.RADComponent$ButtonGroupPropertyEditor">
+          <ComponentRef name="buttonGroupASComment"/>
+        </Property>
         <Property name="selected" type="boolean" value="true"/>
       </Properties>
       <Events>
@@ -420,6 +496,9 @@
     </Component>
     <Component class="javax.swing.JRadioButton" name="jRadioButtonASSemicolonBlockComment">
       <Properties>
+        <Property name="buttonGroup" type="javax.swing.ButtonGroup" editor="org.netbeans.modules.form.RADComponent$ButtonGroupPropertyEditor">
+          <ComponentRef name="buttonGroupASBlockComment"/>
+        </Property>
         <Property name="selected" type="boolean" value="true"/>
       </Properties>
       <Events>
@@ -453,6 +532,9 @@
     </Component>
     <Component class="javax.swing.JRadioButton" name="jRadioButtonASOrigin">
       <Properties>
+        <Property name="buttonGroup" type="javax.swing.ButtonGroup" editor="org.netbeans.modules.form.RADComponent$ButtonGroupPropertyEditor">
+          <ComponentRef name="buttonGroupASOrigin"/>
+        </Property>
         <Property name="selected" type="boolean" value="true"/>
       </Properties>
       <Events>
@@ -486,6 +568,9 @@
     </Component>
     <Component class="javax.swing.JRadioButton" name="jRadioButtonASStarting">
       <Properties>
+        <Property name="buttonGroup" type="javax.swing.ButtonGroup" editor="org.netbeans.modules.form.RADComponent$ButtonGroupPropertyEditor">
+          <ComponentRef name="buttonGroupASStarting"/>
+        </Property>
         <Property name="selected" type="boolean" value="true"/>
       </Properties>
       <Events>
@@ -523,11 +608,21 @@
       </Properties>
     </Component>
     <Component class="javax.swing.JRadioButton" name="jRadioButtonASByteHexMonoSprite">
+      <Properties>
+        <Property name="buttonGroup" type="javax.swing.ButtonGroup" editor="org.netbeans.modules.form.RADComponent$ButtonGroupPropertyEditor">
+          <ComponentRef name="buttonGroupASMonoSprite"/>
+        </Property>
+      </Properties>
       <Events>
         <EventHandler event="itemStateChanged" listener="java.awt.event.ItemListener" parameters="java.awt.event.ItemEvent" handler="jRadioButtonASByteHexMonoSpriteItemStateChanged"/>
       </Events>
     </Component>
     <Component class="javax.swing.JRadioButton" name="jRadioButtonASByteHexMultiSprite">
+      <Properties>
+        <Property name="buttonGroup" type="javax.swing.ButtonGroup" editor="org.netbeans.modules.form.RADComponent$ButtonGroupPropertyEditor">
+          <ComponentRef name="buttonGroupASMultiSprite"/>
+        </Property>
+      </Properties>
       <Events>
         <EventHandler event="itemStateChanged" listener="java.awt.event.ItemListener" parameters="java.awt.event.ItemEvent" handler="jRadioButtonASByteHexMultiSpriteItemStateChanged"/>
       </Events>
@@ -574,6 +669,9 @@
     </Container>
     <Component class="javax.swing.JRadioButton" name="jRadioButtonASByteBinMonoSprite">
       <Properties>
+        <Property name="buttonGroup" type="javax.swing.ButtonGroup" editor="org.netbeans.modules.form.RADComponent$ButtonGroupPropertyEditor">
+          <ComponentRef name="buttonGroupASMonoSprite"/>
+        </Property>
         <Property name="selected" type="boolean" value="true"/>
       </Properties>
       <Events>
@@ -582,6 +680,9 @@
     </Component>
     <Component class="javax.swing.JRadioButton" name="jRadioButtonASByteBinMultiSprite">
       <Properties>
+        <Property name="buttonGroup" type="javax.swing.ButtonGroup" editor="org.netbeans.modules.form.RADComponent$ButtonGroupPropertyEditor">
+          <ComponentRef name="buttonGroupASMultiSprite"/>
+        </Property>
         <Property name="selected" type="boolean" value="true"/>
       </Properties>
       <Events>
@@ -629,11 +730,21 @@
       </SubComponents>
     </Container>
     <Component class="javax.swing.JRadioButton" name="jRadioButtonASMacroHexMonoSprite">
+      <Properties>
+        <Property name="buttonGroup" type="javax.swing.ButtonGroup" editor="org.netbeans.modules.form.RADComponent$ButtonGroupPropertyEditor">
+          <ComponentRef name="buttonGroupASMonoSprite"/>
+        </Property>
+      </Properties>
       <Events>
         <EventHandler event="itemStateChanged" listener="java.awt.event.ItemListener" parameters="java.awt.event.ItemEvent" handler="jRadioButtonASMacroHexMonoSpriteItemStateChanged"/>
       </Events>
     </Component>
     <Component class="javax.swing.JRadioButton" name="jRadioButtonASMacroHexMultiSprite">
+      <Properties>
+        <Property name="buttonGroup" type="javax.swing.ButtonGroup" editor="org.netbeans.modules.form.RADComponent$ButtonGroupPropertyEditor">
+          <ComponentRef name="buttonGroupASMultiSprite"/>
+        </Property>
+      </Properties>
       <Events>
         <EventHandler event="itemStateChanged" listener="java.awt.event.ItemListener" parameters="java.awt.event.ItemEvent" handler="jRadioButtonASMacroHexMultiSpriteItemStateChanged"/>
       </Events>
@@ -679,11 +790,21 @@
       </SubComponents>
     </Container>
     <Component class="javax.swing.JRadioButton" name="jRadioButtonASMacroBinMonoSprite">
+      <Properties>
+        <Property name="buttonGroup" type="javax.swing.ButtonGroup" editor="org.netbeans.modules.form.RADComponent$ButtonGroupPropertyEditor">
+          <ComponentRef name="buttonGroupASMonoSprite"/>
+        </Property>
+      </Properties>
       <Events>
         <EventHandler event="itemStateChanged" listener="java.awt.event.ItemListener" parameters="java.awt.event.ItemEvent" handler="jRadioButtonASMacroBinMonoSpriteItemStateChanged"/>
       </Events>
     </Component>
     <Component class="javax.swing.JRadioButton" name="jRadioButtonASMacroBinMultiSprite">
+      <Properties>
+        <Property name="buttonGroup" type="javax.swing.ButtonGroup" editor="org.netbeans.modules.form.RADComponent$ButtonGroupPropertyEditor">
+          <ComponentRef name="buttonGroupASMultiSprite"/>
+        </Property>
+      </Properties>
       <Events>
         <EventHandler event="itemStateChanged" listener="java.awt.event.ItemListener" parameters="java.awt.event.ItemEvent" handler="jRadioButtonASMacroBinMultiSpriteItemStateChanged"/>
       </Events>
@@ -735,6 +856,9 @@
     </Component>
     <Component class="javax.swing.JRadioButton" name="jRadioButtonASMacroTribyte">
       <Properties>
+        <Property name="buttonGroup" type="javax.swing.ButtonGroup" editor="org.netbeans.modules.form.RADComponent$ButtonGroupPropertyEditor">
+          <ComponentRef name="buttonGroupASTribyte"/>
+        </Property>
         <Property name="selected" type="boolean" value="true"/>
       </Properties>
       <Events>
@@ -768,6 +892,9 @@
     </Component>
     <Component class="javax.swing.JRadioButton" name="jRadioButtonASDdLong">
       <Properties>
+        <Property name="buttonGroup" type="javax.swing.ButtonGroup" editor="org.netbeans.modules.form.RADComponent$ButtonGroupPropertyEditor">
+          <ComponentRef name="buttonGroupASLong"/>
+        </Property>
         <Property name="selected" type="boolean" value="true"/>
       </Properties>
       <Events>
@@ -801,6 +928,9 @@
     </Component>
     <Component class="javax.swing.JRadioButton" name="jRadioButtonASMacroWordSwapped">
       <Properties>
+        <Property name="buttonGroup" type="javax.swing.ButtonGroup" editor="org.netbeans.modules.form.RADComponent$ButtonGroupPropertyEditor">
+          <ComponentRef name="buttonGroupASWordSwapped"/>
+        </Property>
         <Property name="selected" type="boolean" value="true"/>
       </Properties>
       <Events>
@@ -834,6 +964,9 @@
     </Component>
     <Component class="javax.swing.JRadioButton" name="jRadioButtonASDbText">
       <Properties>
+        <Property name="buttonGroup" type="javax.swing.ButtonGroup" editor="org.netbeans.modules.form.RADComponent$ButtonGroupPropertyEditor">
+          <ComponentRef name="buttonGroupASText"/>
+        </Property>
         <Property name="selected" type="boolean" value="true"/>
       </Properties>
       <Events>
@@ -867,6 +1000,9 @@
     </Component>
     <Component class="javax.swing.JRadioButton" name="jRadioButtonASDbNumText">
       <Properties>
+        <Property name="buttonGroup" type="javax.swing.ButtonGroup" editor="org.netbeans.modules.form.RADComponent$ButtonGroupPropertyEditor">
+          <ComponentRef name="buttonGroupASNumText"/>
+        </Property>
         <Property name="selected" type="boolean" value="true"/>
       </Properties>
       <Events>
@@ -903,6 +1039,9 @@
     </Component>
     <Component class="javax.swing.JRadioButton" name="jRadioButtonASDbZeroText">
       <Properties>
+        <Property name="buttonGroup" type="javax.swing.ButtonGroup" editor="org.netbeans.modules.form.RADComponent$ButtonGroupPropertyEditor">
+          <ComponentRef name="buttonGroupASZeroText"/>
+        </Property>
         <Property name="selected" type="boolean" value="true"/>
       </Properties>
       <Events>
@@ -936,6 +1075,9 @@
     </Component>
     <Component class="javax.swing.JRadioButton" name="jRadioButtonASDwAddress">
       <Properties>
+        <Property name="buttonGroup" type="javax.swing.ButtonGroup" editor="org.netbeans.modules.form.RADComponent$ButtonGroupPropertyEditor">
+          <ComponentRef name="buttonGroupASAddress"/>
+        </Property>
         <Property name="selected" type="boolean" value="true"/>
       </Properties>
       <Events>
@@ -969,6 +1111,9 @@
     </Component>
     <Component class="javax.swing.JRadioButton" name="jRadioButtonASMacroStackWord">
       <Properties>
+        <Property name="buttonGroup" type="javax.swing.ButtonGroup" editor="org.netbeans.modules.form.RADComponent$ButtonGroupPropertyEditor">
+          <ComponentRef name="buttonGroupASStackWord"/>
+        </Property>
         <Property name="selected" type="boolean" value="true"/>
       </Properties>
       <Events>
@@ -1002,6 +1147,9 @@
     </Component>
     <Component class="javax.swing.JRadioButton" name="jRadioButtonASDbHighText">
       <Properties>
+        <Property name="buttonGroup" type="javax.swing.ButtonGroup" editor="org.netbeans.modules.form.RADComponent$ButtonGroupPropertyEditor">
+          <ComponentRef name="buttonGroupASHighText"/>
+        </Property>
         <Property name="selected" type="boolean" value="true"/>
       </Properties>
       <Events>
@@ -1038,6 +1186,9 @@
     </Component>
     <Component class="javax.swing.JRadioButton" name="jRadioButtonASDbShiftText">
       <Properties>
+        <Property name="buttonGroup" type="javax.swing.ButtonGroup" editor="org.netbeans.modules.form.RADComponent$ButtonGroupPropertyEditor">
+          <ComponentRef name="buttonGroupASShiftText"/>
+        </Property>
         <Property name="selected" type="boolean" value="true"/>
       </Properties>
       <Events>
@@ -1074,6 +1225,9 @@
     </Component>
     <Component class="javax.swing.JRadioButton" name="jRadioButtonASDbScreenText">
       <Properties>
+        <Property name="buttonGroup" type="javax.swing.ButtonGroup" editor="org.netbeans.modules.form.RADComponent$ButtonGroupPropertyEditor">
+          <ComponentRef name="buttonGroupASScreenText"/>
+        </Property>
         <Property name="selected" type="boolean" value="true"/>
       </Properties>
       <Events>
@@ -1107,6 +1261,9 @@
     </Component>
     <Component class="javax.swing.JRadioButton" name="jRadioButtonASDbPetasciiText">
       <Properties>
+        <Property name="buttonGroup" type="javax.swing.ButtonGroup" editor="org.netbeans.modules.form.RADComponent$ButtonGroupPropertyEditor">
+          <ComponentRef name="buttonGroupASPetasciiText"/>
+        </Property>
         <Property name="selected" type="boolean" value="true"/>
       </Properties>
       <Events>
@@ -1135,6 +1292,9 @@
     </Container>
     <Component class="javax.swing.JRadioButton" name="jRadioButtonASLabelNameColon">
       <Properties>
+        <Property name="buttonGroup" type="javax.swing.ButtonGroup" editor="org.netbeans.modules.form.RADComponent$ButtonGroupPropertyEditor">
+          <ComponentRef name="buttonGroupASLabel"/>
+        </Property>
         <Property name="selected" type="boolean" value="true"/>
       </Properties>
       <Events>
@@ -1161,5 +1321,77 @@
         </Component>
       </SubComponents>
     </Container>
+    <Component class="javax.swing.JLabel" name="jLabelASMultiCharDeclaration">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Multicolor char:"/>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JRadioButton" name="jRadioButtonASMacroBinMultiChar">
+      <Properties>
+        <Property name="buttonGroup" type="javax.swing.ButtonGroup" editor="org.netbeans.modules.form.RADComponent$ButtonGroupPropertyEditor">
+          <ComponentRef name="buttonGroupASMultiChar"/>
+        </Property>
+        <Property name="selected" type="boolean" value="true"/>
+      </Properties>
+      <Events>
+        <EventHandler event="itemStateChanged" listener="java.awt.event.ItemListener" parameters="java.awt.event.ItemEvent" handler="jRadioButtonASMacroBinMultiCharItemStateChanged"/>
+      </Events>
+    </Component>
+    <Container class="javax.swing.JScrollPane" name="jScrollPaneASByteHexMultiSprite1">
+      <Properties>
+        <Property name="horizontalScrollBarPolicy" type="int" value="31"/>
+        <Property name="verticalScrollBarPolicy" type="int" value="21"/>
+      </Properties>
+      <AuxValues>
+        <AuxValue name="autoScrollPane" type="java.lang.Boolean" value="true"/>
+      </AuxValues>
+
+      <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
+      <SubComponents>
+        <Component class="javax.swing.JTextPane" name="TmpxPaneASMacroBinMultiChar">
+          <Properties>
+            <Property name="editable" type="boolean" value="false"/>
+            <Property name="contentType" type="java.lang.String" value="text/html" noResource="true"/>
+            <Property name="text" type="java.lang.String" value="&lt;html&gt;&#xa;  &lt;head&gt;&#xa;&#xa;  &lt;/head&gt;&#xa;  &lt;body&gt;&#xa;    &lt;p style=&quot;margin-top: 0&quot;&gt;&#xa;      &lt;b&gt;[.mac] &lt;/b&gt; &lt;font color=&apos;red&apos;&gt;%b..&lt;/font&gt;&lt;br&gt;&#xa;&#xa;    &lt;/p&gt;&#xa;  &lt;/body&gt;&#xa;&lt;/html&gt;&#xa;"/>
+          </Properties>
+        </Component>
+      </SubComponents>
+    </Container>
+    <Container class="javax.swing.JScrollPane" name="jScrollPaneASByteHexMonoSprite1">
+      <Properties>
+        <Property name="horizontalScrollBarPolicy" type="int" value="31"/>
+        <Property name="verticalScrollBarPolicy" type="int" value="21"/>
+      </Properties>
+      <AuxValues>
+        <AuxValue name="autoScrollPane" type="java.lang.Boolean" value="true"/>
+      </AuxValues>
+
+      <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
+      <SubComponents>
+        <Component class="javax.swing.JTextPane" name="jTextPaneASMacroBinMonoChar">
+          <Properties>
+            <Property name="editable" type="boolean" value="false"/>
+            <Property name="contentType" type="java.lang.String" value="text/html" noResource="true"/>
+            <Property name="text" type="java.lang.String" value="&lt;html&gt;&#xa;  &lt;head&gt;&#xa;&#xa;  &lt;/head&gt;&#xa;  &lt;body&gt;&#xa;    &lt;p style=&quot;margin-top: 0&quot;&gt;&#xa;      &lt;b&gt;[.mac] &lt;/b&gt; &lt;font color=&apos;red&apos;&gt;%b..&lt;/font&gt;&lt;br&gt;&#xa;&#xa;    &lt;/p&gt;&#xa;  &lt;/body&gt;&#xa;&lt;/html&gt;&#xa;"/>
+          </Properties>
+        </Component>
+      </SubComponents>
+    </Container>
+    <Component class="javax.swing.JRadioButton" name="jRadioButtonASMacroBinMonoChar">
+      <Properties>
+        <Property name="buttonGroup" type="javax.swing.ButtonGroup" editor="org.netbeans.modules.form.RADComponent$ButtonGroupPropertyEditor">
+          <ComponentRef name="buttonGroupASMonoChar"/>
+        </Property>
+        <Property name="selected" type="boolean" value="true"/>
+      </Properties>
+      <Events>
+        <EventHandler event="itemStateChanged" listener="java.awt.event.ItemListener" parameters="java.awt.event.ItemEvent" handler="jRadioButtonASMacroBinMonoCharItemStateChanged"/>
+      </Events>
+    </Component>
+    <Component class="javax.swing.JLabel" name="jLabelASMonoCharDeclaration">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Monocolor char:"/>
+      </Properties>
+    </Component>
   </SubComponents>
 </Form>

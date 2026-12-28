@@ -3640,8 +3640,10 @@ public class Assembler {
      MACRO3_BIN,    // [.macro] %b..  (CA65)
      MACRO4_HEX, 
      MACRO4_BIN,    // [.macro] %b..  (TMPx) 
-     MACRO5_HEX, MACRO5_BIN,
-     MACRO6_HEX, MACRO6_BIN;
+     MACRO5_HEX, 
+     MACRO5_BIN,    // [.macro] %b..  (Glass)
+     MACRO6_HEX, 
+     MACRO6_BIN;    // [.macro] %b..  (AS)
      @Override
      public void flush(StringBuilder str) {
         if (list.isEmpty()) return;
@@ -3759,9 +3761,9 @@ public class Assembler {
      MACRO4_HEX, 
      MACRO4_BIN,    // [.macro] %b..  (TMPx) 
      MACRO5_HEX, 
-     MACRO5_BIN,
+     MACRO5_BIN,    // [.macro] %b..  (Glass)
      MACRO6_HEX, 
-     MACRO6_BIN;
+     MACRO6_BIN;    // [.macro] %b..  (AS)
      @Override
      public void flush(StringBuilder str) {
         if (list.isEmpty()) return;
