@@ -82,6 +82,8 @@ public class JTass64Panel extends javax.swing.JPanel {
     buttonGroupTass64ShiftText = new javax.swing.ButtonGroup();
     buttonGroupTass64ScreenCode = new javax.swing.ButtonGroup();
     buttonGroupTass64PetasciiText = new javax.swing.ButtonGroup();
+    buttonGroupTass64MultiChar = new javax.swing.ButtonGroup();
+    buttonGroupTass64MonoChar = new javax.swing.ButtonGroup();
     jLabelTass64StartingDeclaration = new javax.swing.JLabel();
     jRadioButtonTass64DotCpuAStarting = new javax.swing.JRadioButton();
     jScrollPaneDasmTass64DotCpuAStarting = new javax.swing.JScrollPane();
@@ -214,6 +216,14 @@ public class JTass64Panel extends javax.swing.JPanel {
     jRadioButtonTass64DotTextPetasciiText = new javax.swing.JRadioButton();
     jScrollPaneTass64DotTextPetasciiText = new javax.swing.JScrollPane();
     jTextPaneTass64DotTextPetasciiText = new javax.swing.JTextPane();
+    jLabelTass64MonoCharDeclaration = new javax.swing.JLabel();
+    jLabelTass64MultiCharDeclaration = new javax.swing.JLabel();
+    jRadioButtonTass64MacroBinMultiChar = new javax.swing.JRadioButton();
+    jRadioButtonTass64MacroBinMonoChar = new javax.swing.JRadioButton();
+    jScrollPaneTass64ByteHexMonoSprite1 = new javax.swing.JScrollPane();
+    jTextPaneTass64MacroBinMonoChar = new javax.swing.JTextPane();
+    jScrollPaneTass64ByteHexMultiSprite1 = new javax.swing.JScrollPane();
+    TmpxPaneTass64MacroBinMultiChar = new javax.swing.JTextPane();
 
     jLabelTass64StartingDeclaration.setText("Starting:");
 
@@ -815,7 +825,7 @@ public class JTass64Panel extends javax.swing.JPanel {
     jTextPaneTass64DotTextScreenText.setText("<html>\n  <head>\n\n  </head>\n  <body>\n    <p style=\"margin-top: 0\">\n      <b>.text</b> <font color='red'>\"xxx\"</font><br>\n    </p>\n  </body>\n</html>\n");
     jScrollPaneTass64DotTextScreenText.setViewportView(jTextPaneTass64DotTextScreenText);
 
-    jLabelTass65PetasciiTextDeclaration.setText("Text to petscii code:");
+    jLabelTass65PetasciiTextDeclaration.setText("Text to petascii code:");
 
     buttonGroupTass64PetasciiText.add(jRadioButtonTass64DotTextPetasciiText);
     jRadioButtonTass64DotTextPetasciiText.setSelected(true);
@@ -833,6 +843,42 @@ public class JTass64Panel extends javax.swing.JPanel {
     jTextPaneTass64DotTextPetasciiText.setText("<html>\n  <head>\n\n  </head>\n  <body>\n    <p style=\"margin-top: 0\">\n      <b>.text</b> <font color='red'>\"xxx\"</font><br>\n    </p>\n  </body>\n</html>\n");
     jScrollPaneTass64DotTextPetasciiText.setViewportView(jTextPaneTass64DotTextPetasciiText);
 
+    jLabelTass64MonoCharDeclaration.setText("Monocolor char:");
+
+    jLabelTass64MultiCharDeclaration.setText("Multicolor char:");
+
+    buttonGroupTass64MultiChar.add(jRadioButtonTass64MacroBinMultiChar);
+    jRadioButtonTass64MacroBinMultiChar.setSelected(true);
+    jRadioButtonTass64MacroBinMultiChar.addItemListener(new java.awt.event.ItemListener() {
+      public void itemStateChanged(java.awt.event.ItemEvent evt) {
+        jRadioButtonTass64MacroBinMultiCharItemStateChanged(evt);
+      }
+    });
+
+    buttonGroupTass64MonoChar.add(jRadioButtonTass64MacroBinMonoChar);
+    jRadioButtonTass64MacroBinMonoChar.setSelected(true);
+    jRadioButtonTass64MacroBinMonoChar.addItemListener(new java.awt.event.ItemListener() {
+      public void itemStateChanged(java.awt.event.ItemEvent evt) {
+        jRadioButtonTass64MacroBinMonoCharItemStateChanged(evt);
+      }
+    });
+
+    jScrollPaneTass64ByteHexMonoSprite1.setHorizontalScrollBarPolicy(javax.swing.ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
+    jScrollPaneTass64ByteHexMonoSprite1.setVerticalScrollBarPolicy(javax.swing.ScrollPaneConstants.VERTICAL_SCROLLBAR_NEVER);
+
+    jTextPaneTass64MacroBinMonoChar.setEditable(false);
+    jTextPaneTass64MacroBinMonoChar.setContentType("text/html"); // NOI18N
+    jTextPaneTass64MacroBinMonoChar.setText("<html>\n  <head>\n\n  </head>\n  <body>\n    <p style=\"margin-top: 0\">\n      <b>[.mac] </b> <font color='red'>%b..</font><br>\n\n    </p>\n  </body>\n</html>\n");
+    jScrollPaneTass64ByteHexMonoSprite1.setViewportView(jTextPaneTass64MacroBinMonoChar);
+
+    jScrollPaneTass64ByteHexMultiSprite1.setHorizontalScrollBarPolicy(javax.swing.ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
+    jScrollPaneTass64ByteHexMultiSprite1.setVerticalScrollBarPolicy(javax.swing.ScrollPaneConstants.VERTICAL_SCROLLBAR_NEVER);
+
+    TmpxPaneTass64MacroBinMultiChar.setEditable(false);
+    TmpxPaneTass64MacroBinMultiChar.setContentType("text/html"); // NOI18N
+    TmpxPaneTass64MacroBinMultiChar.setText("<html>\n  <head>\n\n  </head>\n  <body>\n    <p style=\"margin-top: 0\">\n      <b>[.mac] </b> <font color='red'>%b..</font><br>\n\n    </p>\n  </body>\n</html>\n");
+    jScrollPaneTass64ByteHexMultiSprite1.setViewportView(TmpxPaneTass64MacroBinMultiChar);
+
     javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
     this.setLayout(layout);
     layout.setHorizontalGroup(
@@ -840,120 +886,146 @@ public class JTass64Panel extends javax.swing.JPanel {
       .addGroup(layout.createSequentialGroup()
         .addContainerGap()
         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-          .addComponent(jLabelTass64StartingDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 129, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jLabelTass64OriginDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 129, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jLabelTass64CommentDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 129, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jLabelTass64BlockCommentDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 129, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jLabelTass64LabelDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 129, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jLabelTass64ByteDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 129, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jLabelTass64WordDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 129, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jLabelTass65WordSwappedDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 129, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jLabelTass64TribyteDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 129, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jLabelTass64LongDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 129, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jLabelTass64AddressDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 129, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jLabelTass64StackWordDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 129, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jLabelTass64MonoSpriteDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 129, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jLabelTass64MultiSpriteDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 129, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jLabelTass65TextDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 129, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jLabelTass64NumTextDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 129, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jLabelTass64ZeroTextDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 129, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jLabelTass64HighTextDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 129, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jLabelTass64ShiftTextDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 129, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jLabelTass65ScreenTextDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 129, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jLabelTass65PetasciiTextDeclaration))
-        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-          .addComponent(jRadioButtonTass64DotText)
-          .addComponent(jRadioButtonTass64DotPTextNumText)
-          .addComponent(jRadioButtonTass64DotNullZeroText)
-          .addComponent(jRadioButtonTass64DotShiftHighText)
-          .addComponent(jRadioButtonTass64DotShiftlShiftText)
-          .addComponent(jRadioButtonTass64DotTextScreenText)
-          .addComponent(jRadioButtonTass64DotTextPetasciiText)
-          .addComponent(jRadioButtonTass64ByteHexMultiSprite)
-          .addComponent(jRadioButtonTass64ByteHexMonoSprite)
-          .addComponent(jRadioButtonTass64DotRtaStackWord)
-          .addComponent(jRadioButtonTass64DotAddrAddress)
-          .addComponent(jRadioButtonTass64DotDwordLong)
-          .addComponent(jRadioButtonTass64DotLongTribyte)
-          .addComponent(jRadioButtonTass64MacroWordSwapped)
-          .addComponent(jRadioButtonTass64DotWord)
-          .addComponent(jRadioButtonTass64DotByte)
-          .addComponent(jRadioButtonTass64LabelNameColon)
-          .addComponent(jRadioButtonTass64SemicolonBlockComment)
-          .addComponent(jRadioButtonTass64SemicolonComment)
-          .addComponent(jRadioButtonTass64AsterixOrigin)
-          .addComponent(jRadioButtonTass64DotCpuAStarting))
-        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-          .addComponent(jScrollPaneDasmTass64DotCpuAStarting, javax.swing.GroupLayout.PREFERRED_SIZE, 143, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jScrollPaneTass64ASterixOrigin, javax.swing.GroupLayout.PREFERRED_SIZE, 143, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jScrollPaneTass64SemicolonComment, javax.swing.GroupLayout.PREFERRED_SIZE, 143, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jScrollPaneTass64SemicolonBlockComment, javax.swing.GroupLayout.PREFERRED_SIZE, 143, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jScrollPaneTass64LabelName, javax.swing.GroupLayout.PREFERRED_SIZE, 143, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jScrollPaneTass64DotByte, javax.swing.GroupLayout.PREFERRED_SIZE, 143, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jScrollPaneTass64DotWord, javax.swing.GroupLayout.PREFERRED_SIZE, 143, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jScrollPaneTass64MacroWordSwapped, javax.swing.GroupLayout.PREFERRED_SIZE, 143, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jScrollPaneTass64DotLongTribyte, javax.swing.GroupLayout.PREFERRED_SIZE, 143, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jScrollPaneTass64DotDwordLong, javax.swing.GroupLayout.PREFERRED_SIZE, 143, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jScrollPaneTass64DotAddrAddress, javax.swing.GroupLayout.PREFERRED_SIZE, 143, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jScrollPaneTass64DotRtaStackWord, javax.swing.GroupLayout.PREFERRED_SIZE, 143, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jScrollPaneTass64ByteHexMonoSprite, javax.swing.GroupLayout.PREFERRED_SIZE, 143, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jScrollPaneTass64ByteHexMultiSprite, javax.swing.GroupLayout.PREFERRED_SIZE, 143, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jScrollPaneTass64DotText, javax.swing.GroupLayout.PREFERRED_SIZE, 143, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jScrollPaneTass64DotPTextNumText, javax.swing.GroupLayout.PREFERRED_SIZE, 143, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jScrollPaneTass64DotNullZeroText, javax.swing.GroupLayout.PREFERRED_SIZE, 143, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jScrollPaneTass64DotShiftHighText, javax.swing.GroupLayout.PREFERRED_SIZE, 143, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jScrollPaneTass64DotShiftlShiftText, javax.swing.GroupLayout.PREFERRED_SIZE, 143, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jScrollPaneTass64DotTextScreenText, javax.swing.GroupLayout.PREFERRED_SIZE, 143, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jScrollPaneTass64DotTextPetasciiText, javax.swing.GroupLayout.PREFERRED_SIZE, 143, javax.swing.GroupLayout.PREFERRED_SIZE))
-        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-          .addComponent(jRadioButtontass64DotIfFiBlockComment)
-          .addComponent(jRadioButtonTass64DotCharByte)
-          .addComponent(jRadioButtonTass64DotSintWord)
-          .addComponent(jRadioButtonTass64DotLintTribyte)
-          .addComponent(jRadioButtonTass64DotDlintLong)
-          .addComponent(jRadioButtonTass64ByteBinMonoSprite)
-          .addComponent(jRadioButtonTass64ByteBinMultiSprite)
-          .addComponent(jRadioButtonTass64DotTextPNumText)
-          .addComponent(jRadioButtonTass64DotTextNZeroText)
-          .addComponent(jRadioButtonTass64DotTextSHighText)
-          .addComponent(jRadioButtonTass64DotTextLShiftText))
-        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-          .addComponent(jScrollPaneTass64DotIfFiBlockComment, javax.swing.GroupLayout.PREFERRED_SIZE, 114, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jScrollPaneTass64DotCharByte, javax.swing.GroupLayout.PREFERRED_SIZE, 114, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jScrollPaneTass64DotSintWord, javax.swing.GroupLayout.PREFERRED_SIZE, 114, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jScrollPaneTass64DotLintTribyte, javax.swing.GroupLayout.PREFERRED_SIZE, 114, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jScrollPaneTass64DotDlintLong, javax.swing.GroupLayout.PREFERRED_SIZE, 114, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jScrollPaneTass64ByteBinMonoSprite, javax.swing.GroupLayout.PREFERRED_SIZE, 114, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jScrollPaneTass64ByteBinMultiSprite, javax.swing.GroupLayout.PREFERRED_SIZE, 114, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jScrollPaneTass64DotTextPNumChar, javax.swing.GroupLayout.PREFERRED_SIZE, 114, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jScrollPaneTass64DotTextNZeroText, javax.swing.GroupLayout.PREFERRED_SIZE, 114, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jScrollPaneTass64DotTextSHighText, javax.swing.GroupLayout.PREFERRED_SIZE, 114, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jScrollPaneTass64DotTextLShiftText, javax.swing.GroupLayout.PREFERRED_SIZE, 114, javax.swing.GroupLayout.PREFERRED_SIZE))
-        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-          .addComponent(jRadioButtonTass64DotCommentBlockComment)
-          .addComponent(jRadioButtonTass64MacroHexMultiSprite)
-          .addComponent(jRadioButtonTass64MacroHexMonoSprite))
-        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
           .addGroup(layout.createSequentialGroup()
             .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-              .addComponent(jScrollPaneTass64MacroHexMonoSprite, javax.swing.GroupLayout.PREFERRED_SIZE, 105, javax.swing.GroupLayout.PREFERRED_SIZE)
-              .addComponent(jScrollPaneTass64MacroHexMultiSprite))
-            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-              .addComponent(jRadioButtonTass64MacroBinMultiSprite)
-              .addComponent(jRadioButtonTass64MacroBinMonoSprite))
+              .addGroup(layout.createSequentialGroup()
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                  .addComponent(jLabelTass64StartingDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 129, javax.swing.GroupLayout.PREFERRED_SIZE)
+                  .addComponent(jLabelTass64OriginDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 129, javax.swing.GroupLayout.PREFERRED_SIZE)
+                  .addComponent(jLabelTass64CommentDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 129, javax.swing.GroupLayout.PREFERRED_SIZE)
+                  .addComponent(jLabelTass64BlockCommentDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 129, javax.swing.GroupLayout.PREFERRED_SIZE)
+                  .addComponent(jLabelTass64LabelDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 129, javax.swing.GroupLayout.PREFERRED_SIZE)
+                  .addComponent(jLabelTass64ByteDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 129, javax.swing.GroupLayout.PREFERRED_SIZE)
+                  .addComponent(jLabelTass64WordDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 129, javax.swing.GroupLayout.PREFERRED_SIZE)
+                  .addComponent(jLabelTass65WordSwappedDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 129, javax.swing.GroupLayout.PREFERRED_SIZE)
+                  .addComponent(jLabelTass64TribyteDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 129, javax.swing.GroupLayout.PREFERRED_SIZE)
+                  .addComponent(jLabelTass64LongDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 129, javax.swing.GroupLayout.PREFERRED_SIZE)
+                  .addComponent(jLabelTass64AddressDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 129, javax.swing.GroupLayout.PREFERRED_SIZE)
+                  .addComponent(jLabelTass64StackWordDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 129, javax.swing.GroupLayout.PREFERRED_SIZE)
+                  .addComponent(jLabelTass64MonoSpriteDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 129, javax.swing.GroupLayout.PREFERRED_SIZE)
+                  .addComponent(jLabelTass64MultiSpriteDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 129, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                  .addComponent(jRadioButtonTass64ByteHexMultiSprite)
+                  .addComponent(jRadioButtonTass64ByteHexMonoSprite)
+                  .addComponent(jRadioButtonTass64DotRtaStackWord)
+                  .addComponent(jRadioButtonTass64DotAddrAddress)
+                  .addComponent(jRadioButtonTass64DotDwordLong)
+                  .addComponent(jRadioButtonTass64DotLongTribyte)
+                  .addComponent(jRadioButtonTass64MacroWordSwapped)
+                  .addComponent(jRadioButtonTass64DotWord)
+                  .addComponent(jRadioButtonTass64DotByte)
+                  .addComponent(jRadioButtonTass64LabelNameColon)
+                  .addComponent(jRadioButtonTass64SemicolonBlockComment)
+                  .addComponent(jRadioButtonTass64SemicolonComment)
+                  .addComponent(jRadioButtonTass64AsterixOrigin)
+                  .addComponent(jRadioButtonTass64DotCpuAStarting))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                  .addComponent(jScrollPaneDasmTass64DotCpuAStarting, javax.swing.GroupLayout.PREFERRED_SIZE, 143, javax.swing.GroupLayout.PREFERRED_SIZE)
+                  .addComponent(jScrollPaneTass64ASterixOrigin, javax.swing.GroupLayout.PREFERRED_SIZE, 143, javax.swing.GroupLayout.PREFERRED_SIZE)
+                  .addComponent(jScrollPaneTass64SemicolonComment, javax.swing.GroupLayout.PREFERRED_SIZE, 143, javax.swing.GroupLayout.PREFERRED_SIZE)
+                  .addComponent(jScrollPaneTass64SemicolonBlockComment, javax.swing.GroupLayout.PREFERRED_SIZE, 143, javax.swing.GroupLayout.PREFERRED_SIZE)
+                  .addComponent(jScrollPaneTass64LabelName, javax.swing.GroupLayout.PREFERRED_SIZE, 143, javax.swing.GroupLayout.PREFERRED_SIZE)
+                  .addComponent(jScrollPaneTass64DotByte, javax.swing.GroupLayout.PREFERRED_SIZE, 143, javax.swing.GroupLayout.PREFERRED_SIZE)
+                  .addComponent(jScrollPaneTass64DotWord, javax.swing.GroupLayout.PREFERRED_SIZE, 143, javax.swing.GroupLayout.PREFERRED_SIZE)
+                  .addComponent(jScrollPaneTass64MacroWordSwapped, javax.swing.GroupLayout.PREFERRED_SIZE, 143, javax.swing.GroupLayout.PREFERRED_SIZE)
+                  .addComponent(jScrollPaneTass64DotLongTribyte, javax.swing.GroupLayout.PREFERRED_SIZE, 143, javax.swing.GroupLayout.PREFERRED_SIZE)
+                  .addComponent(jScrollPaneTass64DotDwordLong, javax.swing.GroupLayout.PREFERRED_SIZE, 143, javax.swing.GroupLayout.PREFERRED_SIZE)
+                  .addComponent(jScrollPaneTass64DotAddrAddress, javax.swing.GroupLayout.PREFERRED_SIZE, 143, javax.swing.GroupLayout.PREFERRED_SIZE)
+                  .addComponent(jScrollPaneTass64DotRtaStackWord, javax.swing.GroupLayout.PREFERRED_SIZE, 143, javax.swing.GroupLayout.PREFERRED_SIZE)
+                  .addComponent(jScrollPaneTass64ByteHexMonoSprite, javax.swing.GroupLayout.PREFERRED_SIZE, 143, javax.swing.GroupLayout.PREFERRED_SIZE)
+                  .addComponent(jScrollPaneTass64ByteHexMultiSprite, javax.swing.GroupLayout.PREFERRED_SIZE, 143, javax.swing.GroupLayout.PREFERRED_SIZE)))
+              .addGroup(layout.createSequentialGroup()
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                  .addComponent(jLabelTass64MonoCharDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 129, javax.swing.GroupLayout.PREFERRED_SIZE)
+                  .addComponent(jLabelTass64MultiCharDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 129, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                  .addComponent(jRadioButtonTass64MacroBinMultiChar)
+                  .addComponent(jRadioButtonTass64MacroBinMonoChar))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                  .addComponent(jScrollPaneTass64ByteHexMonoSprite1, javax.swing.GroupLayout.PREFERRED_SIZE, 143, javax.swing.GroupLayout.PREFERRED_SIZE)
+                  .addComponent(jScrollPaneTass64ByteHexMultiSprite1, javax.swing.GroupLayout.PREFERRED_SIZE, 143, javax.swing.GroupLayout.PREFERRED_SIZE))))
             .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
             .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-              .addComponent(jScrollPaneTass64MacroBinMonoSprite)
-              .addComponent(jScrollPaneTass64MacroBinMultiSprite, javax.swing.GroupLayout.PREFERRED_SIZE, 106, javax.swing.GroupLayout.PREFERRED_SIZE)))
-          .addComponent(jScrollPaneTass64DotComment, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE))
-        .addContainerGap(50, Short.MAX_VALUE))
+              .addComponent(jRadioButtontass64DotIfFiBlockComment)
+              .addComponent(jRadioButtonTass64DotCharByte)
+              .addComponent(jRadioButtonTass64DotSintWord)
+              .addComponent(jRadioButtonTass64DotLintTribyte)
+              .addComponent(jRadioButtonTass64DotDlintLong)
+              .addComponent(jRadioButtonTass64ByteBinMonoSprite)
+              .addComponent(jRadioButtonTass64ByteBinMultiSprite))
+            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+              .addComponent(jScrollPaneTass64DotIfFiBlockComment, javax.swing.GroupLayout.PREFERRED_SIZE, 114, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(jScrollPaneTass64DotCharByte, javax.swing.GroupLayout.PREFERRED_SIZE, 114, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(jScrollPaneTass64DotSintWord, javax.swing.GroupLayout.PREFERRED_SIZE, 114, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(jScrollPaneTass64DotLintTribyte, javax.swing.GroupLayout.PREFERRED_SIZE, 114, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(jScrollPaneTass64DotDlintLong, javax.swing.GroupLayout.PREFERRED_SIZE, 114, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(jScrollPaneTass64ByteBinMonoSprite, javax.swing.GroupLayout.PREFERRED_SIZE, 114, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(jScrollPaneTass64ByteBinMultiSprite, javax.swing.GroupLayout.PREFERRED_SIZE, 114, javax.swing.GroupLayout.PREFERRED_SIZE))
+            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+              .addComponent(jRadioButtonTass64DotCommentBlockComment)
+              .addComponent(jRadioButtonTass64MacroHexMultiSprite)
+              .addComponent(jRadioButtonTass64MacroHexMonoSprite))
+            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+              .addGroup(layout.createSequentialGroup()
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                  .addComponent(jScrollPaneTass64MacroHexMonoSprite, javax.swing.GroupLayout.PREFERRED_SIZE, 105, javax.swing.GroupLayout.PREFERRED_SIZE)
+                  .addComponent(jScrollPaneTass64MacroHexMultiSprite))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                  .addComponent(jRadioButtonTass64MacroBinMultiSprite)
+                  .addComponent(jRadioButtonTass64MacroBinMonoSprite))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                  .addComponent(jScrollPaneTass64MacroBinMonoSprite)
+                  .addComponent(jScrollPaneTass64MacroBinMultiSprite, javax.swing.GroupLayout.PREFERRED_SIZE, 106, javax.swing.GroupLayout.PREFERRED_SIZE)))
+              .addComponent(jScrollPaneTass64DotComment, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)))
+          .addGroup(layout.createSequentialGroup()
+            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+              .addComponent(jLabelTass65TextDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 129, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(jLabelTass64NumTextDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 129, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(jLabelTass64ZeroTextDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 129, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(jLabelTass64HighTextDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 129, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(jLabelTass64ShiftTextDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 129, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(jLabelTass65ScreenTextDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 129, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(jLabelTass65PetasciiTextDeclaration))
+            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+              .addComponent(jRadioButtonTass64DotText)
+              .addComponent(jRadioButtonTass64DotPTextNumText)
+              .addComponent(jRadioButtonTass64DotNullZeroText)
+              .addComponent(jRadioButtonTass64DotShiftHighText)
+              .addComponent(jRadioButtonTass64DotShiftlShiftText)
+              .addComponent(jRadioButtonTass64DotTextScreenText)
+              .addComponent(jRadioButtonTass64DotTextPetasciiText))
+            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+              .addComponent(jScrollPaneTass64DotText, javax.swing.GroupLayout.PREFERRED_SIZE, 143, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(jScrollPaneTass64DotPTextNumText, javax.swing.GroupLayout.PREFERRED_SIZE, 143, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(jScrollPaneTass64DotNullZeroText, javax.swing.GroupLayout.PREFERRED_SIZE, 143, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(jScrollPaneTass64DotShiftHighText, javax.swing.GroupLayout.PREFERRED_SIZE, 143, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(jScrollPaneTass64DotShiftlShiftText, javax.swing.GroupLayout.PREFERRED_SIZE, 143, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(jScrollPaneTass64DotTextScreenText, javax.swing.GroupLayout.PREFERRED_SIZE, 143, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(jScrollPaneTass64DotTextPetasciiText, javax.swing.GroupLayout.PREFERRED_SIZE, 143, javax.swing.GroupLayout.PREFERRED_SIZE))
+            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+              .addComponent(jRadioButtonTass64DotTextPNumText)
+              .addComponent(jRadioButtonTass64DotTextNZeroText)
+              .addComponent(jRadioButtonTass64DotTextSHighText)
+              .addComponent(jRadioButtonTass64DotTextLShiftText))
+            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+              .addComponent(jScrollPaneTass64DotTextPNumChar, javax.swing.GroupLayout.PREFERRED_SIZE, 114, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(jScrollPaneTass64DotTextNZeroText, javax.swing.GroupLayout.PREFERRED_SIZE, 114, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(jScrollPaneTass64DotTextSHighText, javax.swing.GroupLayout.PREFERRED_SIZE, 114, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(jScrollPaneTass64DotTextLShiftText, javax.swing.GroupLayout.PREFERRED_SIZE, 114, javax.swing.GroupLayout.PREFERRED_SIZE))))
+        .addContainerGap(27, Short.MAX_VALUE))
     );
 
     layout.linkSize(javax.swing.SwingConstants.HORIZONTAL, new java.awt.Component[] {jLabelTass64AddressDeclaration, jLabelTass64BlockCommentDeclaration, jLabelTass64ByteDeclaration, jLabelTass64CommentDeclaration, jLabelTass64HighTextDeclaration, jLabelTass64LabelDeclaration, jLabelTass64LongDeclaration, jLabelTass64MonoSpriteDeclaration, jLabelTass64MultiSpriteDeclaration, jLabelTass64NumTextDeclaration, jLabelTass64OriginDeclaration, jLabelTass64ShiftTextDeclaration, jLabelTass64StackWordDeclaration, jLabelTass64StartingDeclaration, jLabelTass64TribyteDeclaration, jLabelTass64WordDeclaration, jLabelTass64ZeroTextDeclaration, jLabelTass65PetasciiTextDeclaration, jLabelTass65ScreenTextDeclaration, jLabelTass65TextDeclaration, jLabelTass65WordSwappedDeclaration});
@@ -1053,6 +1125,41 @@ public class JTass64Panel extends javax.swing.JPanel {
               .addComponent(jRadioButtonTass64ByteBinMultiSprite))
             .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
             .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
+              .addComponent(jLabelTass64MonoCharDeclaration)
+              .addComponent(jRadioButtonTass64MacroBinMonoChar)
+              .addComponent(jScrollPaneTass64ByteHexMonoSprite1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
+              .addComponent(jLabelTass64MultiCharDeclaration)
+              .addComponent(jRadioButtonTass64MacroBinMultiChar)
+              .addComponent(jScrollPaneTass64ByteHexMultiSprite1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+          .addGroup(layout.createSequentialGroup()
+            .addGap(39, 39, 39)
+            .addComponent(jScrollPaneTass64DotCharByte, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+            .addComponent(jScrollPaneTass64DotSintWord, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+            .addGap(36, 36, 36)
+            .addComponent(jScrollPaneTass64DotLintTribyte, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+            .addComponent(jScrollPaneTass64DotDlintLong, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+            .addGap(66, 66, 66)
+            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
+              .addComponent(jScrollPaneTass64ByteBinMonoSprite, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(jRadioButtonTass64MacroHexMonoSprite)
+              .addComponent(jScrollPaneTass64MacroHexMonoSprite, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(jRadioButtonTass64MacroBinMonoSprite)
+              .addComponent(jScrollPaneTass64MacroBinMonoSprite, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
+              .addComponent(jScrollPaneTass64ByteBinMultiSprite, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(jRadioButtonTass64MacroHexMultiSprite)
+              .addComponent(jScrollPaneTass64MacroHexMultiSprite, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(jRadioButtonTass64MacroBinMultiSprite)
+              .addComponent(jScrollPaneTass64MacroBinMultiSprite, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))))
+        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+          .addGroup(layout.createSequentialGroup()
+            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
               .addComponent(jLabelTass65TextDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 15, javax.swing.GroupLayout.PREFERRED_SIZE)
               .addComponent(jRadioButtonTass64DotText)
               .addComponent(jScrollPaneTass64DotText, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
@@ -1091,29 +1198,7 @@ public class JTass64Panel extends javax.swing.JPanel {
               .addComponent(jRadioButtonTass64DotTextPetasciiText)
               .addComponent(jScrollPaneTass64DotTextPetasciiText, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
           .addGroup(layout.createSequentialGroup()
-            .addGap(39, 39, 39)
-            .addComponent(jScrollPaneTass64DotCharByte, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-            .addComponent(jScrollPaneTass64DotSintWord, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-            .addGap(36, 36, 36)
-            .addComponent(jScrollPaneTass64DotLintTribyte, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-            .addComponent(jScrollPaneTass64DotDlintLong, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-            .addGap(66, 66, 66)
-            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
-              .addComponent(jScrollPaneTass64ByteBinMonoSprite, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-              .addComponent(jRadioButtonTass64MacroHexMonoSprite)
-              .addComponent(jScrollPaneTass64MacroHexMonoSprite, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-              .addComponent(jRadioButtonTass64MacroBinMonoSprite)
-              .addComponent(jScrollPaneTass64MacroBinMonoSprite, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
-              .addComponent(jScrollPaneTass64ByteBinMultiSprite, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-              .addComponent(jRadioButtonTass64MacroHexMultiSprite)
-              .addComponent(jScrollPaneTass64MacroHexMultiSprite, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-              .addComponent(jRadioButtonTass64MacroBinMultiSprite)
-              .addComponent(jScrollPaneTass64MacroBinMultiSprite, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-            .addGap(36, 36, 36)
+            .addGap(30, 30, 30)
             .addComponent(jScrollPaneTass64DotTextPNumChar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
             .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
             .addComponent(jScrollPaneTass64DotTextNZeroText, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -1121,7 +1206,7 @@ public class JTass64Panel extends javax.swing.JPanel {
             .addComponent(jScrollPaneTass64DotTextSHighText, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
             .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
             .addComponent(jScrollPaneTass64DotTextLShiftText, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-        .addContainerGap(37, Short.MAX_VALUE))
+        .addContainerGap(18, Short.MAX_VALUE))
     );
   }// </editor-fold>//GEN-END:initComponents
 
@@ -1273,9 +1358,18 @@ public class JTass64Panel extends javax.swing.JPanel {
         option.tass64PetasciiText=Assembler.PetasciiText.DOT_TEXT_PETASCIITEXT;
     }//GEN-LAST:event_jRadioButtonTass64DotTextPetasciiTextItemStateChanged
 
+  private void jRadioButtonTass64MacroBinMultiCharItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_jRadioButtonTass64MacroBinMultiCharItemStateChanged
+       option.tass64MultiChar=Assembler.MultiChar.MACRO4_BIN;
+  }//GEN-LAST:event_jRadioButtonTass64MacroBinMultiCharItemStateChanged
+
+  private void jRadioButtonTass64MacroBinMonoCharItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_jRadioButtonTass64MacroBinMonoCharItemStateChanged
+     option.tass64MonoChar=Assembler.MonoChar.MACRO4_BIN;
+  }//GEN-LAST:event_jRadioButtonTass64MacroBinMonoCharItemStateChanged
+
 
   // Variables declaration - do not modify//GEN-BEGIN:variables
   private javax.swing.JTextPane TmpxPaneTass64ByteHexMultiSprite;
+  private javax.swing.JTextPane TmpxPaneTass64MacroBinMultiChar;
   private javax.swing.ButtonGroup buttonGroupTass64Address;
   private javax.swing.ButtonGroup buttonGroupTass64BlockComment;
   private javax.swing.ButtonGroup buttonGroupTass64Byte;
@@ -1283,7 +1377,9 @@ public class JTass64Panel extends javax.swing.JPanel {
   private javax.swing.ButtonGroup buttonGroupTass64HighText;
   private javax.swing.ButtonGroup buttonGroupTass64Label;
   private javax.swing.ButtonGroup buttonGroupTass64Long;
+  private javax.swing.ButtonGroup buttonGroupTass64MonoChar;
   private javax.swing.ButtonGroup buttonGroupTass64MonoSprite;
+  private javax.swing.ButtonGroup buttonGroupTass64MultiChar;
   private javax.swing.ButtonGroup buttonGroupTass64MultiSprite;
   private javax.swing.ButtonGroup buttonGroupTass64NumText;
   private javax.swing.ButtonGroup buttonGroupTass64Origin;
@@ -1305,7 +1401,9 @@ public class JTass64Panel extends javax.swing.JPanel {
   private javax.swing.JLabel jLabelTass64HighTextDeclaration;
   private javax.swing.JLabel jLabelTass64LabelDeclaration;
   private javax.swing.JLabel jLabelTass64LongDeclaration;
+  private javax.swing.JLabel jLabelTass64MonoCharDeclaration;
   private javax.swing.JLabel jLabelTass64MonoSpriteDeclaration;
+  private javax.swing.JLabel jLabelTass64MultiCharDeclaration;
   private javax.swing.JLabel jLabelTass64MultiSpriteDeclaration;
   private javax.swing.JLabel jLabelTass64NumTextDeclaration;
   private javax.swing.JLabel jLabelTass64OriginDeclaration;
@@ -1348,7 +1446,9 @@ public class JTass64Panel extends javax.swing.JPanel {
   private javax.swing.JRadioButton jRadioButtonTass64DotTextScreenText;
   private javax.swing.JRadioButton jRadioButtonTass64DotWord;
   private javax.swing.JRadioButton jRadioButtonTass64LabelNameColon;
+  private javax.swing.JRadioButton jRadioButtonTass64MacroBinMonoChar;
   private javax.swing.JRadioButton jRadioButtonTass64MacroBinMonoSprite;
+  private javax.swing.JRadioButton jRadioButtonTass64MacroBinMultiChar;
   private javax.swing.JRadioButton jRadioButtonTass64MacroBinMultiSprite;
   private javax.swing.JRadioButton jRadioButtonTass64MacroHexMonoSprite;
   private javax.swing.JRadioButton jRadioButtonTass64MacroHexMultiSprite;
@@ -1361,7 +1461,9 @@ public class JTass64Panel extends javax.swing.JPanel {
   private javax.swing.JScrollPane jScrollPaneTass64ByteBinMonoSprite;
   private javax.swing.JScrollPane jScrollPaneTass64ByteBinMultiSprite;
   private javax.swing.JScrollPane jScrollPaneTass64ByteHexMonoSprite;
+  private javax.swing.JScrollPane jScrollPaneTass64ByteHexMonoSprite1;
   private javax.swing.JScrollPane jScrollPaneTass64ByteHexMultiSprite;
+  private javax.swing.JScrollPane jScrollPaneTass64ByteHexMultiSprite1;
   private javax.swing.JScrollPane jScrollPaneTass64DotAddrAddress;
   private javax.swing.JScrollPane jScrollPaneTass64DotByte;
   private javax.swing.JScrollPane jScrollPaneTass64DotCharByte;
@@ -1421,6 +1523,7 @@ public class JTass64Panel extends javax.swing.JPanel {
   private javax.swing.JTextPane jTextPaneTass64DotTextScreenText;
   private javax.swing.JTextPane jTextPaneTass64DotWord;
   private javax.swing.JTextPane jTextPaneTass64LabelNameColon;
+  private javax.swing.JTextPane jTextPaneTass64MacroBinMonoChar;
   private javax.swing.JTextPane jTextPaneTass64MacroBinMonoSprite;
   private javax.swing.JTextPane jTextPaneTass64MacroBinMultiSprite;
   private javax.swing.JTextPane jTextPaneTass64MacroHexMonoSprite;
@@ -1532,10 +1635,10 @@ public class JTass64Panel extends javax.swing.JPanel {
       case BYTE_BIN:
         jRadioButtonTass64ByteBinMonoSprite.setSelected(true);
         break;
-      case MACRO_HEX:
+      case MACRO4_HEX:
         jRadioButtonTass64MacroHexMonoSprite.setSelected(true);
         break;  
-      case MACRO_BIN:
+      case MACRO4_BIN:
         jRadioButtonTass64MacroBinMonoSprite.setSelected(true);
         break;  
     }
@@ -1554,6 +1657,19 @@ public class JTass64Panel extends javax.swing.JPanel {
         jRadioButtonTass64MacroBinMultiSprite.setSelected(true);
         break;  
     }  
+    
+    switch (option.tass64MonoChar) {
+      case MACRO4_BIN:
+        jRadioButtonTass64MacroBinMonoChar.setSelected(true);
+        break;  
+    }
+    
+    switch (option.tass64MultiChar) {
+      case MACRO4_BIN:
+        jRadioButtonTass64MacroBinMultiChar.setSelected(true);
+        break;  
+    }     
+        
     
     switch (option.tass64Text) {
       case DOT_TEXT:
