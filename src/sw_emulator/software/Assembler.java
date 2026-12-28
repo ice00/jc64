@@ -3630,7 +3630,7 @@ public class Assembler {
      MACRO_HEX, 
      MACRO_BIN,     // [.mac] %b..    (Dasm) 
      MACRO1_HEX, 
-     MACRO1_BIN, 
+     MACRO1_BIN,    // [.macro] %b..  (Kick assembler) 
      MACRO2_HEX, 
      MACRO2_BIN,    // [.macro] %b..  (Acme) 
      MACRO3_HEX, 
@@ -3745,7 +3745,7 @@ public class Assembler {
      MACRO_HEX, 
      MACRO_BIN,     // [.mac] %b..    (Dasm)
      MACRO1_HEX, 
-     MACRO1_BIN, 
+     MACRO1_BIN,    // [.macro] %b..  (Kick assembler) 
      MACRO2_HEX, 
      MACRO2_BIN,    // [.macro] %b..  (Acme) 
      MACRO3_HEX, 

@@ -82,6 +82,8 @@ public class JKickPanel extends javax.swing.JPanel {
     buttonGroupKickScreenText = new javax.swing.ButtonGroup();
     buttonGroupKickPetasciiText = new javax.swing.ButtonGroup();
     buttonGroupKickHighText = new javax.swing.ButtonGroup();
+    buttonGroupKickMultiChar = new javax.swing.ButtonGroup();
+    buttonGroupKickMonoChar = new javax.swing.ButtonGroup();
     jLabelKickLabelDeclaration = new javax.swing.JLabel();
     jRadioButtonKickLabelNameColon = new javax.swing.JRadioButton();
     jScrollPaneKickLabelNameColon = new javax.swing.JScrollPane();
@@ -206,6 +208,14 @@ public class JKickPanel extends javax.swing.JPanel {
     ScreenjTextPaneKickDotTextScreenText = new javax.swing.JTextPane();
     jScrollPaneKickDotTextPetasciiText = new javax.swing.JScrollPane();
     jTextPaneKickDotTextPetasciiText = new javax.swing.JTextPane();
+    jLabelKickMonoCharDeclaration = new javax.swing.JLabel();
+    jLabelKickMultiCharDeclaration = new javax.swing.JLabel();
+    jRadioButtonKickMacroBinMonoChar = new javax.swing.JRadioButton();
+    jRadioButtonKickMacroBinMultiChar = new javax.swing.JRadioButton();
+    jScrollPaneKickByteHexMultiSprite1 = new javax.swing.JScrollPane();
+    jTextPaneKickMacroBinMultiChar = new javax.swing.JTextPane();
+    jScrollPaneKickByteHexMonoSprite1 = new javax.swing.JScrollPane();
+    jTextPaneKickMacroBinMonoChar = new javax.swing.JTextPane();
 
     jLabelKickLabelDeclaration.setText("Label:");
 
@@ -753,7 +763,7 @@ public class JKickPanel extends javax.swing.JPanel {
 
     jLabelKickScreenTextDeclaration.setText("Text to screen code:");
 
-    jLabelKickPetasciiTextDeclaration.setText("Text to petscii code:");
+    jLabelKickPetasciiTextDeclaration.setText("Text to petascii code:");
 
     buttonGroupKickScreenText.add(jRadioButtonKickDotTextScreenText);
     jRadioButtonKickDotTextScreenText.setSelected(true);
@@ -786,6 +796,42 @@ public class JKickPanel extends javax.swing.JPanel {
     jTextPaneKickDotTextPetasciiText.setContentType("text/html"); // NOI18N
     jTextPaneKickDotTextPetasciiText.setText("<html>\n  <head>\n\n  </head>\n  <body>\n    <p style=\"margin-top: 0\">\n      <b> .text</b> <font color='red'>\"xxx\"</font><br>\n\n    </p>\n  </body>\n</html>\n");
     jScrollPaneKickDotTextPetasciiText.setViewportView(jTextPaneKickDotTextPetasciiText);
+
+    jLabelKickMonoCharDeclaration.setText("Monocolor char:");
+
+    jLabelKickMultiCharDeclaration.setText("Multicolor char:");
+
+    buttonGroupKickMonoChar.add(jRadioButtonKickMacroBinMonoChar);
+    jRadioButtonKickMacroBinMonoChar.setSelected(true);
+    jRadioButtonKickMacroBinMonoChar.addItemListener(new java.awt.event.ItemListener() {
+      public void itemStateChanged(java.awt.event.ItemEvent evt) {
+        jRadioButtonKickMacroBinMonoCharItemStateChanged(evt);
+      }
+    });
+
+    buttonGroupKickMultiChar.add(jRadioButtonKickMacroBinMultiChar);
+    jRadioButtonKickMacroBinMultiChar.setSelected(true);
+    jRadioButtonKickMacroBinMultiChar.addItemListener(new java.awt.event.ItemListener() {
+      public void itemStateChanged(java.awt.event.ItemEvent evt) {
+        jRadioButtonKickMacroBinMultiCharItemStateChanged(evt);
+      }
+    });
+
+    jScrollPaneKickByteHexMultiSprite1.setHorizontalScrollBarPolicy(javax.swing.ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
+    jScrollPaneKickByteHexMultiSprite1.setVerticalScrollBarPolicy(javax.swing.ScrollPaneConstants.VERTICAL_SCROLLBAR_NEVER);
+
+    jTextPaneKickMacroBinMultiChar.setEditable(false);
+    jTextPaneKickMacroBinMultiChar.setContentType("text/html"); // NOI18N
+    jTextPaneKickMacroBinMultiChar.setText("<html>\n  <head>\n\n  </head>\n  <body>\n    <p style=\"margin-top: 0\">\n      <b>[.macro] </b> <font color='red'>%b..</font><br>\n\n    </p>\n  </body>\n</html>");
+    jScrollPaneKickByteHexMultiSprite1.setViewportView(jTextPaneKickMacroBinMultiChar);
+
+    jScrollPaneKickByteHexMonoSprite1.setHorizontalScrollBarPolicy(javax.swing.ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
+    jScrollPaneKickByteHexMonoSprite1.setVerticalScrollBarPolicy(javax.swing.ScrollPaneConstants.VERTICAL_SCROLLBAR_NEVER);
+
+    jTextPaneKickMacroBinMonoChar.setEditable(false);
+    jTextPaneKickMacroBinMonoChar.setContentType("text/html"); // NOI18N
+    jTextPaneKickMacroBinMonoChar.setText("<html>\n  <head>\n\n  </head>\n  <body>\n    <p style=\"margin-top: 0\">\n      <b>[.macro] </b> <font color='red'>%b..</font><br>\n\n    </p>\n  </body>\n</html>\n");
+    jScrollPaneKickByteHexMonoSprite1.setViewportView(jTextPaneKickMacroBinMonoChar);
 
     javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
     this.setLayout(layout);
@@ -915,7 +961,20 @@ public class JKickPanel extends javax.swing.JPanel {
             .addComponent(jScrollPaneKickDotByByte))
           .addGroup(layout.createSequentialGroup()
             .addGap(343, 343, 343)
-            .addComponent(jScrollPaneKickDotPcOrigin, javax.swing.GroupLayout.PREFERRED_SIZE, 112, javax.swing.GroupLayout.PREFERRED_SIZE)))
+            .addComponent(jScrollPaneKickDotPcOrigin, javax.swing.GroupLayout.PREFERRED_SIZE, 112, javax.swing.GroupLayout.PREFERRED_SIZE))
+          .addGroup(layout.createSequentialGroup()
+            .addContainerGap()
+            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+              .addComponent(jLabelKickMultiCharDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 129, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(jLabelKickMonoCharDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 129, javax.swing.GroupLayout.PREFERRED_SIZE))
+            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+              .addComponent(jRadioButtonKickMacroBinMultiChar)
+              .addComponent(jRadioButtonKickMacroBinMonoChar))
+            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+              .addComponent(jScrollPaneKickByteHexMonoSprite1, javax.swing.GroupLayout.DEFAULT_SIZE, 140, Short.MAX_VALUE)
+              .addComponent(jScrollPaneKickByteHexMultiSprite1))))
         .addContainerGap(23, Short.MAX_VALUE))
     );
 
@@ -1036,6 +1095,16 @@ public class JKickPanel extends javax.swing.JPanel {
           .addComponent(jScrollPaneKickMacroBinMultiSprite, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
+          .addComponent(jLabelKickMonoCharDeclaration)
+          .addComponent(jRadioButtonKickMacroBinMonoChar)
+          .addComponent(jScrollPaneKickByteHexMonoSprite1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
+          .addComponent(jLabelKickMultiCharDeclaration)
+          .addComponent(jRadioButtonKickMacroBinMultiChar)
+          .addComponent(jScrollPaneKickByteHexMultiSprite1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
           .addComponent(jLabelKickTextDeclaration)
           .addComponent(jRadioButtonKickDotText)
           .addComponent(jScrollPaneKickDotText, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
@@ -1069,7 +1138,7 @@ public class JKickPanel extends javax.swing.JPanel {
           .addComponent(jLabelKickPetasciiTextDeclaration)
           .addComponent(jRadioButtonKickDotTextPetasciiText)
           .addComponent(jScrollPaneKickDotTextPetasciiText, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-        .addContainerGap(23, Short.MAX_VALUE))
+        .addContainerGap(18, Short.MAX_VALUE))
     );
   }// </editor-fold>//GEN-END:initComponents
 
@@ -1213,6 +1282,14 @@ public class JKickPanel extends javax.swing.JPanel {
         option.kickPetasciiText=Assembler.PetasciiText.DOT_TEXT_PETASCIITEXT;
     }//GEN-LAST:event_jRadioButtonKickDotTextPetasciiTextItemStateChanged
 
+  private void jRadioButtonKickMacroBinMonoCharItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_jRadioButtonKickMacroBinMonoCharItemStateChanged
+        option.kickMonoChar=Assembler.MonoChar.MACRO1_BIN;
+  }//GEN-LAST:event_jRadioButtonKickMacroBinMonoCharItemStateChanged
+
+  private void jRadioButtonKickMacroBinMultiCharItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_jRadioButtonKickMacroBinMultiCharItemStateChanged
+        option.kickMultiChar=Assembler.MultiChar.MACRO1_BIN;
+  }//GEN-LAST:event_jRadioButtonKickMacroBinMultiCharItemStateChanged
+
 
   // Variables declaration - do not modify//GEN-BEGIN:variables
   private javax.swing.JTextPane ScreenjTextPaneKickDotTextScreenText;
@@ -1223,7 +1300,9 @@ public class JKickPanel extends javax.swing.JPanel {
   private javax.swing.ButtonGroup buttonGroupKickHighText;
   private javax.swing.ButtonGroup buttonGroupKickLabel;
   private javax.swing.ButtonGroup buttonGroupKickLong;
+  private javax.swing.ButtonGroup buttonGroupKickMonoChar;
   private javax.swing.ButtonGroup buttonGroupKickMonoSprite;
+  private javax.swing.ButtonGroup buttonGroupKickMultiChar;
   private javax.swing.ButtonGroup buttonGroupKickMultiSprite;
   private javax.swing.ButtonGroup buttonGroupKickNumText;
   private javax.swing.ButtonGroup buttonGroupKickOrigin;
@@ -1245,7 +1324,9 @@ public class JKickPanel extends javax.swing.JPanel {
   private javax.swing.JLabel jLabelKickHighTextDeclaration;
   private javax.swing.JLabel jLabelKickLabelDeclaration;
   private javax.swing.JLabel jLabelKickLongDeclaration;
+  private javax.swing.JLabel jLabelKickMonoCharDeclaration;
   private javax.swing.JLabel jLabelKickMonoSpriteDeclaration;
+  private javax.swing.JLabel jLabelKickMultiCharDeclaration;
   private javax.swing.JLabel jLabelKickMultiSpriteDeclaration;
   private javax.swing.JLabel jLabelKickNumTextDeclaration;
   private javax.swing.JLabel jLabelKickOriginDeclaration;
@@ -1286,7 +1367,9 @@ public class JKickPanel extends javax.swing.JPanel {
   private javax.swing.JRadioButton jRadioButtonKickDoubleBarComment;
   private javax.swing.JRadioButton jRadioButtonKickDwordLong;
   private javax.swing.JRadioButton jRadioButtonKickLabelNameColon;
+  private javax.swing.JRadioButton jRadioButtonKickMacroBinMonoChar;
   private javax.swing.JRadioButton jRadioButtonKickMacroBinMonoSprite;
+  private javax.swing.JRadioButton jRadioButtonKickMacroBinMultiChar;
   private javax.swing.JRadioButton jRadioButtonKickMacroBinMultiSprite;
   private javax.swing.JRadioButton jRadioButtonKickMacroHexMonoSprite;
   private javax.swing.JRadioButton jRadioButtonKickMacroHexMultiSprite;
@@ -1298,7 +1381,9 @@ public class JKickPanel extends javax.swing.JPanel {
   private javax.swing.JScrollPane jScrollPaneKickByteBinMonoSprite;
   private javax.swing.JScrollPane jScrollPaneKickByteBinMultiSprite;
   private javax.swing.JScrollPane jScrollPaneKickByteHexMonoSprite;
+  private javax.swing.JScrollPane jScrollPaneKickByteHexMonoSprite1;
   private javax.swing.JScrollPane jScrollPaneKickByteHexMultiSprite;
+  private javax.swing.JScrollPane jScrollPaneKickByteHexMultiSprite1;
   private javax.swing.JScrollPane jScrollPaneKickCstyleBlockComment;
   private javax.swing.JScrollPane jScrollPaneKickDotByByte;
   private javax.swing.JScrollPane jScrollPaneKickDotByte;
@@ -1353,7 +1438,9 @@ public class JKickPanel extends javax.swing.JPanel {
   private javax.swing.JTextPane jTextPaneKickDoubleBarComment;
   private javax.swing.JTextPane jTextPaneKickDwordLong;
   private javax.swing.JTextPane jTextPaneKickLabelNameColon;
+  private javax.swing.JTextPane jTextPaneKickMacroBinMonoChar;
   private javax.swing.JTextPane jTextPaneKickMacroBinMonoSprite;
+  private javax.swing.JTextPane jTextPaneKickMacroBinMultiChar;
   private javax.swing.JTextPane jTextPaneKickMacroBinMultiSprite;
   private javax.swing.JTextPane jTextPaneKickMacroHexMonoSprite;
   private javax.swing.JTextPane jTextPaneKickMacroHexMultiSprite;
@@ -1490,6 +1577,18 @@ public class JKickPanel extends javax.swing.JPanel {
         jRadioButtonKickMacroBinMultiSprite.setSelected(true);
         break;  
     }     
+    
+    switch (option.kickMonoChar) {
+      case MACRO1_BIN:
+        jRadioButtonKickMacroBinMonoChar.setSelected(true);
+        break;  
+    }    
+    
+    switch (option.kickMultiChar) {
+      case MACRO1_BIN:
+        jRadioButtonKickMacroBinMultiChar.setSelected(true);
+        break;  
+    }        
     
     switch (option.kickText) {
       case DOT_TEXT:  
