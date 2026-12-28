@@ -82,6 +82,8 @@ public class JGlassPanel extends javax.swing.JPanel {
     buttonGroupGlassShiftText = new javax.swing.ButtonGroup();
     buttonGroupGlassScreenText = new javax.swing.ButtonGroup();
     buttonGroupGlassPetsciiText = new javax.swing.ButtonGroup();
+    buttonGroupGlassMonoChar = new javax.swing.ButtonGroup();
+    buttonGroupGlassMultiChar = new javax.swing.ButtonGroup();
     jLabelGlassLabelDeclaration = new javax.swing.JLabel();
     jRadioButtonGlassLabelName = new javax.swing.JRadioButton();
     jScrollPaneGlassByte = new javax.swing.JScrollPane();
@@ -187,6 +189,14 @@ public class JGlassPanel extends javax.swing.JPanel {
     jRadioButtonGlassLabelNameColon = new javax.swing.JRadioButton();
     jScrollPaneDasmLabelNameColon = new javax.swing.JScrollPane();
     jTextPaneGlassLabelNameColon = new javax.swing.JTextPane();
+    jLabelGlassMultiCharDeclaration = new javax.swing.JLabel();
+    jLabelGlassMonoCharDeclaration = new javax.swing.JLabel();
+    jRadioButtonGlassByteBinMonoChar = new javax.swing.JRadioButton();
+    jRadioButtonGlassByteBinMultiChar = new javax.swing.JRadioButton();
+    jScrollPaneTmpxByteHexMultiSprite2 = new javax.swing.JScrollPane();
+    TmpxPaneGlassByteBinMultiChar = new javax.swing.JTextPane();
+    jScrollPaneTmpxByteHexMonoSprite2 = new javax.swing.JScrollPane();
+    jTextPaneGlassByteBinMonoChar = new javax.swing.JTextPane();
 
     jLabelGlassLabelDeclaration.setText("Label:");
 
@@ -639,7 +649,7 @@ public class JGlassPanel extends javax.swing.JPanel {
     jTextPaneDbScreenText.setText("<html>\n  <head>\n\n  </head>\n  <body>\n    <p style=\"margin-top: 0\">\n      <b> db</b> <font color='red'>\"xxx\"</font><br>\n\n    </p>\n  </body>\n</html>\n");
     jScrollPaneTmpxDotScreenText1.setViewportView(jTextPaneDbScreenText);
 
-    jLabelGlassPetasciiTextDeclaration.setText("Text to petscii code:");
+    jLabelGlassPetasciiTextDeclaration.setText("Text to petascii code:");
 
     buttonGroupGlassPetsciiText.add(jRadioButtonGlassDbPetasciiText);
     jRadioButtonGlassDbPetasciiText.setSelected(true);
@@ -673,6 +683,42 @@ public class JGlassPanel extends javax.swing.JPanel {
     jTextPaneGlassLabelNameColon.setText("<html>\n  <head>\n\n  </head>\n  <body>\n    <p style=\"margin-top: 0\">\n     <font color='black'>zzzz</font><b>:</b>\n    </p>\n  </body>\n</html>\n");
     jScrollPaneDasmLabelNameColon.setViewportView(jTextPaneGlassLabelNameColon);
 
+    jLabelGlassMultiCharDeclaration.setText("Multicolor char:");
+
+    jLabelGlassMonoCharDeclaration.setText("Monocolor char:");
+
+    buttonGroupGlassMonoChar.add(jRadioButtonGlassByteBinMonoChar);
+    jRadioButtonGlassByteBinMonoChar.setSelected(true);
+    jRadioButtonGlassByteBinMonoChar.addItemListener(new java.awt.event.ItemListener() {
+      public void itemStateChanged(java.awt.event.ItemEvent evt) {
+        jRadioButtonGlassByteBinMonoCharItemStateChanged(evt);
+      }
+    });
+
+    buttonGroupGlassMultiChar.add(jRadioButtonGlassByteBinMultiChar);
+    jRadioButtonGlassByteBinMultiChar.setSelected(true);
+    jRadioButtonGlassByteBinMultiChar.addItemListener(new java.awt.event.ItemListener() {
+      public void itemStateChanged(java.awt.event.ItemEvent evt) {
+        jRadioButtonGlassByteBinMultiCharItemStateChanged(evt);
+      }
+    });
+
+    jScrollPaneTmpxByteHexMultiSprite2.setHorizontalScrollBarPolicy(javax.swing.ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
+    jScrollPaneTmpxByteHexMultiSprite2.setVerticalScrollBarPolicy(javax.swing.ScrollPaneConstants.VERTICAL_SCROLLBAR_NEVER);
+
+    TmpxPaneGlassByteBinMultiChar.setEditable(false);
+    TmpxPaneGlassByteBinMultiChar.setContentType("text/html"); // NOI18N
+    TmpxPaneGlassByteBinMultiChar.setText("<html>\n  <head>\n\n  </head>\n  <body>\n    <p style=\"margin-top: 0\">\n      <b>[byte]</b> <font color='red'>%b..</font><br>\n\n    </p>\n  </body>\n</html>\n");
+    jScrollPaneTmpxByteHexMultiSprite2.setViewportView(TmpxPaneGlassByteBinMultiChar);
+
+    jScrollPaneTmpxByteHexMonoSprite2.setHorizontalScrollBarPolicy(javax.swing.ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
+    jScrollPaneTmpxByteHexMonoSprite2.setVerticalScrollBarPolicy(javax.swing.ScrollPaneConstants.VERTICAL_SCROLLBAR_NEVER);
+
+    jTextPaneGlassByteBinMonoChar.setEditable(false);
+    jTextPaneGlassByteBinMonoChar.setContentType("text/html"); // NOI18N
+    jTextPaneGlassByteBinMonoChar.setText("<html>\n  <head>\n\n  </head>\n  <body>\n    <p style=\"margin-top: 0\">\n      <b>[byte]</b> <font color='red'>%b..</font><br>\n\n    </p>\n  </body>\n</html>\n\n\n");
+    jScrollPaneTmpxByteHexMonoSprite2.setViewportView(jTextPaneGlassByteBinMonoChar);
+
     javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
     this.setLayout(layout);
     layout.setHorizontalGroup(
@@ -682,13 +728,45 @@ public class JGlassPanel extends javax.swing.JPanel {
         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
           .addGroup(layout.createSequentialGroup()
             .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+              .addComponent(jLabelGlassMultiCharDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 137, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(jLabelGlassMonoCharDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 137, javax.swing.GroupLayout.PREFERRED_SIZE))
+            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+              .addComponent(jRadioButtonGlassByteBinMonoChar)
+              .addComponent(jRadioButtonGlassByteBinMultiChar))
+            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+              .addComponent(jScrollPaneTmpxByteHexMonoSprite2)
+              .addComponent(jScrollPaneTmpxByteHexMultiSprite2, javax.swing.GroupLayout.DEFAULT_SIZE, 134, Short.MAX_VALUE)))
+          .addGroup(layout.createSequentialGroup()
+            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
               .addComponent(jLabelGlassPetasciiTextDeclaration)
               .addComponent(jLabelGlassScreenTextDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 137, javax.swing.GroupLayout.PREFERRED_SIZE)
               .addComponent(jLabelGlassShiftTextDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 137, javax.swing.GroupLayout.PREFERRED_SIZE)
               .addComponent(jLabelGlassHighTextDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 137, javax.swing.GroupLayout.PREFERRED_SIZE)
               .addComponent(jLabelGlassZeroTextDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 137, javax.swing.GroupLayout.PREFERRED_SIZE)
               .addComponent(jLabelGlassNumTextDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 137, javax.swing.GroupLayout.PREFERRED_SIZE)
-              .addComponent(jLabelGlassTextDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 137, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(jLabelGlassTextDeclaration, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 137, javax.swing.GroupLayout.PREFERRED_SIZE))
+            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+              .addComponent(jRadioButtonGlassDbText)
+              .addComponent(jRadioButtonGlassDbNumText)
+              .addComponent(jRadioButtonGlassDbZeroText)
+              .addComponent(jRadioButtonGlassDbHighText)
+              .addComponent(jRadioButtonGlassDbShiftText)
+              .addComponent(jRadioButtonGlassDbScreenText)
+              .addComponent(jRadioButtonGlassDbPetasciiText))
+            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+              .addComponent(jScrollPaneTmpxDotPetasciiText1, javax.swing.GroupLayout.Alignment.LEADING)
+              .addComponent(jScrollPaneTmpxDotShiftlShiftText1, javax.swing.GroupLayout.Alignment.LEADING)
+              .addComponent(jScrollPaneTmpxDotShiftHighText1, javax.swing.GroupLayout.Alignment.LEADING)
+              .addComponent(jScrollPaneTmpxDotNullZeroText1, javax.swing.GroupLayout.Alignment.LEADING)
+              .addComponent(jScrollPaneTmpxDotTextNumText1, javax.swing.GroupLayout.Alignment.LEADING)
+              .addComponent(jScrollPaneTmpxDotText1, javax.swing.GroupLayout.Alignment.LEADING)
+              .addComponent(jScrollPaneTmpxDotScreenText1)))
+          .addGroup(layout.createSequentialGroup()
+            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
               .addComponent(jLabelGlassMultiSpriteDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 137, javax.swing.GroupLayout.PREFERRED_SIZE)
               .addComponent(jLabelGlassMonoSpriteDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 137, javax.swing.GroupLayout.PREFERRED_SIZE)
               .addComponent(jLabelGlassAddressDeclaration, javax.swing.GroupLayout.PREFERRED_SIZE, 137, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -717,28 +795,14 @@ public class JGlassPanel extends javax.swing.JPanel {
               .addComponent(jRadioButtonGlassDwAddress)
               .addComponent(jRadioButtonGlassMacroStackWord)
               .addComponent(jRadioButtonGlassByteHexMonoSprite)
-              .addComponent(jRadioButtonGlassByteHexMultiSprite)
-              .addComponent(jRadioButtonGlassDbText)
-              .addComponent(jRadioButtonGlassDbNumText)
-              .addComponent(jRadioButtonGlassDbZeroText)
-              .addComponent(jRadioButtonGlassDbHighText)
-              .addComponent(jRadioButtonGlassDbShiftText)
-              .addComponent(jRadioButtonGlassDbScreenText)
-              .addComponent(jRadioButtonGlassDbPetasciiText))
+              .addComponent(jRadioButtonGlassByteHexMultiSprite))
             .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
             .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
               .addGroup(layout.createSequentialGroup()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                  .addComponent(jScrollPaneTmpxDotPetasciiText1, javax.swing.GroupLayout.Alignment.LEADING)
-                  .addComponent(jScrollPaneTmpxDotShiftlShiftText1, javax.swing.GroupLayout.Alignment.LEADING)
-                  .addComponent(jScrollPaneTmpxDotShiftHighText1, javax.swing.GroupLayout.Alignment.LEADING)
-                  .addComponent(jScrollPaneTmpxDotNullZeroText1, javax.swing.GroupLayout.Alignment.LEADING)
-                  .addComponent(jScrollPaneTmpxDotTextNumText1, javax.swing.GroupLayout.Alignment.LEADING)
-                  .addComponent(jScrollPaneTmpxDotText1, javax.swing.GroupLayout.Alignment.LEADING)
                   .addComponent(jScrollPaneTmpxByteHexMultiSprite1, javax.swing.GroupLayout.Alignment.LEADING)
                   .addComponent(jScrollPaneTmpxByteHexMonoSprite1, javax.swing.GroupLayout.Alignment.LEADING)
-                  .addComponent(jScrollPaneTmpxDotRtaStackWord1, javax.swing.GroupLayout.Alignment.LEADING)
-                  .addComponent(jScrollPaneTmpxDotScreenText1))
+                  .addComponent(jScrollPaneTmpxDotRtaStackWord1, javax.swing.GroupLayout.Alignment.LEADING))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                   .addComponent(jRadioButtonGlassByteBinMonoSprite)
@@ -886,6 +950,16 @@ public class JGlassPanel extends javax.swing.JPanel {
           .addComponent(jScrollPaneTmpxMacroBinMultiSprite1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
+          .addComponent(jLabelGlassMonoCharDeclaration)
+          .addComponent(jRadioButtonGlassByteBinMonoChar)
+          .addComponent(jScrollPaneTmpxByteHexMonoSprite2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
+          .addComponent(jLabelGlassMultiCharDeclaration)
+          .addComponent(jRadioButtonGlassByteBinMultiChar)
+          .addComponent(jScrollPaneTmpxByteHexMultiSprite2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
           .addComponent(jLabelGlassTextDeclaration)
           .addComponent(jRadioButtonGlassDbText)
           .addComponent(jScrollPaneTmpxDotText1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
@@ -919,7 +993,7 @@ public class JGlassPanel extends javax.swing.JPanel {
           .addComponent(jLabelGlassPetasciiTextDeclaration)
           .addComponent(jRadioButtonGlassDbPetasciiText)
           .addComponent(jScrollPaneTmpxDotPetasciiText1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-        .addContainerGap(22, Short.MAX_VALUE))
+        .addContainerGap(17, Short.MAX_VALUE))
     );
   }// </editor-fold>//GEN-END:initComponents
 
@@ -1035,8 +1109,17 @@ public class JGlassPanel extends javax.swing.JPanel {
         option.glassByte=Assembler.Byte.DB_BYTE;
     }//GEN-LAST:event_jRadioButtonGlassDbByteItemStateChanged
 
+  private void jRadioButtonGlassByteBinMonoCharItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_jRadioButtonGlassByteBinMonoCharItemStateChanged
+      option.glassMonoChar=Assembler.MonoChar.BYTE_BIN;
+  }//GEN-LAST:event_jRadioButtonGlassByteBinMonoCharItemStateChanged
+
+  private void jRadioButtonGlassByteBinMultiCharItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_jRadioButtonGlassByteBinMultiCharItemStateChanged
+    option.glassMultiChar=Assembler.MultiChar.BYTE_BIN;
+  }//GEN-LAST:event_jRadioButtonGlassByteBinMultiCharItemStateChanged
+
 
   // Variables declaration - do not modify//GEN-BEGIN:variables
+  private javax.swing.JTextPane TmpxPaneGlassByteBinMultiChar;
   private javax.swing.JTextPane TmpxPaneGlassByteHexMultiSprite;
   private javax.swing.ButtonGroup buttonGroupGlassAddress;
   private javax.swing.ButtonGroup buttonGroupGlassBlockComment;
@@ -1045,7 +1128,9 @@ public class JGlassPanel extends javax.swing.JPanel {
   private javax.swing.ButtonGroup buttonGroupGlassHighText;
   private javax.swing.ButtonGroup buttonGroupGlassLabel;
   private javax.swing.ButtonGroup buttonGroupGlassLong;
+  private javax.swing.ButtonGroup buttonGroupGlassMonoChar;
   private javax.swing.ButtonGroup buttonGroupGlassMonoSprite;
+  private javax.swing.ButtonGroup buttonGroupGlassMultiChar;
   private javax.swing.ButtonGroup buttonGroupGlassMultiSprite;
   private javax.swing.ButtonGroup buttonGroupGlassNumText;
   private javax.swing.ButtonGroup buttonGroupGlassOrigin;
@@ -1065,7 +1150,9 @@ public class JGlassPanel extends javax.swing.JPanel {
   private javax.swing.JLabel jLabelGlassHighTextDeclaration;
   private javax.swing.JLabel jLabelGlassLabelDeclaration;
   private javax.swing.JLabel jLabelGlassLongDeclaration;
+  private javax.swing.JLabel jLabelGlassMonoCharDeclaration;
   private javax.swing.JLabel jLabelGlassMonoSpriteDeclaration;
+  private javax.swing.JLabel jLabelGlassMultiCharDeclaration;
   private javax.swing.JLabel jLabelGlassMultiSpriteDeclaration;
   private javax.swing.JLabel jLabelGlassNumTextDeclaration;
   private javax.swing.JLabel jLabelGlassOriginDeclaration;
@@ -1080,7 +1167,9 @@ public class JGlassPanel extends javax.swing.JPanel {
   private javax.swing.JLabel jLabelGlassZeroTextDeclaration;
   private javax.swing.JLabel jLabelTmpxBlockCommentDeclaration1;
   private javax.swing.JLabel jLabelTmpxGlassStackWordDeclaration;
+  private javax.swing.JRadioButton jRadioButtonGlassByteBinMonoChar;
   private javax.swing.JRadioButton jRadioButtonGlassByteBinMonoSprite;
+  private javax.swing.JRadioButton jRadioButtonGlassByteBinMultiChar;
   private javax.swing.JRadioButton jRadioButtonGlassByteBinMultiSprite;
   private javax.swing.JRadioButton jRadioButtonGlassByteHexMonoSprite;
   private javax.swing.JRadioButton jRadioButtonGlassByteHexMultiSprite;
@@ -1117,7 +1206,9 @@ public class JGlassPanel extends javax.swing.JPanel {
   private javax.swing.JScrollPane jScrollPaneTmpxByteBinMonoSprite1;
   private javax.swing.JScrollPane jScrollPaneTmpxByteBinMultiSprite1;
   private javax.swing.JScrollPane jScrollPaneTmpxByteHexMonoSprite1;
+  private javax.swing.JScrollPane jScrollPaneTmpxByteHexMonoSprite2;
   private javax.swing.JScrollPane jScrollPaneTmpxByteHexMultiSprite1;
+  private javax.swing.JScrollPane jScrollPaneTmpxByteHexMultiSprite2;
   private javax.swing.JScrollPane jScrollPaneTmpxDotAddrAddress1;
   private javax.swing.JScrollPane jScrollPaneTmpxDotNullZeroText1;
   private javax.swing.JScrollPane jScrollPaneTmpxDotPetasciiText1;
@@ -1137,6 +1228,7 @@ public class JGlassPanel extends javax.swing.JPanel {
   private javax.swing.JScrollPane jScrollPaneTmpxSemicolonBlockComment1;
   private javax.swing.JScrollPane jScrollPaneTmpxSemicolonComment1;
   private javax.swing.JTextPane jTextPaneDbScreenText;
+  private javax.swing.JTextPane jTextPaneGlassByteBinMonoChar;
   private javax.swing.JTextPane jTextPaneGlassByteBinMonoSprite;
   private javax.swing.JTextPane jTextPaneGlassByteBinMultiSprite;
   private javax.swing.JTextPane jTextPaneGlassByteHexMonoSprite;
@@ -1268,6 +1360,18 @@ public class JGlassPanel extends javax.swing.JPanel {
         jRadioButtonGlassMacroBinMultiSprite.setSelected(true);
         break;  
     }    
+    
+    switch (option.dasmMonoChar) {
+      case BYTE_BIN:
+        jRadioButtonGlassByteBinMonoChar.setSelected(true);
+        break;
+    }    
+    
+    switch (option.dasmMultiChar) {
+      case BYTE_BIN:
+        jRadioButtonGlassByteBinMultiChar.setSelected(true);
+        break;
+    }        
     
     switch (option.glassText) {
       case DB_BYTE_TEXT:  

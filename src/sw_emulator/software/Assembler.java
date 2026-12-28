@@ -3626,7 +3626,10 @@ public class Assembler {
     *     .macro CA65, .macro TMPx, Glass/AS macro
     */ 
    public enum MonoChar implements ActionType {
-     BYTE_HEX, BYTE_BIN, TWENTYFOUR_HEX, TWENTYFOUR_BIN,
+     BYTE_HEX, 
+     BYTE_BIN,      // [byte] %b.. 
+     TWENTYFOUR_HEX, 
+     TWENTYFOUR_BIN,
      MACRO_HEX, 
      MACRO_BIN,     // [.mac] %b..    (Dasm) 
      MACRO1_HEX, 
@@ -3741,7 +3744,10 @@ public class Assembler {
     *     .macro CA65, .macro TMPx, Glass/AS macro
     */ 
    public enum MultiChar implements ActionType {
-     BYTE_HEX, BYTE_BIN, TWENTYFOUR_HEX, TWENTYFOUR_BIN,
+     BYTE_HEX, 
+     BYTE_BIN,      // [byte] %b.. 
+     TWENTYFOUR_HEX, 
+     TWENTYFOUR_BIN,
      MACRO_HEX, 
      MACRO_BIN,     // [.mac] %b..    (Dasm)
      MACRO1_HEX, 
