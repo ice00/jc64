@@ -83,6 +83,7 @@
 
 * Logica 2000 n 70 demo ( (c) 1987 Edizione Logica 2000)
 * PRS (permanent raster split) ( (c) 2011 Onslaught)
+* Green Beret ( (c) 1986 Ocean)
 
 
 
